@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIGHT WAY | Nepal Home Services</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f2f5f9;color:#17243b}
+header{background:#102b50;color:white;text-align:center;padding:30px 15px}
+header h1{font-size:36px;margin:5px}
+header p{margin:8px}
+main{max-width:650px;margin:22px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #0001}
+h2{color:#102b50}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#eaf2fb;padding:18px 8px;border-radius:10px;text-align:center;font-weight:bold}
+label{display:block;margin-top:15px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin-top:7px;border:1px solid #ccd5e0;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;margin-top:20px;background:#078052;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold}
+footer{text-align:center;padding:25px;color:#65738a}
+</style>
+</head>
+<body>
+<header>
+<h1>RIGHT WAY</h1>
+<p>Your Home, Our Responsibility.</p>
+<p>Nepal Home Repair & Services Platform</p>
+</header>
+<main>
+<div class="card">
+<h2>Our Services / हाम्रा सेवाहरू</h2>
+<div class="grid">
+<div class="service">🔧 Plumbing<br>प्लम्बिङ</div>
+<div class="service">⚡ Electrical<br>इलेक्ट्रिकल</div>
+<div class="service">❄️ AC Repair<br>एसी मर्मत</div>
+<div class="service">🎨 Painting<br>रङरोगन</div>
+<div class="service">🪚 Carpentry<br>काठको काम</div>
+<div class="service">🧹 Cleaning<br>सफाइ</div>
+<div class="service">🧱 Masonry<br>निर्माण</div>
+<div class="service">🏠 Other Repair<br>अन्य मर्मत</div>
+</div>
+
+<h2>Book a Service / सेवा बुक गर्नुहोस्</h2>
+<form id="booking">
+<label>Full Name / नाम</label>
+<input id="name" required placeholder="Enter your name">
+
+<label>Phone Number / फोन नम्बर</label>
+<input id="phone" type="tel" required placeholder="98XXXXXXXX">
+
+<label>Location / ठेगाना</label>
+<input id="location" required placeholder="Your location">
+
+<label>Select Service / सेवा छान्नुहोस्</label>
+<select id="service" required>
+<option value="">Choose a service</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>AC Repair</option>
+<option>Painting</option>
+<option>Carpentry</option>
+<option>Cleaning</option>
+<option>Masonry</option>
+<option>Other</option>
+</select>
+
+<label>Problem Details / समस्याको विवरण</label>
+<textarea id="problem" rows="4" placeholder="Describe your problem"></textarea>
+
+<button type="submit">Submit Booking / बुक गर्नुहोस्</button>
+</form>
+<p id="message"></p>
+</div>
+</main>
+<footer>
+<strong>RIGHT WAY</strong><br>
+Your Home, Our Responsibility.<br>
+Nepal | © 2026
+</footer>
+<script>
+document.getElementById("booking").addEventListener("submit",function(e){
+e.preventDefault();
+document.getElementById("message").textContent=
+"Thank you! Your demo request is ready. Admin confirmation is not connected yet.";
+});
+</script>
+</body>
+</html>
