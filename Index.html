@@ -3,88 +3,93 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RIGHT WAY | Nepal Home Services</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<link rel="manifest" href="manifest.json">
+<title>RIGHT WAY | Home Services</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f5f9;color:#17243b}
-header{background:#102b50;color:white;text-align:center;padding:30px 15px}
-header h1{font-size:36px;margin:5px}
-header p{margin:8px}
-main{max-width:650px;margin:22px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:15px;box-shadow:0 3px 15px #0001}
-h2{color:#102b50}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{background:#eaf2fb;padding:18px 8px;border-radius:10px;text-align:center;font-weight:bold}
-label{display:block;margin-top:15px;font-weight:bold}
-input,select,textarea{width:100%;padding:14px;margin-top:7px;border:1px solid #ccd5e0;border-radius:8px;font-size:16px}
-button{width:100%;padding:15px;margin-top:20px;background:#078052;color:white;border:0;border-radius:9px;font-size:17px;font-weight:bold}
-footer{text-align:center;padding:25px;color:#65738a}
+body{margin:0;font-family:Arial;background:#f3f6fa;color:#172b40}
+header{background:#102b46;color:white;padding:25px 18px}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+main{padding:18px;max-width:650px;margin:auto}
+.card{background:white;padding:18px;border-radius:14px;margin:14px 0;box-shadow:0 3px 12px #0001}
+h2{color:#102b46}
+button{background:#102b46;color:white;border:0;padding:14px;border-radius:9px;width:100%;font-size:16px}
+input,select,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.service{background:#edf3f9;padding:17px;border-radius:10px;text-align:center}
+footer{text-align:center;padding:25px;color:#65758a}
 </style>
 </head>
 <body>
 <header>
 <h1>RIGHT WAY</h1>
-<p>Your Home, Our Responsibility.</p>
-<p>Nepal Home Repair & Services Platform</p>
+<p>Your Trusted Home Repair & Services Platform</p>
 </header>
 <main>
 <div class="card">
-<h2>Our Services / हाम्रा सेवाहरू</h2>
-<div class="grid">
-<div class="service">🔧 Plumbing<br>प्लम्बिङ</div>
-<div class="service">⚡ Electrical<br>इलेक्ट्रिकल</div>
-<div class="service">❄️ AC Repair<br>एसी मर्मत</div>
-<div class="service">🎨 Painting<br>रङरोगन</div>
-<div class="service">🪚 Carpentry<br>काठको काम</div>
-<div class="service">🧹 Cleaning<br>सफाइ</div>
-<div class="service">🧱 Masonry<br>निर्माण</div>
-<div class="service">🏠 Other Repair<br>अन्य मर्मत</div>
+<h2>Welcome to RIGHT WAY</h2>
+<p>Find trusted technicians for your home and business anywhere in Nepal.</p>
 </div>
-
-<h2>Book a Service / सेवा बुक गर्नुहोस्</h2>
+<div class="card">
+<h2>Our Services</h2>
+<div class="services">
+<div class="service">🔧 Plumbing</div>
+<div class="service">⚡ Electrician</div>
+<div class="service">❄️ AC Repair</div>
+<div class="service">🏠 Home Repair</div>
+<div class="service">🎨 Painting</div>
+<div class="service">🪚 Carpentry</div>
+</div>
+</div>
+<div class="card">
+<h2>Book a Service</h2>
 <form id="booking">
-<label>Full Name / नाम</label>
-<input id="name" required placeholder="Enter your name">
-
-<label>Phone Number / फोन नम्बर</label>
-<input id="phone" type="tel" required placeholder="98XXXXXXXX">
-
-<label>Location / ठेगाना</label>
-<input id="location" required placeholder="Your location">
-
-<label>Select Service / सेवा छान्नुहोस्</label>
+<input id="name" placeholder="Your Full Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
 <select id="service" required>
-<option value="">Choose a service</option>
+<option value="">Select Service</option>
 <option>Plumbing</option>
-<option>Electrical</option>
+<option>Electrician</option>
 <option>AC Repair</option>
+<option>Home Repair</option>
 <option>Painting</option>
 <option>Carpentry</option>
-<option>Cleaning</option>
-<option>Masonry</option>
-<option>Other</option>
 </select>
-
-<label>Problem Details / समस्याको विवरण</label>
-<textarea id="problem" rows="4" placeholder="Describe your problem"></textarea>
-
-<button type="submit">Submit Booking / बुक गर्नुहोस्</button>
+<input id="location" placeholder="Your Location" required>
+<textarea id="details" placeholder="Describe your problem"></textarea>
+<button type="submit">Submit Booking</button>
 </form>
 <p id="message"></p>
 </div>
+<div class="card">
+<h2>Customer Support</h2>
+<p>RIGHT WAY AI + Human Customer Care</p>
+<p>Our team will help you find the right technician.</p>
+</div>
 </main>
-<footer>
-<strong>RIGHT WAY</strong><br>
-Your Home, Our Responsibility.<br>
-Nepal | © 2026
-</footer>
+<footer>RIGHT WAY © 2026 | All Nepal</footer>
 <script>
 document.getElementById("booking").addEventListener("submit",function(e){
 e.preventDefault();
-document.getElementById("message").textContent=
-"Thank you! Your demo request is ready. Admin confirmation is not connected yet.";
+const data={
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value,
+service:document.getElementById("service").value,
+location:document.getElementById("location").value,
+details:document.getElementById("details").value
+};
+const old=JSON.parse(localStorage.getItem("rightway_bookings")||"[]");
+old.push(data);
+localStorage.setItem("rightway_bookings",JSON.stringify(old));
+document.getElementById("message").textContent="Booking saved on this device. Please contact our team to confirm.";
+this.reset();
 });
+if("serviceWorker" in navigator){
+navigator.serviceWorker.register("service-worker.js").catch(()=>{});
+}
 </script>
 </body>
 </html>
