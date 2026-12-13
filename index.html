@@ -193,7 +193,59 @@ form.addEventListener("submit", async function(e) {
 
 loadServices();
 </script>
+<!-- RIGHT WAY ADMIN DASHBOARD -->
+<section id="adminPanel" style="display:none;padding:20px;background:#f2f5f8;color:#102b46">
+  <h2>RIGHT WAY ADMIN</h2>
+  <p>Welcome, Bkusaju</p>
+  <button onclick="loadAdminBookings()">Refresh Bookings</button>
+  <div id="adminBookings">Loading...</div>
+</section>
 
+<script>
+async function loadAdminBookings(){
+  const panel = document.getElementById('adminBookings');
+  panel.innerHTML = 'Loading bookings...';
+
+  const { data: { user } } = await db.auth.getUser();
+
+  if(!user){
+    panel.innerHTML = 'Please login first.';
+    return;
+  }
+
+  const { data: admin } = await db
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if(!admin){
+    panel.innerHTML = 'Admin access denied.';
+    return;
+  }
+
+  document.getElementById('adminPanel').style.display = 'block';
+
+  const { data, error } = await db
+    .from('bookings')
+    .select('*')
+    .order('created_at', { ascending:false });
+
+  if(error){
+    panel.innerHTML = 'Error: ' + error.message;
+    return;
+  }
+
+  panel.innerHTML = data.map(b => `
+    <div style="background:white;padding:12px;margin:10px 0;border-radius:10px">
+      <b>${b.customer_name}</b><br>
+      Phone: ${b.phone}<br>
+      Address: ${b.address || ''}<br>
+      Status: ${b.status}
+    </div>
+  `).join('') || 'No bookings yet';
+}
+</script>
 </body>
 </html>
 
