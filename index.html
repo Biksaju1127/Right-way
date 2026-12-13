@@ -1,1 +1,106 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="RIGHT WAY - Trusted Home Repair and Services Across Nepal">
+<title>RIGHT WAY | Home Services Nepal</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b40}
+header{background:#102b46;color:white;padding:28px 20px;text-align:center}
+header h1{font-size:34px;margin:0}
+header p{margin-bottom:0}
+main{max-width:700px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:15px;margin:16px 0;box-shadow:0 3px 12px #0001}
+h2{color:#102b46}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#edf3f9;padding:20px 8px;text-align:center;border-radius:10px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
+button{width:100%;background:#102b46;color:white;border:0;border-radius:9px;padding:15px;font-size:17px;font-weight:bold}
+footer{text-align:center;padding:25px;color:#65758a}
+</style>
+</head>
+<body>
+<header>
+<h1>RIGHT WAY</h1>
+<p>Your Trusted Home Repair & Services Platform</p>
+<p>Serving All Nepal</p>
+</header>
+<main>
+<section class="card">
+<h2>Welcome to RIGHT WAY</h2>
+<p>Book trusted technicians for your home and business. We help connect customers with the right service professionals.</p>
+</section>
+
+<section class="card">
+<h2>Our Services</h2>
+<div class="services">
+<div class="service">🔧 Plumbing</div>
+<div class="service">⚡ Electrical</div>
+<div class="service">❄️ AC Repair</div>
+<div class="service">🏠 Home Repair</div>
+<div class="service">🎨 Painting</div>
+<div class="service">🪚 Carpentry</div>
+<div class="service">🧹 Cleaning</div>
+<div class="service">🔨 Maintenance</div>
+</div>
+</section>
+
+<section class="card">
+<h2>Book a Service</h2>
+<form id="booking">
+<input id="name" placeholder="Full Name" required>
+<input id="phone" type="tel" placeholder="Phone Number" required>
+<select id="service" required>
+<option value="">Choose a Service</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>AC Repair</option>
+<option>Home Repair</option>
+<option>Painting</option>
+<option>Carpentry</option>
+<option>Cleaning</option>
+<option>Maintenance</option>
+</select>
+<input id="location" placeholder="Your City / Location" required>
+<textarea id="details" placeholder="Describe your problem"></textarea>
+<button type="submit">Submit Booking</button>
+</form>
+<p id="message" role="status"></p>
+</section>
+
+<section class="card">
+<h2>Customer Support</h2>
+<p>RIGHT WAY Customer Care</p>
+<p>We aim to provide AI-assisted and human customer support.</p>
+<p>Technician bookings require confirmation by the RIGHT WAY team.</p>
+</section>
+</main>
+<footer>RIGHT WAY © 2026 | All Nepal</footer>
+<script>
+document.getElementById("booking").addEventListener("submit",function(e){
+e.preventDefault();
+const booking={
+name:document.getElementById("name").value,
+phone:document.getElementById("phone").value,
+service:document.getElementById("service").value,
+location:document.getElementById("location").value,
+details:document.getElementById("details").value
+};
+try{
+const bookings=JSON.parse(localStorage.getItem("rightway_bookings")||"[]");
+bookings.push(booking);
+localStorage.setItem("rightway_bookings",JSON.stringify(bookings));
+document.getElementById("message").textContent="Booking saved on this device. Our team must confirm your appointment.";
+this.reset();
+}catch(error){
+document.getElementById("message").textContent="Unable to save booking on this device.";
+}
+});
+</script>
+</body>
+</html>
+
