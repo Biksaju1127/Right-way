@@ -277,6 +277,37 @@ async function adminLogin(){
   document.getElementById('adminLogin').style.display = 'none';
 }
 </script>
+<div id="resetPasswordBox" style="display:none;padding:20px">
+  <h2>Set New Admin Password</h2>
+  <input id="newPassword" type="password"
+    placeholder="New Password">
+  <button onclick="updateAdminPassword()">Update Password</button>
+  <p id="resetMessage"></p>
+</div>
+
+<script>
+async function updateAdminPassword(){
+  const password = document.getElementById('newPassword').value;
+  const msg = document.getElementById('resetMessage');
+
+  if(password.length < 8){
+    msg.innerText = 'Password must be at least 8 characters';
+    return;
+  }
+
+  const {error} = await db.auth.updateUser({password});
+
+  if(error){
+    msg.innerText = error.message;
+  } else {
+    msg.innerText = 'Password updated successfully!';
+  }
+}
+
+if(window.location.hash.includes('type=recovery')){
+  document.getElementById('resetPasswordBox').style.display = 'block';
+}
+</script>
 </body>
 </html>
 
