@@ -246,6 +246,37 @@ async function loadAdminBookings(){
   `).join('') || 'No bookings yet';
 }
 </script>
+<div id="adminLogin" style="padding:20px;background:#fff;color:#102b46">
+  <h2>RIGHT WAY Admin Login</h2>
+  <input id="adminEmail" type="email" placeholder="Admin Email"
+    style="padding:12px;width:100%;margin:8px 0">
+  <input id="adminPassword" type="password" placeholder="Password"
+    style="padding:12px;width:100%;margin:8px 0">
+  <button onclick="adminLogin()">Login</button>
+  <p id="loginMessage"></p>
+</div>
+
+<script>
+async function adminLogin(){
+  const email = document.getElementById('adminEmail').value;
+  const password = document.getElementById('adminPassword').value;
+  const msg = document.getElementById('loginMessage');
+
+  msg.innerText = 'Logging in...';
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email, password
+  });
+
+  if(error){
+    msg.innerText = error.message;
+    return;
+  }
+
+  await loadAdminBookings();
+  document.getElementById('adminLogin').style.display = 'none';
+}
+</script>
 </body>
 </html>
 
