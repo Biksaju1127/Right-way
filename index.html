@@ -582,7 +582,7 @@ const {data:admin,error}=await db.from("admin_users").select("user_id").eq("user
 window.loadAdminBookings=async function(){
 const panel=$("adminBookings");panel.textContent="Loading bookings...";
 try{
-await checkAdmin();const {data,error}=await db.from("bookings").select("*").order("created_at",{ascending:false});if(error)throw error;
+const {data,error}=await db.from("bookings").select("*").neq("status","rejected").order("created_at",{ascending:false});
 if(!data||!data.length){panel.textContent="No bookings yet.";return;}
 const ids=[...new Set(data.map(b=>b.service_id).filter(Boolean))],names={};
 if(ids.length){const {data:services,error:serviceError}=await db.from("services").select("id,name").in("id",ids);if(serviceError)throw serviceError;(services||[]).forEach(s=>names[s.id]=s.name);}
