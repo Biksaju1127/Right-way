@@ -308,6 +308,23 @@ if(window.location.hash.includes('type=recovery')){
   document.getElementById('resetPasswordBox').style.display = 'block';
 }
 </script>
+<script>
+async function updateBookingStatus(id, status) {
+  const { data, error } = await supabase
+    .from('bookings')
+    .update({ status: status })
+    .eq('id', id)
+    .select();
+
+  if (error) {
+    alert('Error: ' + error.message);
+    return;
+  }
+
+  alert('Booking ' + status + ' successfully!');
+  location.reload();
+}
+</script>
 </body>
 </html>
 
