@@ -20,14 +20,19 @@ h2{color:#102b46}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .service{background:#edf3f9;padding:20px 8px;text-align:center;border-radius:10px;font-weight:bold}
 input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px}
-button{width:100%;background:#102b46;color:white;border:0;border-radius:9px;padding:15px;font-size:17px;font-weight:bold;cursor:pointer}
+button{background:#102b46;color:white;border:0;border-radius:9px;padding:13px;font-size:16px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5}
 #message{padding:10px;border-radius:8px;line-height:1.5}
 footer{text-align:center;padding:25px;color:#65758a}
+.admin-card{background:white;color:#102b46;padding:15px;margin:12px 0;border-radius:10px}
+.admin-card button{width:auto;margin:5px 5px 5px 0}
+.confirm-btn{background:green}
+.reject-btn{background:#c62828}
 </style>
 </head>
 
 <body>
+
 <header>
 <h1>RIGHT WAY</h1>
 <p>Your Trusted Home Repair & Services Platform</p>
@@ -86,17 +91,14 @@ footer{text-align:center;padding:25px;color:#65758a}
 
 <footer>RIGHT WAY © 2026 | All Nepal</footer>
 
+<!-- SUPABASE CONNECTION -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 const SUPABASE_URL = "https://przradnpenpvstkcvyyx.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_RNlBKJxcO81_cVUhkytyRg_1pjoErdB";
 
-const db = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const form = document.getElementById("booking");
 const serviceSelect = document.getElementById("service");
@@ -105,11 +107,11 @@ const message = document.getElementById("message");
 
 let servicesLoaded = false;
 
+// LOAD SERVICES
 async function loadServices() {
   message.textContent = "Connecting to RIGHT WAY database...";
 
   try {
-    alert('Button clicked!');
     const { data, error } = await db
       .from("services")
       .select("id,name")
@@ -122,7 +124,8 @@ async function loadServices() {
       throw new Error("No services found.");
     }
 
-    serviceSelect.innerHTML = '<option value="">Choose a Service</option>';
+    serviceSelect.innerHTML =
+      '<option value="">Choose a Service</option>';
 
     data.forEach(item => {
       const option = document.createElement("option");
@@ -135,15 +138,17 @@ async function loadServices() {
     serviceSelect.disabled = false;
     submitBtn.disabled = false;
     submitBtn.textContent = "Submit Booking";
-    message.textContent = "RIGHT WAY services are ready. You can book now.";
+
+    message.textContent = "Services are ready. You can book now.";
 
   } catch (error) {
     console.error(error);
-    message.textContent = "Unable to connect to services. Please refresh and try again.";
+    message.textContent = "Unable to load services: " + error.message;
     submitBtn.textContent = "Connection Error";
   }
 }
 
+// CUSTOMER BOOKING
 form.addEventListener("submit", async function(e) {
   e.preventDefault();
 
@@ -177,15 +182,15 @@ form.addEventListener("submit", async function(e) {
     if (error) throw error;
 
     message.textContent =
-      "SUCCESS! Your RIGHT WAY booking has been received. Our team will contact you for confirmation.";
+      "SUCCESS! Your booking has been received. Our team will contact you.";
 
     form.reset();
     serviceSelect.value = "";
 
   } catch (error) {
     console.error(error);
-    message.textContent =
-      "Booking failed: " + error.message + ". Please try again.";
+    message.textContent = "Booking failed: " + error.message;
+
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Submit Booking";
@@ -194,171 +199,177 @@ form.addEventListener("submit", async function(e) {
 
 loadServices();
 </script>
-<!-- RIGHT WAY ADMIN DASHBOARD -->
+
+<!-- ADMIN DASHBOARD -->
 <section id="adminPanel" style="display:none;padding:20px;background:#f2f5f8;color:#102b46">
   <h2>RIGHT WAY ADMIN</h2>
-  <p>Welcome, Bkusaju</p>
+  <p>Welcome, Admin</p>
   <button onclick="loadAdminBookings()">Refresh Bookings</button>
   <div id="adminBookings">Loading...</div>
 </section>
 
-<script>
-
-async function loadAdminBookings(){
-  const panel = document.getElementById('adminBookings');
-  panel.innerHTML = 'Loading bookings...';
-
-  const { data: { user } } = await db.auth.getUser();
-
-  if(!user){
-    panel.innerHTML = 'Please login first.';
-    return;
-  }
-
-  const { data: admin } = await db
-    .from('admin_users')
-    .select('user_id')
-    .eq('user_id', user.id)
-    .maybeSingle();
-
-  if(!admin){
-    panel.innerHTML = 'Admin access denied.';
-    return;
-  }
-
-  document.getElementById('adminPanel').style.display = 'block';
-
-  const { data, error } = await db
-    .from('bookings')
-    .select('*')
-    .order('created_at', { ascending:false });
-
-  if(error){
-    panel.innerHTML = 'Error: ' + error.message;
-    return;
-  }
-
-  panel.innerHTML = data.map(b => `
-    <div style="background:white;color:#102b46;padding:15px;margin:12px 0;border-radius:10px">
-      <b>${b.customer_name || ''}</b><br>
-      Phone: ${b.phone || ''}<br>
-      Address: ${b.address || ''}<br>
-      Status: <b>${b.status || 'Pending'}</b><br><br>
-
-      <button onclick="updateBookingStatus('${b.id}','confirmed')"
-        style="background:green;color:white;padding:10px;border:0;border-radius:6px">
-        Confirm
-      </button>
-
-      <button onclick="updateBookingStatus('${b.id}','rejected')"
-        style="background:#c62828;color:white;padding:10px;border:0;border-radius:6px">
-        Reject
-      </button>
-    </div>
-  `).join('') || 'No bookings yet';
-}
-
-</script>
+<!-- ADMIN LOGIN -->
 <div id="adminLogin" style="padding:20px;background:#fff;color:#102b46">
   <h2>RIGHT WAY Admin Login</h2>
-  <input id="adminEmail" type="email" placeholder="Admin Email"
-    style="padding:12px;width:100%;margin:8px 0">
-  <input id="adminPassword" type="password" placeholder="Password"
-    style="padding:12px;width:100%;margin:8px 0">
+  <input id="adminEmail" type="email" placeholder="Admin Email">
+  <input id="adminPassword" type="password" placeholder="Password">
   <button onclick="adminLogin()">Login</button>
   <p id="loginMessage"></p>
 </div>
 
 <script>
-async function adminLogin(){
-  const email = document.getElementById('adminEmail').value;
-  const password = document.getElementById('adminPassword').value;
-  const msg = document.getElementById('loginMessage');
 
-  msg.innerText = 'Logging in...';
+// ADMIN LOGIN
+window.adminLogin = async function() {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const msg = document.getElementById("loginMessage");
 
-  const {data,error} = await db.auth.signInWithPassword({
-    email, password
+  msg.textContent = "Logging in...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
   });
 
-  if(error){
-    msg.innerText = error.message;
+  if (error) {
+    msg.textContent = error.message;
     return;
   }
 
   await loadAdminBookings();
-  document.getElementById('adminLogin').style.display = 'none';
-}
 
-async function updateBookingStatus(id, status) {
-  alert('Button clicked!');
+  if (document.getElementById("adminPanel").style.display === "block") {
+    document.getElementById("adminLogin").style.display = "none";
+  }
+};
+
+// LOAD ADMIN BOOKINGS
+window.loadAdminBookings = async function() {
+  const panel = document.getElementById("adminBookings");
+  panel.innerHTML = "Loading bookings...";
+
+  const { data: { user }, error: authError } = await db.auth.getUser();
+
+  if (authError || !user) {
+    panel.innerHTML = "Please login first.";
+    return;
+  }
+
+  const { data: admin, error: adminError } = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (adminError) {
+    panel.innerHTML = "Admin check error: " + adminError.message;
+    return;
+  }
+
+  if (!admin) {
+    panel.innerHTML = "Admin access denied.";
+    return;
+  }
+
+  document.getElementById("adminPanel").style.display = "block";
 
   const { data, error } = await db
-    .from('bookings')
+    .from("bookings")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    panel.innerHTML = "Booking error: " + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    panel.innerHTML = "No bookings yet.";
+    return;
+  }
+
+  panel.innerHTML = data.map(b => `
+    <div class="admin-card">
+      <b>${b.customer_name || ""}</b><br>
+      Phone: ${b.phone || ""}<br>
+      Address: ${b.address || ""}<br>
+      Status: <b>${b.status || "Pending"}</b><br><br>
+
+      <button class="confirm-btn"
+        onclick="updateBookingStatus('${b.id}','confirmed')">
+        Confirm
+      </button>
+
+      <button class="reject-btn"
+        onclick="updateBookingStatus('${b.id}','rejected')">
+        Reject
+      </button>
+    </div>
+  `).join("");
+};
+
+// UPDATE BOOKING STATUS
+window.updateBookingStatus = async function(id, status) {
+  const panel = document.getElementById("adminBookings");
+
+  panel.innerHTML = "Updating booking...";
+
+  const { data, error } = await db
+    .from("bookings")
     .update({ status: status })
-    .eq('id', id)
+    .eq("id", id)
     .select();
 
   if (error) {
-    alert('Error: ' + error.message);
+    alert("Update failed: " + error.message);
+    await loadAdminBookings();
     return;
   }
 
-  alert('Booking ' + status + ' successfully!');
+  if (!data || data.length === 0) {
+    alert("No booking updated. Check Supabase permissions (RLS).");
+    await loadAdminBookings();
+    return;
+  }
+
+  alert("Booking " + status + " successfully!");
   await loadAdminBookings();
-}
+};
 
 </script>
-<div id="resetPasswordBox" style="display:none;padding:20px">
+
+<!-- RESET PASSWORD -->
+<div id="resetPasswordBox" style="display:none;padding:20px;background:white">
   <h2>Set New Admin Password</h2>
-  <input id="newPassword" type="password"
-    placeholder="New Password">
+  <input id="newPassword" type="password" placeholder="New Password">
   <button onclick="updateAdminPassword()">Update Password</button>
   <p id="resetMessage"></p>
 </div>
 
 <script>
-async function updateAdminPassword(){
-  const password = document.getElementById('newPassword').value;
-  const msg = document.getElementById('resetMessage');
+window.updateAdminPassword = async function() {
+  const password = document.getElementById("newPassword").value;
+  const msg = document.getElementById("resetMessage");
 
-  if(password.length < 8){
-    msg.innerText = 'Password must be at least 8 characters';
+  if (password.length < 8) {
+    msg.textContent = "Password must be at least 8 characters.";
     return;
   }
 
-  const {error} = await db.auth.updateUser({password});
-
-  if(error){
-    msg.innerText = error.message;
-  } else {
-    msg.innerText = 'Password updated successfully!';
-  }
-}
-
-if(window.location.hash.includes('type=recovery')){
-  document.getElementById('resetPasswordBox').style.display = 'block';
-}
-</script>
-<script>
-
-async function updateBookingStatus(id, status) {
-  const { data, error } = await db
-    .from('bookings')
-    .update({ status: status })
-    .eq('id', id)
-    .select();
+  const { error } = await db.auth.updateUser({ password });
 
   if (error) {
-    alert('Error: ' + error.message);
-    return;
+    msg.textContent = error.message;
+  } else {
+    msg.textContent = "Password updated successfully!";
   }
+};
 
-  alert('Booking ' + status + ' successfully!');
-  await loadAdminBookings();
+if (window.location.hash.includes("type=recovery")) {
+  document.getElementById("resetPasswordBox").style.display = "block";
 }
-
 </script>
+
 </body>
 </html>
-
