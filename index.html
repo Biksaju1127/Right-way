@@ -483,6 +483,99 @@ if (window.location.hash.includes("type=recovery")) {
   document.getElementById("resetPasswordBox").style.display = "block";
 }
 </script>
+<section class="card" id="adminTechnicians">
+  <h2>Technician Requests</h2>
+  <button onclick="loadAdminTechnicians()">Load Technician Requests</button>
+  <div id="technicianList"></div>
+</section>
 
+<script>
+async function loadAdminTechnicians() {
+  const panel = document.getElementById('technicianList');
+  panel.innerHTML = 'Loading...';
+
+  const { data: { user } } = await db.auth.getUser();
+
+  if (!user) {
+    panel.innerHTML = 'Please login as Admin first.';
+    return;
+  }
+
+  const { data: admin } = await db
+    .from('admin_users')
+    .select('user_id')
+    .eq('user_id', user.id)
+    .maybeSingle();
+
+  if (!admin) {
+    panel.innerHTML = 'Admin access denied.';
+    return;
+  }
+
+  const { data, error } = await db
+    .from('technicians')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    panel.innerHTML = error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    panel.innerHTML = 'No technician requests yet.';
+    return;
+  }
+
+  panel.innerHTML = '';
+
+  data.forEach(tech => {
+    const item = document.createElement('div');
+    item.className = 'card';
+
+    item.innerHTML = `
+      <h3>${tech.full_name}</h3>
+      <p>Phone: ${tech.phone}</p>
+      <p>City: ${tech.city}</p>
+      <p>Service: ${tech.services_type}</p>
+      <p>Status: ${tech.active ? 'Approved' : 'Pending'}</p>
+      <button onclick="approveTechnician('${tech.id}')">Approve</button>
+      <button onclick="rejectTechnician('${tech.id}')">Reject</button>
+    `;
+
+    panel.appendChild(item);
+  });
+}
+
+async function approveTechnician(id) {
+  const { error } = await db
+    .from('technicians')
+    .update({ active: true })
+    .eq('id', id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert('Technician Approved!');
+  loadAdminTechnicians();
+}
+
+async function rejectTechnician(id) {
+  const { error } = await db
+    .from('technicians')
+    .update({ active: false })
+    .eq('id', id);
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  alert('Technician Rejected!');
+  loadAdminTechnicians();
+}
+</script>
 </body>
 </html>
