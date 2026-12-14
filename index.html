@@ -289,6 +289,25 @@ async function adminLogin(){
   await loadAdminBookings();
   document.getElementById('adminLogin').style.display = 'none';
 }
+
+async function updateBookingStatus(id, status) {
+  alert('Button clicked!');
+
+  const { data, error } = await db
+    .from('bookings')
+    .update({ status: status })
+    .eq('id', id)
+    .select();
+
+  if (error) {
+    alert('Error: ' + error.message);
+    return;
+  }
+
+  alert('Booking ' + status + ' successfully!');
+  await loadAdminBookings();
+}
+
 </script>
 <div id="resetPasswordBox" style="display:none;padding:20px">
   <h2>Set New Admin Password</h2>
