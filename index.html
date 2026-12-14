@@ -10,32 +10,112 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b40}
-header{background:#102b46;color:white;padding:30px 15px;text-align:center}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f3f6fa;
+  color:#172b40;
+}
+header{
+  background:#102b46;
+  color:white;
+  padding:30px 15px;
+  text-align:center;
+}
 header h1{font-size:36px;margin:0}
 header p{margin:8px 0}
 main{max-width:750px;margin:auto;padding:15px}
-.card{background:white;padding:20px;border-radius:15px;margin:16px 0;box-shadow:0 3px 12px #0001}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  margin:16px 0;
+  box-shadow:0 3px 12px #0001;
+}
 h2{color:#102b46;margin-top:0}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{background:#edf3f9;padding:20px 8px;text-align:center;border-radius:10px;font-weight:bold}
-input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px;background:white}
+.services{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.service{
+  background:#edf3f9;
+  padding:20px 8px;
+  text-align:center;
+  border-radius:10px;
+  font-weight:bold;
+}
+input,select,textarea{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #ccd4df;
+  border-radius:8px;
+  font-size:16px;
+  background:white;
+}
 textarea{min-height:85px}
-button{background:#102b46;color:white;border:0;border-radius:9px;padding:13px;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
+button{
+  background:#102b46;
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:13px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
 button.full{width:100%;margin-top:8px}
 .green{background:#287a45}
 .red{background:#c62828}
 .gray{background:#60758a}
-.admin-card,.request-card{background:#f3f6fa;padding:15px;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}
+.admin-card,.request-card{
+  background:#f3f6fa;
+  padding:15px;
+  margin:12px 0;
+  border-radius:10px;
+  overflow-wrap:anywhere;
+}
 .admin-card button,.request-card button{margin:5px 5px 0 0}
 .status{font-weight:bold;color:#287a45}
-.message{padding:10px;border-radius:8px;line-height:1.5;overflow-wrap:anywhere}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none;background:#ffffff22;padding:9px 12px;border-radius:8px}
+.message{
+  padding:10px;
+  border-radius:8px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  background:#f1f5f9;
+}
+nav{
+  display:flex;
+  gap:8px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  background:#ffffff22;
+  padding:9px 12px;
+  border-radius:8px;
+}
+nav a:hover{background:#ffffff40}
 footer{text-align:center;padding:25px;color:#65758a}
 .hidden{display:none!important}
 .small{font-size:13px;color:#68798c}
+hr{border:0;border-top:1px solid #ddd;margin:22px 0}
+.account-info{
+  background:#edf3f9;
+  padding:12px;
+  border-radius:8px;
+  overflow-wrap:anywhere;
+}
+@media(max-width:480px){
+  header h1{font-size:30px}
+  .card{padding:16px}
+  nav a{font-size:13px;padding:8px}
+}
 </style>
 </head>
 
@@ -45,6 +125,7 @@ footer{text-align:center;padding:25px;color:#65758a}
 <h1>RIGHT WAY</h1>
 <p>Your Trusted Home Repair & Services Platform</p>
 <p>Serving All Nepal</p>
+
 <nav>
 <a href="#services">Services</a>
 <a href="#customerDashboard">My Account</a>
@@ -79,46 +160,77 @@ footer{text-align:center;padding:25px;color:#65758a}
 
 <section class="card" id="customerDashboard">
 <h2>Customer Dashboard</h2>
-<p>Login with your mobile number to manage your bookings.</p>
+<p>Register or login using your email address.</p>
 
-<div id="customerLoginBox">
-<input id="customerMobile" type="tel" inputmode="tel" placeholder="+97798XXXXXXXX">
+<div id="customerAuthBox">
 
-<button class="full" id="sendCustomerOTP">Send OTP</button>
+<h3>Create Customer Account</h3>
 
-<input id="customerOTP" type="text" inputmode="numeric" placeholder="Enter OTP">
+<form id="customerRegisterForm">
+<input id="customerRegName" placeholder="Full Name" required>
+<input id="customerRegEmail" type="email" placeholder="Email Address" required>
+<input id="customerRegPassword" type="password"
+minlength="8" placeholder="Create Password (minimum 8 characters)" required>
+<button class="full green" type="submit">Create Account</button>
+</form>
 
-<button class="full green" id="verifyCustomerOTP">Verify OTP & Login</button>
+<hr>
+
+<h3>Customer Login</h3>
+
+<form id="customerLoginForm">
+<input id="customerLoginEmail" type="email" placeholder="Email Address" required>
+<input id="customerLoginPassword" type="password" placeholder="Password" required>
+<button class="full" type="submit">Login to My Account</button>
+</form>
 
 <p id="customerAuthMessage" class="message" role="status"></p>
+
 </div>
 
 <div id="customerBookingsBox" class="hidden">
+
+<h3>My Account</h3>
+<div id="customerAccountInfo" class="account-info"></div>
+
 <h3>My Bookings</h3>
 <button class="full" id="refreshMyBookings">Refresh My Bookings</button>
+
 <div id="myBookings">Your bookings will appear here.</div>
+
 <button class="full gray" id="customerLogout">Logout</button>
 </div>
+
 </section>
 
 <!-- CUSTOMER BOOKING -->
 
 <section class="card" id="booking">
 <h2>Book a Service</h2>
+
+<p class="small">Login to your customer account before submitting a booking.</p>
+
 <form id="bookingForm">
+
 <input id="customerName" placeholder="Full Name" required>
-<input id="customerPhone" type="tel" placeholder="Phone Number" required>
+
+<input id="customerPhone" type="tel" placeholder="Contact Phone Number" required>
 
 <select id="serviceSelect" required disabled>
 <option value="">Loading services...</option>
 </select>
 
 <input id="customerLocation" placeholder="Your City / Location" required>
+
 <textarea id="customerDetails" placeholder="Describe your problem"></textarea>
 
-<button class="full" id="bookingButton" type="submit" disabled>Loading...</button>
+<button class="full" id="bookingButton" type="submit" disabled>
+Loading...
+</button>
+
 </form>
-<p id="bookingMessage" class="message" role="status" aria-live="polite"></p>
+
+<p id="bookingMessage" class="message" role="status"></p>
 </section>
 
 <!-- TECHNICIAN REGISTRATION -->
@@ -128,8 +240,11 @@ footer{text-align:center;padding:25px;color:#65758a}
 <p>Register with RIGHT WAY and grow your service business.</p>
 
 <form id="technicianForm">
+
 <input id="techName" placeholder="Full Name" required>
+
 <input id="techPhone" type="tel" placeholder="Phone Number" required>
+
 <input id="techCity" placeholder="City / District" required>
 
 <select id="techService" required>
@@ -146,9 +261,14 @@ footer{text-align:center;padding:25px;color:#65758a}
 </select>
 
 <input id="techEmail" type="email" placeholder="Email Address" required>
-<input id="techPassword" type="password" minlength="8" placeholder="Password (minimum 8 characters)" required>
 
-<button class="full" id="techRegisterButton" type="submit">Create Technician Account</button>
+<input id="techPassword" type="password" minlength="8"
+placeholder="Password (minimum 8 characters)" required>
+
+<button class="full" id="techRegisterButton" type="submit">
+Create Technician Account
+</button>
+
 </form>
 
 <p id="techMessage" class="message" role="status"></p>
@@ -158,6 +278,7 @@ footer{text-align:center;padding:25px;color:#65758a}
 
 <section class="card">
 <h2>Technician Login</h2>
+
 <form id="techLoginForm">
 <input id="techLoginEmail" type="email" placeholder="Technician Email" required>
 <input id="techLoginPassword" type="password" placeholder="Password" required>
@@ -187,42 +308,55 @@ footer{text-align:center;padding:25px;color:#65758a}
 <!-- ADMIN LOGIN -->
 
 <section class="card" id="adminLogin" style="max-width:750px;margin:20px auto">
+
 <h2>RIGHT WAY Admin Login</h2>
+
 <form id="adminLoginForm">
 <input id="adminEmail" type="email" placeholder="Admin Email" required>
 <input id="adminPassword" type="password" placeholder="Password" required>
 <button class="full" type="submit">Admin Login</button>
 </form>
+
 <p id="loginMessage" class="message"></p>
+
 </section>
 
 <!-- ADMIN DASHBOARD -->
 
 <section class="card hidden" id="adminPanel" style="max-width:750px;margin:20px auto">
+
 <h2>RIGHT WAY ADMIN DASHBOARD</h2>
 <p>Welcome, Admin</p>
 
 <button class="full" onclick="loadAdminBookings()">Refresh Bookings</button>
+
 <div id="adminBookings">Bookings will appear here.</div>
 
 <hr>
 
 <h2>Technician Requests</h2>
+
 <button class="full green" onclick="loadAdminTechnicians()">Load Technician Requests</button>
+
 <div id="technicianList">Technician requests will appear here.</div>
 
 <button class="full gray" id="adminLogoutButton">Logout Admin</button>
+
 </section>
 
 <!-- PASSWORD RESET -->
 
 <section class="card hidden" id="resetPasswordBox" style="max-width:750px;margin:20px auto">
+
 <h2>Set New Password</h2>
+
 <form id="resetPasswordForm">
 <input id="newPassword" type="password" minlength="8" placeholder="New Password" required>
 <button class="full" type="submit">Update Password</button>
 </form>
+
 <p id="resetMessage" class="message"></p>
+
 </section>
 
 <footer>RIGHT WAY © 2026 | All Nepal</footer>
@@ -230,7 +364,10 @@ footer{text-align:center;padding:25px;color:#65758a}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-/* SUPABASE CONNECTION */
+
+/* ==================================
+   SUPABASE CONNECTION
+================================== */
 
 const SUPABASE_URL = "https://przradnpenpvstkcvyyx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RNlBKJxcO81_cVUhkytyRg_1pjoErdB";
@@ -243,17 +380,26 @@ function showMessage(id,text){
   $(id).textContent = text;
 }
 
-/* CUSTOMER SERVICES */
+function setButton(button,text,disabled=false){
+  button.textContent = text;
+  button.disabled = disabled;
+}
+
+/* ==================================
+   LOAD SERVICES
+================================== */
 
 let servicesLoaded = false;
 
 async function loadServices(){
+
   const select = $("serviceSelect");
   const button = $("bookingButton");
 
   showMessage("bookingMessage","Connecting to database...");
 
   try{
+
     const {data,error} = await db
       .from("services")
       .select("id,name")
@@ -261,151 +407,193 @@ async function loadServices(){
       .order("name");
 
     if(error) throw error;
-    if(!data || !data.length) throw new Error("No active services found.");
+
+    if(!data || !data.length){
+      throw new Error("No active services found.");
+    }
 
     select.innerHTML = '<option value="">Choose a Service</option>';
 
     data.forEach(item=>{
+
       const option = document.createElement("option");
+
       option.value = item.id;
       option.textContent = item.name;
+
       select.appendChild(option);
+
     });
 
     servicesLoaded = true;
+
     select.disabled = false;
-    button.disabled = false;
-    button.textContent = "Submit Booking";
+
+    setButton(button,"Submit Booking",false);
 
     showMessage("bookingMessage","Services are ready.");
 
   }catch(error){
+
     showMessage("bookingMessage","Service loading error: "+error.message);
-    button.textContent = "Connection Error";
-  }
-}
 
-/* CUSTOMER PHONE FORMAT */
+    setButton(button,"Connection Error",true);
 
-function normalizeNepalPhone(value){
-  let phone = value.replace(/[\s-]/g,"");
-
-  if(phone.startsWith("98") || phone.startsWith("97")){
-    phone = "+977" + phone;
-  }else if(phone.startsWith("977")){
-    phone = "+" + phone;
   }
 
-  return phone;
 }
 
-/* SEND CUSTOMER OTP */
+/* ==================================
+   CUSTOMER REGISTRATION
+================================== */
 
-$("sendCustomerOTP").addEventListener("click",async()=>{
-  const phone = normalizeNepalPhone(
-    $("customerMobile").value.trim()
-  );
+$("customerRegisterForm").addEventListener("submit",async e=>{
 
-  if(!/^\+9779[78]\d{8}$/.test(phone)){
-    showMessage(
-      "customerAuthMessage",
-      "Enter a valid Nepal mobile number, e.g. +97798XXXXXXXX."
-    );
+  e.preventDefault();
+
+  const name = $("customerRegName").value.trim();
+  const email = $("customerRegEmail").value.trim();
+  const password = $("customerRegPassword").value;
+
+  if(password.length < 8){
+    showMessage("customerAuthMessage","Password must contain at least 8 characters.");
     return;
   }
 
-  const button = $("sendCustomerOTP");
-  button.disabled = true;
-  button.textContent = "Sending OTP...";
+  const button = e.submitter;
+
+  setButton(button,"Creating Account...",true);
 
   try{
-    const {error} = await db.auth.signInWithOtp({
-      phone:phone
+
+    const {data,error} = await db.auth.signUp({
+
+      email:email,
+      password:password,
+
+      options:{
+        data:{
+          full_name:name,
+          account_type:"customer"
+        }
+      }
+
     });
 
     if(error) throw error;
 
-    $("customerMobile").value = phone;
+    if(data.session && data.user){
 
-    showMessage(
-      "customerAuthMessage",
-      "OTP request sent. Check your SMS."
-    );
+      await showCustomerDashboard(data.user);
+
+      showMessage("customerAuthMessage","Customer account created successfully!");
+
+    }else{
+
+      showMessage(
+        "customerAuthMessage",
+        "Account created. Please verify your email, then login."
+      );
+
+    }
+
+    $("customerRegisterForm").reset();
 
   }catch(error){
-    showMessage(
-      "customerAuthMessage",
-      "OTP error: "+error.message
-    );
+
+    showMessage("customerAuthMessage","Registration error: "+error.message);
+
   }finally{
-    button.disabled = false;
-    button.textContent = "Send OTP";
+
+    setButton(button,"Create Account",false);
+
   }
+
 });
 
-/* VERIFY CUSTOMER OTP */
+/* ==================================
+   CUSTOMER LOGIN
+================================== */
 
-$("verifyCustomerOTP").addEventListener("click",async()=>{
-  const phone = normalizeNepalPhone(
-    $("customerMobile").value.trim()
-  );
+$("customerLoginForm").addEventListener("submit",async e=>{
 
-  const token = $("customerOTP").value.trim();
+  e.preventDefault();
 
-  if(!/^\+9779[78]\d{8}$/.test(phone)){
-    showMessage("customerAuthMessage","Enter a valid mobile number first.");
-    return;
-  }
+  const email = $("customerLoginEmail").value.trim();
+  const password = $("customerLoginPassword").value;
 
-  if(!token){
-    showMessage("customerAuthMessage","Enter OTP first.");
-    return;
-  }
+  const button = e.submitter;
 
-  const button = $("verifyCustomerOTP");
-  button.disabled = true;
-  button.textContent = "Verifying...";
+  setButton(button,"Logging in...",true);
 
   try{
-    const {data,error} = await db.auth.verifyOtp({
-      phone:phone,
-      token:token,
-      type:"sms"
+
+    const {data,error} = await db.auth.signInWithPassword({
+      email:email,
+      password:password
     });
 
     if(error) throw error;
-    if(!data.user) throw new Error("Customer login failed.");
 
-    $("customerLoginBox").classList.add("hidden");
-    $("customerBookingsBox").classList.remove("hidden");
+    const accountType = data.user.user_metadata?.account_type;
+
+    if(accountType !== "customer"){
+      await db.auth.signOut();
+      throw new Error("This account is not registered as a customer.");
+    }
+
+    await showCustomerDashboard(data.user);
 
     showMessage("customerAuthMessage","Login successful!");
 
-    await loadMyBookings();
+    $("customerLoginForm").reset();
 
   }catch(error){
-    showMessage(
-      "customerAuthMessage",
-      "Verification error: "+error.message
-    );
+
+    showMessage("customerAuthMessage","Login error: "+error.message);
+
   }finally{
-    button.disabled = false;
-    button.textContent = "Verify OTP & Login";
+
+    setButton(button,"Login to My Account",false);
+
   }
+
 });
 
-/* CUSTOMER MY BOOKINGS */
+/* ==================================
+   CUSTOMER DASHBOARD
+================================== */
+
+async function showCustomerDashboard(user){
+
+  $("customerAuthBox").classList.add("hidden");
+  $("customerBookingsBox").classList.remove("hidden");
+
+  $("customerAccountInfo").textContent =
+    "Logged in as: "+(user.email || "Customer");
+
+  await loadMyBookings();
+
+}
+
+/* ==================================
+   CUSTOMER MY BOOKINGS
+================================== */
 
 async function loadMyBookings(){
+
   const panel = $("myBookings");
+
   panel.textContent = "Loading your bookings...";
 
   try{
+
     const {data:{user},error:authError} = await db.auth.getUser();
 
     if(authError) throw authError;
-    if(!user || !user.phone){
-      throw new Error("Please login using your mobile number.");
+
+    if(!user){
+      throw new Error("Please login first.");
     }
 
     const {data,error} = await db
@@ -417,27 +605,47 @@ async function loadMyBookings(){
     if(error) throw error;
 
     if(!data || !data.length){
+
       panel.textContent = "No bookings found in your account yet.";
+
       return;
+
+    }
+
+    const serviceIds = [...new Set(data.map(b=>b.service_id).filter(Boolean))];
+
+    const serviceNames = {};
+
+    if(serviceIds.length){
+
+      const {data:services,error:serviceError} = await db
+        .from("services")
+        .select("id,name")
+        .in("id",serviceIds);
+
+      if(serviceError) throw serviceError;
+
+      (services || []).forEach(s=>{
+        serviceNames[s.id] = s.name;
+      });
+
     }
 
     panel.replaceChildren();
 
-    for(const booking of data){
+    data.forEach(booking=>{
+
       const card = document.createElement("div");
       card.className = "admin-card";
 
-      const serviceResult = await db
-        .from("services")
-        .select("name")
-        .eq("id",booking.service_id)
-        .maybeSingle();
-
       const title = document.createElement("h3");
-      title.textContent = serviceResult.data?.name || "Service";
+
+      title.textContent = serviceNames[booking.service_id] || "Service";
+
       card.appendChild(title);
 
       const details = [
+
         "Booking ID: "+booking.id,
         "Customer: "+(booking.customer_name || ""),
         "Location: "+(booking.address || ""),
@@ -448,95 +656,161 @@ async function loadMyBookings(){
           ? new Date(booking.created_at).toLocaleString()
           : ""
         )
+
       ];
 
       details.forEach(value=>{
+
         const p = document.createElement("p");
+
         p.textContent = value;
+
         card.appendChild(p);
+
       });
 
       panel.appendChild(card);
-    }
+
+    });
 
   }catch(error){
+
     panel.textContent = "Error: "+error.message;
+
   }
+
 }
 
 $("refreshMyBookings").addEventListener("click",loadMyBookings);
 
-/* RESTORE CUSTOMER SESSION */
+/* ==================================
+   RESTORE CUSTOMER SESSION
+================================== */
 
 async function restoreCustomerSession(){
-  try{
-    const {data:{user}} = await db.auth.getUser();
 
-    if(user && user.phone){
-      $("customerLoginBox").classList.add("hidden");
-      $("customerBookingsBox").classList.remove("hidden");
-      await loadMyBookings();
+  try{
+
+    const {data:{user},error} = await db.auth.getUser();
+
+    if(error || !user) return;
+
+    if(user.user_metadata?.account_type === "customer"){
+
+      await showCustomerDashboard(user);
+
     }
+
   }catch(error){
+
     console.log("Customer session restore:",error.message);
+
   }
+
 }
 
-/* CUSTOMER LOGOUT */
+/* ==================================
+   CUSTOMER LOGOUT
+================================== */
 
 $("customerLogout").addEventListener("click",async()=>{
+
   const {error} = await db.auth.signOut();
 
   if(error){
+
     showMessage("customerAuthMessage",error.message);
+
     return;
+
   }
 
   $("customerBookingsBox").classList.add("hidden");
-  $("customerLoginBox").classList.remove("hidden");
-  $("customerOTP").value = "";
+  $("customerAuthBox").classList.remove("hidden");
 
   showMessage("customerAuthMessage","You have logged out successfully.");
+
 });
 
-/* CUSTOMER BOOKING */
+/* ==================================
+   CUSTOMER BOOKING
+================================== */
 
 $("bookingForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   if(!servicesLoaded){
+
     showMessage("bookingMessage","Please wait for services to load.");
+
     return;
+
   }
 
   const {data:{user},error:authError} = await db.auth.getUser();
 
   if(authError){
-    showMessage("bookingMessage","Could not check login status: "+authError.message);
+
+    showMessage("bookingMessage",authError.message);
+
     return;
+
+  }
+
+  if(!user){
+
+    showMessage("bookingMessage","Please login to your customer account before booking.");
+
+    $("customerDashboard").scrollIntoView({behavior:"smooth"});
+
+    return;
+
+  }
+
+  if(user.user_metadata?.account_type !== "customer"){
+
+    showMessage("bookingMessage","Please login using your customer account.");
+
+    return;
+
   }
 
   const booking = {
+
     customer_name:$("customerName").value.trim(),
+
     phone:$("customerPhone").value.trim(),
+
     service_id:$("serviceSelect").value,
+
     address:$("customerLocation").value.trim(),
+
     description:$("customerDetails").value.trim() || null,
+
     status:"pending",
-    customer_user_id:user && user.phone ? user.id : null
+
+    customer_user_id:user.id
+
   };
 
   if(!booking.service_id){
+
     showMessage("bookingMessage","Please select a service.");
+
     return;
+
   }
 
   const button = $("bookingButton");
-  button.disabled = true;
-  button.textContent = "Submitting...";
+
+  setButton(button,"Submitting...",true);
 
   try{
-    const {error} = await db.from("bookings").insert([booking]);
+
+    const {error} = await db
+      .from("bookings")
+      .insert([booking]);
 
     if(error) throw error;
 
@@ -544,127 +818,207 @@ $("bookingForm").addEventListener("submit",async e=>{
 
     $("bookingForm").reset();
 
-    if(user && user.phone){
-      await loadMyBookings();
-    }
+    await loadMyBookings();
 
   }catch(error){
+
     showMessage("bookingMessage","Booking failed: "+error.message);
+
   }finally{
-    button.disabled = false;
-    button.textContent = "Submit Booking";
+
+    setButton(button,"Submit Booking",false);
+
   }
+
 });
 
-/* TECHNICIAN REGISTRATION */
+/* ==================================
+   TECHNICIAN REGISTRATION
+================================== */
 
 function getTechDetails(){
+
   return {
+
     full_name:$("techName").value.trim(),
+
     phone:$("techPhone").value.trim(),
+
     city:$("techCity").value.trim(),
+
     services_type:$("techService").value,
+
     email:$("techEmail").value.trim(),
+
     password:$("techPassword").value
+
   };
+
 }
 
 $("technicianForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   const d = getTechDetails();
+
   const button = $("techRegisterButton");
 
   if(d.password.length < 8){
+
     showMessage("techMessage","Password must be at least 8 characters.");
+
     return;
+
   }
 
-  button.disabled = true;
-  button.textContent = "Creating Account...";
+  setButton(button,"Creating Account...",true);
 
   try{
+
     const {data,error} = await db.auth.signUp({
+
       email:d.email,
+
       password:d.password,
+
       options:{
+
         data:{
+
           full_name:d.full_name,
+
           phone:d.phone,
+
           city:d.city,
+
           services_type:d.services_type,
+
           account_type:"technician"
+
         }
+
       }
+
     });
 
     if(error) throw error;
 
     if(data.session && data.user){
+
       await saveTechnician(d,data.user.id);
+
     }else{
+
       showMessage(
         "techMessage",
-        "Account created! Verify your email. Then login below and complete your profile using the same details."
+        "Account created! Verify your email. Then login below to complete your profile."
       );
+
     }
 
   }catch(error){
+
     showMessage("techMessage","Registration error: "+error.message);
+
   }finally{
-    button.disabled = false;
-    button.textContent = "Create Technician Account";
+
+    setButton(button,"Create Technician Account",false);
+
   }
+
 });
 
-/* SAVE TECHNICIAN PROFILE */
+/* ==================================
+   SAVE TECHNICIAN PROFILE
+================================== */
 
 async function saveTechnician(d,userId){
+
   const {error} = await db.from("technicians").insert([{
+
     user_id:userId,
+
     full_name:d.full_name,
+
     phone:d.phone,
+
     city:d.city,
+
     services_type:d.services_type,
+
     active:false
+
   }]);
 
   if(error){
+
     if(error.code === "23505"){
+
       showMessage("techMessage","Technician profile already exists.");
+
     }else{
+
       showMessage("techMessage","Profile error: "+error.message);
+
     }
+
     return;
+
   }
 
   showMessage("techMessage","Registration successful! Waiting for Admin approval.");
+
   $("technicianForm").reset();
+
 }
 
-/* TECHNICIAN LOGIN */
+/* ==================================
+   TECHNICIAN LOGIN
+================================== */
 
 $("techLoginForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   showMessage("techLoginMessage","Logging in...");
 
   try{
+
     const {data,error} = await db.auth.signInWithPassword({
+
       email:$("techLoginEmail").value.trim(),
+
       password:$("techLoginPassword").value
+
     });
 
     if(error) throw error;
 
+    if(data.user.user_metadata?.account_type !== "technician"){
+
+      await db.auth.signOut();
+
+      throw new Error("This account is not registered as a technician.");
+
+    }
+
     await showTechnicianDashboard(data.user);
 
   }catch(error){
+
     showMessage("techLoginMessage","Login error: "+error.message);
+
   }
+
 });
 
+/* ==================================
+   TECHNICIAN DASHBOARD
+================================== */
+
 async function showTechnicianDashboard(user){
+
   const {data,error} = await db
     .from("technicians")
     .select("*")
@@ -672,54 +1026,113 @@ async function showTechnicianDashboard(user){
     .maybeSingle();
 
   if(error){
+
     showMessage("techLoginMessage",error.message);
+
     return;
+
   }
 
   if(!data){
-    showMessage("techLoginMessage","Technician profile not found. Please register your profile.");
+
+    const metadata = user.user_metadata || {};
+
+    const {data:created,error:createError} = await db
+      .from("technicians")
+      .insert([{
+
+        user_id:user.id,
+        full_name:metadata.full_name || "",
+        phone:metadata.phone || "",
+        city:metadata.city || "",
+        services_type:metadata.services_type || "",
+        active:false
+
+      }])
+      .select()
+      .single();
+
+    if(createError){
+
+      showMessage(
+        "techLoginMessage",
+        "Technician profile not found: "+createError.message
+      );
+
+      return;
+
+    }
+
+    $("technicianDashboard").classList.remove("hidden");
+
+    $("technicianProfile").textContent =
+      "Welcome "+(created.full_name || "Technician")+
+      ". Your application is waiting for Admin approval.";
+
+    showMessage("techLoginMessage","Profile created successfully.");
+
     return;
+
   }
 
   $("technicianDashboard").classList.remove("hidden");
 
   const profile = $("technicianProfile");
+
   profile.replaceChildren();
 
   const fields = [
+
     ["Name",data.full_name],
     ["Phone",data.phone],
     ["City",data.city],
     ["Service",data.services_type],
     ["Approval",data.active ? "Approved" : "Pending Admin Approval"]
+
   ];
 
   fields.forEach(([label,value])=>{
+
     const p = document.createElement("p");
+
     p.textContent = label+": "+(value ?? "");
+
     profile.appendChild(p);
+
   });
 
   showMessage("techLoginMessage","Login successful.");
+
 }
 
 $("techLogoutButton").addEventListener("click",async()=>{
+
   await db.auth.signOut();
+
   $("technicianDashboard").classList.add("hidden");
+
   showMessage("techLoginMessage","Logged out.");
+
 });
 
-/* ADMIN LOGIN */
+/* ==================================
+   ADMIN LOGIN
+================================== */
 
 $("adminLoginForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   showMessage("loginMessage","Logging in...");
 
   try{
+
     const {data,error} = await db.auth.signInWithPassword({
+
       email:$("adminEmail").value.trim(),
+
       password:$("adminPassword").value
+
     });
 
     if(error) throw error;
@@ -733,29 +1146,44 @@ $("adminLoginForm").addEventListener("submit",async e=>{
     if(adminError) throw adminError;
 
     if(!admin){
+
       await db.auth.signOut();
+
       throw new Error("Admin access denied.");
+
     }
 
     $("adminPanel").classList.remove("hidden");
+
     $("adminLogin").classList.add("hidden");
 
     showMessage("loginMessage","Admin login successful.");
 
     await loadAdminBookings();
+
     await loadAdminTechnicians();
 
   }catch(error){
+
     showMessage("loginMessage",error.message);
+
   }
+
 });
 
-/* ADMIN AUTHORIZATION */
+/* ==================================
+   ADMIN AUTHORIZATION
+================================== */
 
 async function checkAdmin(){
+
   const {data:{user},error:authError} = await db.auth.getUser();
 
-  if(authError || !user) throw new Error("Please login first.");
+  if(authError || !user){
+
+    throw new Error("Please login first.");
+
+  }
 
   const {data:admin,error} = await db
     .from("admin_users")
@@ -764,18 +1192,25 @@ async function checkAdmin(){
     .maybeSingle();
 
   if(error) throw error;
+
   if(!admin) throw new Error("Admin access denied.");
 
   return user;
+
 }
 
-/* ADMIN BOOKINGS */
+/* ==================================
+   ADMIN BOOKINGS
+================================== */
 
 window.loadAdminBookings = async function(){
+
   const panel = $("adminBookings");
+
   panel.textContent = "Loading bookings...";
 
   try{
+
     await checkAdmin();
 
     const {data,error} = await db
@@ -786,60 +1221,113 @@ window.loadAdminBookings = async function(){
     if(error) throw error;
 
     if(!data || !data.length){
+
       panel.textContent = "No bookings yet.";
+
       return;
+
+    }
+
+    const serviceIds = [...new Set(data.map(b=>b.service_id).filter(Boolean))];
+
+    const serviceNames = {};
+
+    if(serviceIds.length){
+
+      const {data:services,error:serviceError} = await db
+        .from("services")
+        .select("id,name")
+        .in("id",serviceIds);
+
+      if(serviceError) throw serviceError;
+
+      (services || []).forEach(s=>{
+        serviceNames[s.id] = s.name;
+      });
+
     }
 
     panel.replaceChildren();
 
     data.forEach(b=>{
+
       const card = document.createElement("div");
+
       card.className = "admin-card";
 
       const title = document.createElement("h3");
+
       title.textContent = b.customer_name || "Customer";
+
       card.appendChild(title);
 
       [
+
         "Phone: "+(b.phone || ""),
         "Address: "+(b.address || ""),
-        "Service ID: "+(b.service_id || ""),
+        "Service: "+(serviceNames[b.service_id] || b.service_id || ""),
         "Description: "+(b.description || ""),
-        "Status: "+(b.status || "pending")
+        "Status: "+(b.status || "pending"),
+        "Date: "+(b.created_at ? new Date(b.created_at).toLocaleString() : "")
+
       ].forEach(value=>{
+
         const p = document.createElement("p");
+
         p.textContent = value;
+
         card.appendChild(p);
+
       });
 
-      const confirm = document.createElement("button");
-      confirm.className = "green";
-      confirm.textContent = "Confirm";
-      confirm.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));
+      const confirmButton = document.createElement("button");
 
-      const reject = document.createElement("button");
-      reject.className = "red";
-      reject.textContent = "Reject";
-      reject.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));
+      confirmButton.className = "green";
 
-      card.append(confirm,reject);
+      confirmButton.textContent = "Confirm";
+
+      confirmButton.disabled = b.status === "confirmed";
+
+      confirmButton.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));
+
+      const rejectButton = document.createElement("button");
+
+      rejectButton.className = "red";
+
+      rejectButton.textContent = "Reject";
+
+      rejectButton.disabled = b.status === "rejected";
+
+      rejectButton.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));
+
+      card.append(confirmButton,rejectButton);
+
       panel.appendChild(card);
+
     });
 
   }catch(error){
+
     panel.textContent = error.message;
+
   }
+
 };
 
-/* UPDATE BOOKING STATUS */
+/* ==================================
+   UPDATE BOOKING STATUS
+================================== */
 
 window.updateBookingStatus = async function(id,status){
+
   if(!confirm("Change booking status to "+status+"?")) return;
 
   const panel = $("adminBookings");
+
   panel.textContent = "Updating booking...";
 
   try{
+
     await checkAdmin();
 
     const {data,error} = await db
@@ -849,26 +1337,39 @@ window.updateBookingStatus = async function(id,status){
       .select("id");
 
     if(error) throw error;
+
     if(!data || !data.length){
+
       throw new Error("No booking updated. Check database permissions.");
+
     }
 
     alert("Booking "+status+" successfully!");
+
     await loadAdminBookings();
 
   }catch(error){
+
     alert("Update failed: "+error.message);
+
     await loadAdminBookings();
+
   }
+
 };
 
-/* ADMIN TECHNICIAN REQUESTS */
+/* ==================================
+   ADMIN TECHNICIAN REQUESTS
+================================== */
 
 window.loadAdminTechnicians = async function(){
+
   const panel = $("technicianList");
+
   panel.textContent = "Loading technicians...";
 
   try{
+
     await checkAdmin();
 
     const {data,error} = await db
@@ -879,53 +1380,78 @@ window.loadAdminTechnicians = async function(){
     if(error) throw error;
 
     if(!data || !data.length){
+
       panel.textContent = "No technician requests yet.";
+
       return;
+
     }
 
     panel.replaceChildren();
 
     data.forEach(tech=>{
+
       const card = document.createElement("div");
+
       card.className = "request-card";
 
       const title = document.createElement("h3");
+
       title.textContent = tech.full_name || "Technician";
+
       card.appendChild(title);
 
       [
+
         "Phone: "+(tech.phone || ""),
         "City: "+(tech.city || ""),
         "Service: "+(tech.services_type || ""),
         "Status: "+(tech.active ? "Approved" : "Pending")
+
       ].forEach(value=>{
+
         const p = document.createElement("p");
+
         p.textContent = value;
+
         card.appendChild(p);
+
       });
 
       const button = document.createElement("button");
+
       button.className = "green";
+
       button.textContent = tech.active ? "Already Approved" : "Approve Technician";
+
       button.disabled = !!tech.active;
 
       button.addEventListener("click",()=>approveTechnician(tech.id));
 
       card.appendChild(button);
+
       panel.appendChild(card);
+
     });
 
   }catch(error){
+
     panel.textContent = error.message;
+
   }
+
 };
 
-/* APPROVE TECHNICIAN */
+/* ==================================
+   APPROVE TECHNICIAN
+================================== */
 
 window.approveTechnician = async function(id){
+
   if(!confirm("Approve this technician?")) return;
 
   try{
+
     await checkAdmin();
 
     const {data,error} = await db
@@ -935,56 +1461,95 @@ window.approveTechnician = async function(id){
       .select("id");
 
     if(error) throw error;
-    if(!data || !data.length) throw new Error("Technician was not updated. Check RLS.");
+
+    if(!data || !data.length){
+
+      throw new Error("Technician was not updated. Check RLS.");
+
+    }
 
     alert("Technician approved successfully!");
+
     await loadAdminTechnicians();
 
   }catch(error){
+
     alert("Approval failed: "+error.message);
+
   }
+
 };
 
-/* ADMIN LOGOUT */
+/* ==================================
+   ADMIN LOGOUT
+================================== */
 
 $("adminLogoutButton").addEventListener("click",async()=>{
+
   await db.auth.signOut();
+
   $("adminPanel").classList.add("hidden");
+
   $("adminLogin").classList.remove("hidden");
+
   showMessage("loginMessage","Logged out successfully.");
+
 });
 
-/* PASSWORD RESET */
+/* ==================================
+   PASSWORD RESET
+================================== */
 
 $("resetPasswordForm").addEventListener("submit",async e=>{
+
   e.preventDefault();
 
   const password = $("newPassword").value;
 
   if(password.length < 8){
+
     showMessage("resetMessage","Password must be at least 8 characters.");
+
     return;
+
   }
 
-  const {error} = await db.auth.updateUser({password});
+  const {error} = await db.auth.updateUser({
+
+    password:password
+
+  });
 
   if(error){
+
     showMessage("resetMessage",error.message);
+
   }else{
+
     showMessage("resetMessage","Password updated successfully!");
+
     $("resetPasswordForm").reset();
+
   }
+
 });
 
-/* SHOW PASSWORD RESET AFTER RECOVERY LINK */
+/* ==================================
+   PASSWORD RECOVERY
+================================== */
 
 if(window.location.hash.includes("type=recovery")){
+
   $("resetPasswordBox").classList.remove("hidden");
+
 }
 
-/* INITIALIZE */
+/* ==================================
+   INITIALIZE WEBSITE
+================================== */
 
 loadServices();
+
 restoreCustomerSession();
 
 </script>
