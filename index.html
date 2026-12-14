@@ -109,6 +109,7 @@ async function loadServices() {
   message.textContent = "Connecting to RIGHT WAY database...";
 
   try {
+    alert('Button clicked!');
     const { data, error } = await db
       .from("services")
       .select("id,name")
