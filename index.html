@@ -5,116 +5,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<meta name="description" content="RIGHT WAY - Trusted Home Repair and Services Across Nepal">
-<title>RIGHT WAY | Home Services Nepal</title>
+<meta name="description" content="RIGHT WAY - Home Services and Rental Platform Across Nepal">
+<title>RIGHT WAY | Home Services & Rental Nepal</title>
 
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#f3f6fa;
-  color:#172b40;
-}
-header{
-  background:#102b46;
-  color:white;
-  padding:30px 15px;
-  text-align:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b40}
+header{background:#102b46;color:white;padding:30px 15px;text-align:center}
 header h1{font-size:36px;margin:0}
 header p{margin:8px 0}
 main{max-width:750px;margin:auto;padding:15px}
-.card{
-  background:white;
-  padding:20px;
-  border-radius:15px;
-  margin:16px 0;
-  box-shadow:0 3px 12px #0001;
-}
+.card{background:white;padding:20px;border-radius:15px;margin:16px 0;box-shadow:0 3px 12px #0001}
 h2{color:#102b46;margin-top:0}
-.services{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-}
-.service{
-  background:#edf3f9;
-  padding:20px 8px;
-  text-align:center;
-  border-radius:10px;
-  font-weight:bold;
-}
-input,select,textarea{
-  width:100%;
-  padding:14px;
-  margin:8px 0;
-  border:1px solid #ccd4df;
-  border-radius:8px;
-  font-size:16px;
-  background:white;
-}
+h3{color:#173b5b}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.service{background:#edf3f9;padding:20px 8px;text-align:center;border-radius:10px;font-weight:bold}
+input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px;background:white}
 textarea{min-height:85px}
-button{
-  background:#102b46;
-  color:white;
-  border:0;
-  border-radius:9px;
-  padding:13px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-}
+button{background:#102b46;color:white;border:0;border-radius:9px;padding:13px;font-size:15px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.full{width:100%;margin-top:8px}
 .green{background:#287a45}
 .red{background:#c62828}
 .gray{background:#60758a}
-.admin-card,.request-card{
-  background:#f3f6fa;
-  padding:15px;
-  margin:12px 0;
-  border-radius:10px;
-  overflow-wrap:anywhere;
-}
+.admin-card,.request-card,.property-card{background:#f3f6fa;padding:15px;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}
 .admin-card button,.request-card button{margin:5px 5px 0 0}
-.status{font-weight:bold;color:#287a45}
-.message{
-  padding:10px;
-  border-radius:8px;
-  line-height:1.5;
-  overflow-wrap:anywhere;
-  background:#f1f5f9;
-}
-nav{
-  display:flex;
-  gap:8px;
-  justify-content:center;
-  flex-wrap:wrap;
-  margin-top:15px;
-}
-nav a{
-  color:white;
-  text-decoration:none;
-  background:#ffffff22;
-  padding:9px 12px;
-  border-radius:8px;
-}
+.message{padding:10px;border-radius:8px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f9}
+nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+nav a{color:white;text-decoration:none;background:#ffffff22;padding:9px 12px;border-radius:8px}
 nav a:hover{background:#ffffff40}
 footer{text-align:center;padding:25px;color:#65758a}
 .hidden{display:none!important}
 .small{font-size:13px;color:#68798c}
 hr{border:0;border-top:1px solid #ddd;margin:22px 0}
-.account-info{
-  background:#edf3f9;
-  padding:12px;
-  border-radius:8px;
-  overflow-wrap:anywhere;
-}
+.account-info{background:#edf3f9;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+.property-card img{width:100%;max-height:260px;object-fit:cover;border-radius:9px;margin:5px 0}
+.property-price{font-size:20px;font-weight:bold;color:#287a45}
+.property-meta{font-size:14px;color:#526579;line-height:1.7}
+.amenity-label{display:inline-block;background:#e8eef5;padding:6px 9px;border-radius:6px;margin:3px;font-size:13px}
+.check-list label{display:inline-flex;align-items:center;margin:5px 10px 5px 0;font-size:14px}
+.check-list input{width:auto;margin-right:6px}
 @media(max-width:480px){
-  header h1{font-size:30px}
-  .card{padding:16px}
-  nav a{font-size:13px;padding:8px}
+ header h1{font-size:30px}
+ .card{padding:16px}
+ nav a{font-size:13px;padding:8px}
 }
 </style>
 </head>
@@ -123,11 +57,11 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 
 <header>
 <h1>RIGHT WAY</h1>
-<p>Your Trusted Home Repair & Services Platform</p>
+<p>Your Trusted Home Services & Rental Platform</p>
 <p>Serving All Nepal</p>
-
 <nav>
 <a href="#services">Services</a>
+<a href="#rentHome">Rent a Home</a>
 <a href="#customerDashboard">My Account</a>
 <a href="#booking">Book Now</a>
 <a href="#technicianRegister">Join Us</a>
@@ -139,8 +73,10 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 
 <section class="card">
 <h2>Welcome to RIGHT WAY</h2>
-<p>Book trusted technicians for your home and business. We connect customers with the right service professionals across Nepal.</p>
+<p>Book trusted technicians, find rental rooms, flats, houses and shops across Nepal.</p>
 </section>
+
+<!-- HOME SERVICES -->
 
 <section class="card" id="services">
 <h2>Our Services</h2>
@@ -156,6 +92,82 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 </div>
 </section>
 
+<!-- RENTAL SYSTEM -->
+
+<section class="card" id="rentHome">
+<h2>🏠 Rent a Home</h2>
+<p>Find Rooms, Flats, Houses and Shops for Rent across Nepal.</p>
+
+<div class="services">
+<div class="service">🛏️ Room</div>
+<div class="service">🏢 Flat</div>
+<div class="service">🏡 House</div>
+<div class="service">🏬 Shop</div>
+</div>
+
+<hr>
+
+<h3>Find Your Property</h3>
+
+<select id="rentalSearchType">
+<option value="">All Property Types</option>
+<option value="room">Room</option>
+<option value="flat">Flat</option>
+<option value="house">House</option>
+<option value="shop">Shop</option>
+</select>
+
+<input id="rentalSearchCity" placeholder="Search City / District">
+<input id="rentalMaxRent" type="number" min="0" placeholder="Maximum Monthly Rent (Rs.)">
+
+<button class="full" id="searchRentalButton" type="button">Search Properties</button>
+<button class="full gray" id="showAllRentalsButton" type="button">Show All Approved Properties</button>
+
+<div id="rentalPropertyList" aria-live="polite">Loading properties...</div>
+
+<hr>
+
+<h3>Post Your Property</h3>
+<p class="small">Login to your RIGHT WAY account before posting. Your property will be visible after Admin approval.</p>
+
+<form id="rentalPostForm">
+
+<select id="rentalType" required>
+<option value="">Choose Property Type</option>
+<option value="room">Room</option>
+<option value="flat">Flat</option>
+<option value="house">House</option>
+<option value="shop">Shop</option>
+</select>
+
+<input id="rentalTitle" placeholder="Property Title" required>
+<textarea id="rentalDescription" placeholder="Describe your property"></textarea>
+<input id="rentalRent" type="number" min="1" placeholder="Monthly Rent (Rs.)" required>
+<input id="rentalCity" placeholder="City / District" required>
+<input id="rentalArea" placeholder="Area / Tole">
+<input id="rentalAddress" placeholder="Full Address">
+<input id="rentalOwnerName" placeholder="Owner Name" required>
+<input id="rentalPhone" type="tel" placeholder="Contact Phone Number" required>
+
+<label for="rentalPhotos">Property Photos (Maximum 5 images)</label>
+<input id="rentalPhotos" type="file" accept="image/*" multiple>
+<p class="small">Maximum 5 images. Each image must be 5 MB or smaller.</p>
+
+<h3>Property Amenities</h3>
+<div class="check-list">
+<label><input type="checkbox" class="rentalAmenity" value="Parking"> Parking</label>
+<label><input type="checkbox" class="rentalAmenity" value="Water"> Water</label>
+<label><input type="checkbox" class="rentalAmenity" value="Wi-Fi"> Wi-Fi</label>
+<label><input type="checkbox" class="rentalAmenity" value="Kitchen"> Kitchen</label>
+<label><input type="checkbox" class="rentalAmenity" value="Bathroom"> Bathroom</label>
+</div>
+
+<button class="full green" id="rentalSubmitButton" type="submit">Submit Property for Approval</button>
+</form>
+
+<p id="rentalMessage" class="message" role="status"></p>
+</section>
+
 <!-- CUSTOMER DASHBOARD -->
 
 <section class="card" id="customerDashboard">
@@ -163,73 +175,50 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 <p>Register or login using your email address.</p>
 
 <div id="customerAuthBox">
-
 <h3>Create Customer Account</h3>
-
 <form id="customerRegisterForm">
 <input id="customerRegName" placeholder="Full Name" required>
 <input id="customerRegEmail" type="email" placeholder="Email Address" required>
-<input id="customerRegPassword" type="password"
-minlength="8" placeholder="Create Password (minimum 8 characters)" required>
+<input id="customerRegPassword" type="password" minlength="8" placeholder="Create Password (minimum 8 characters)" required>
 <button class="full green" type="submit">Create Account</button>
 </form>
 
 <hr>
 
 <h3>Customer Login</h3>
-
 <form id="customerLoginForm">
 <input id="customerLoginEmail" type="email" placeholder="Email Address" required>
 <input id="customerLoginPassword" type="password" placeholder="Password" required>
 <button class="full" type="submit">Login to My Account</button>
 </form>
-
 <p id="customerAuthMessage" class="message" role="status"></p>
-
 </div>
 
 <div id="customerBookingsBox" class="hidden">
-
 <h3>My Account</h3>
 <div id="customerAccountInfo" class="account-info"></div>
-
 <h3>My Bookings</h3>
 <button class="full" id="refreshMyBookings">Refresh My Bookings</button>
-
 <div id="myBookings">Your bookings will appear here.</div>
-
 <button class="full gray" id="customerLogout">Logout</button>
 </div>
-
 </section>
 
 <!-- CUSTOMER BOOKING -->
 
 <section class="card" id="booking">
 <h2>Book a Service</h2>
-
 <p class="small">Login to your customer account before submitting a booking.</p>
-
 <form id="bookingForm">
-
 <input id="customerName" placeholder="Full Name" required>
-
 <input id="customerPhone" type="tel" placeholder="Contact Phone Number" required>
-
 <select id="serviceSelect" required disabled>
 <option value="">Loading services...</option>
 </select>
-
 <input id="customerLocation" placeholder="Your City / Location" required>
-
 <textarea id="customerDetails" placeholder="Describe your problem"></textarea>
-
-<button class="full" id="bookingButton" type="submit" disabled>
-Loading...
-</button>
-
+<button class="full" id="bookingButton" type="submit" disabled>Loading...</button>
 </form>
-
 <p id="bookingMessage" class="message" role="status"></p>
 </section>
 
@@ -238,15 +227,10 @@ Loading...
 <section class="card" id="technicianRegister">
 <h2>Join as a Technician</h2>
 <p>Register with RIGHT WAY and grow your service business.</p>
-
 <form id="technicianForm">
-
 <input id="techName" placeholder="Full Name" required>
-
 <input id="techPhone" type="tel" placeholder="Phone Number" required>
-
 <input id="techCity" placeholder="City / District" required>
-
 <select id="techService" required>
 <option value="">Choose Service Type</option>
 <option>Plumbing</option>
@@ -259,18 +243,10 @@ Loading...
 <option>House Construction</option>
 <option>Other</option>
 </select>
-
 <input id="techEmail" type="email" placeholder="Email Address" required>
-
-<input id="techPassword" type="password" minlength="8"
-placeholder="Password (minimum 8 characters)" required>
-
-<button class="full" id="techRegisterButton" type="submit">
-Create Technician Account
-</button>
-
+<input id="techPassword" type="password" minlength="8" placeholder="Password (minimum 8 characters)" required>
+<button class="full" id="techRegisterButton" type="submit">Create Technician Account</button>
 </form>
-
 <p id="techMessage" class="message" role="status"></p>
 </section>
 
@@ -278,15 +254,12 @@ Create Technician Account
 
 <section class="card">
 <h2>Technician Login</h2>
-
 <form id="techLoginForm">
 <input id="techLoginEmail" type="email" placeholder="Technician Email" required>
 <input id="techLoginPassword" type="password" placeholder="Password" required>
 <button class="full" type="submit">Login as Technician</button>
 </form>
-
 <p id="techLoginMessage" class="message"></p>
-
 <div id="technicianDashboard" class="hidden">
 <h3>Technician Dashboard</h3>
 <div id="technicianProfile"></div>
@@ -299,8 +272,8 @@ Create Technician Account
 <section class="card" id="customerSupport">
 <h2>Customer Support</h2>
 <p>RIGHT WAY Customer Care</p>
-<p>We connect customers with trusted service professionals.</p>
-<p>Technician registrations require approval by the RIGHT WAY team.</p>
+<p>We connect customers with trusted service professionals and rental property owners.</p>
+<p>Technician registrations and rental property listings require approval by the RIGHT WAY team.</p>
 </section>
 
 </main>
@@ -308,55 +281,46 @@ Create Technician Account
 <!-- ADMIN LOGIN -->
 
 <section class="card" id="adminLogin" style="max-width:750px;margin:20px auto">
-
 <h2>RIGHT WAY Admin Login</h2>
-
 <form id="adminLoginForm">
 <input id="adminEmail" type="email" placeholder="Admin Email" required>
 <input id="adminPassword" type="password" placeholder="Password" required>
 <button class="full" type="submit">Admin Login</button>
 </form>
-
 <p id="loginMessage" class="message"></p>
-
 </section>
 
 <!-- ADMIN DASHBOARD -->
 
 <section class="card hidden" id="adminPanel" style="max-width:750px;margin:20px auto">
-
 <h2>RIGHT WAY ADMIN DASHBOARD</h2>
 <p>Welcome, Admin</p>
 
 <button class="full" onclick="loadAdminBookings()">Refresh Bookings</button>
-
 <div id="adminBookings">Bookings will appear here.</div>
 
 <hr>
-
 <h2>Technician Requests</h2>
-
 <button class="full green" onclick="loadAdminTechnicians()">Load Technician Requests</button>
-
 <div id="technicianList">Technician requests will appear here.</div>
 
-<button class="full gray" id="adminLogoutButton">Logout Admin</button>
+<hr>
+<h2>Rental Property Requests</h2>
+<button class="full green" onclick="loadAdminRentals()">Load Rental Requests</button>
+<div id="adminRentalList">Rental requests will appear here.</div>
 
+<button class="full gray" id="adminLogoutButton">Logout Admin</button>
 </section>
 
 <!-- PASSWORD RESET -->
 
 <section class="card hidden" id="resetPasswordBox" style="max-width:750px;margin:20px auto">
-
 <h2>Set New Password</h2>
-
 <form id="resetPasswordForm">
 <input id="newPassword" type="password" minlength="8" placeholder="New Password" required>
 <button class="full" type="submit">Update Password</button>
 </form>
-
 <p id="resetMessage" class="message"></p>
-
 </section>
 
 <footer>RIGHT WAY © 2026 | All Nepal</footer>
@@ -364,10 +328,7 @@ Create Technician Account
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-
-/* ==================================
-   SUPABASE CONNECTION
-================================== */
+/* SUPABASE CONNECTION */
 
 const SUPABASE_URL = "https://przradnpenpvstkcvyyx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_RNlBKJxcO81_cVUhkytyRg_1pjoErdB";
@@ -385,219 +346,130 @@ function setButton(button,text,disabled=false){
   button.disabled = disabled;
 }
 
-/* ==================================
-   LOAD SERVICES
-================================== */
+/* LOAD SERVICES */
 
 let servicesLoaded = false;
 
 async function loadServices(){
-
   const select = $("serviceSelect");
   const button = $("bookingButton");
-
   showMessage("bookingMessage","Connecting to database...");
 
   try{
-
-    const {data,error} = await db
-      .from("services")
-      .select("id,name")
-      .eq("active",true)
-      .order("name");
+    const {data,error} = await db.from("services")
+      .select("id,name").eq("active",true).order("name");
 
     if(error) throw error;
-
-    if(!data || !data.length){
-      throw new Error("No active services found.");
-    }
+    if(!data || !data.length) throw new Error("No active services found.");
 
     select.innerHTML = '<option value="">Choose a Service</option>';
 
     data.forEach(item=>{
-
       const option = document.createElement("option");
-
       option.value = item.id;
       option.textContent = item.name;
-
       select.appendChild(option);
-
     });
 
     servicesLoaded = true;
-
     select.disabled = false;
-
     setButton(button,"Submit Booking",false);
-
     showMessage("bookingMessage","Services are ready.");
-
   }catch(error){
-
     showMessage("bookingMessage","Service loading error: "+error.message);
-
     setButton(button,"Connection Error",true);
-
   }
-
 }
 
-/* ==================================
-   CUSTOMER REGISTRATION
-================================== */
+/* CUSTOMER REGISTRATION */
 
 $("customerRegisterForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
 
   const name = $("customerRegName").value.trim();
   const email = $("customerRegEmail").value.trim();
   const password = $("customerRegPassword").value;
+  const button = e.submitter;
 
   if(password.length < 8){
     showMessage("customerAuthMessage","Password must contain at least 8 characters.");
     return;
   }
 
-  const button = e.submitter;
-
   setButton(button,"Creating Account...",true);
 
   try{
-
     const {data,error} = await db.auth.signUp({
-
-      email:email,
-      password:password,
-
-      options:{
-        data:{
-          full_name:name,
-          account_type:"customer"
-        }
-      }
-
+      email,password,
+      options:{data:{full_name:name,account_type:"customer"}}
     });
 
     if(error) throw error;
 
     if(data.session && data.user){
-
       await showCustomerDashboard(data.user);
-
       showMessage("customerAuthMessage","Customer account created successfully!");
-
     }else{
-
-      showMessage(
-        "customerAuthMessage",
-        "Account created. Please verify your email, then login."
-      );
-
+      showMessage("customerAuthMessage","Account created. Please verify your email, then login.");
     }
 
     $("customerRegisterForm").reset();
-
   }catch(error){
-
     showMessage("customerAuthMessage","Registration error: "+error.message);
-
   }finally{
-
     setButton(button,"Create Account",false);
-
   }
-
 });
 
-/* ==================================
-   CUSTOMER LOGIN
-================================== */
+/* CUSTOMER LOGIN */
 
 $("customerLoginForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
 
   const email = $("customerLoginEmail").value.trim();
   const password = $("customerLoginPassword").value;
-
   const button = e.submitter;
 
   setButton(button,"Logging in...",true);
 
   try{
-
-    const {data,error} = await db.auth.signInWithPassword({
-      email:email,
-      password:password
-    });
-
+    const {data,error} = await db.auth.signInWithPassword({email,password});
     if(error) throw error;
 
-    const accountType = data.user.user_metadata?.account_type;
-
-    if(accountType !== "customer"){
+    if(data.user.user_metadata?.account_type !== "customer"){
       await db.auth.signOut();
       throw new Error("This account is not registered as a customer.");
     }
 
     await showCustomerDashboard(data.user);
-
     showMessage("customerAuthMessage","Login successful!");
-
     $("customerLoginForm").reset();
-
   }catch(error){
-
     showMessage("customerAuthMessage","Login error: "+error.message);
-
   }finally{
-
     setButton(button,"Login to My Account",false);
-
   }
-
 });
 
-/* ==================================
-   CUSTOMER DASHBOARD
-================================== */
+/* CUSTOMER DASHBOARD */
 
 async function showCustomerDashboard(user){
-
   $("customerAuthBox").classList.add("hidden");
   $("customerBookingsBox").classList.remove("hidden");
-
-  $("customerAccountInfo").textContent =
-    "Logged in as: "+(user.email || "Customer");
-
+  $("customerAccountInfo").textContent = "Logged in as: "+(user.email || "Customer");
   await loadMyBookings();
-
 }
 
-/* ==================================
-   CUSTOMER MY BOOKINGS
-================================== */
-
 async function loadMyBookings(){
-
   const panel = $("myBookings");
-
   panel.textContent = "Loading your bookings...";
 
   try{
-
     const {data:{user},error:authError} = await db.auth.getUser();
-
     if(authError) throw authError;
+    if(!user) throw new Error("Please login first.");
 
-    if(!user){
-      throw new Error("Please login first.");
-    }
-
-    const {data,error} = await db
-      .from("bookings")
+    const {data,error} = await db.from("bookings")
       .select("id,customer_name,service_id,address,description,status,created_at")
       .eq("customer_user_id",user.id)
       .order("created_at",{ascending:false});
@@ -605,954 +477,854 @@ async function loadMyBookings(){
     if(error) throw error;
 
     if(!data || !data.length){
-
       panel.textContent = "No bookings found in your account yet.";
-
       return;
-
     }
 
     const serviceIds = [...new Set(data.map(b=>b.service_id).filter(Boolean))];
-
     const serviceNames = {};
 
     if(serviceIds.length){
-
-      const {data:services,error:serviceError} = await db
-        .from("services")
-        .select("id,name")
-        .in("id",serviceIds);
-
+      const {data:services,error:serviceError} = await db.from("services")
+        .select("id,name").in("id",serviceIds);
       if(serviceError) throw serviceError;
-
-      (services || []).forEach(s=>{
-        serviceNames[s.id] = s.name;
-      });
-
+      (services || []).forEach(s=>serviceNames[s.id]=s.name);
     }
 
     panel.replaceChildren();
 
     data.forEach(booking=>{
-
       const card = document.createElement("div");
       card.className = "admin-card";
 
       const title = document.createElement("h3");
-
       title.textContent = serviceNames[booking.service_id] || "Service";
-
       card.appendChild(title);
 
-      const details = [
-
+      [
         "Booking ID: "+booking.id,
         "Customer: "+(booking.customer_name || ""),
         "Location: "+(booking.address || ""),
         "Description: "+(booking.description || ""),
         "Status: "+(booking.status || "pending"),
-        "Date: "+(
-          booking.created_at
-          ? new Date(booking.created_at).toLocaleString()
-          : ""
-        )
-
-      ];
-
-      details.forEach(value=>{
-
+        "Date: "+(booking.created_at ? new Date(booking.created_at).toLocaleString() : "")
+      ].forEach(value=>{
         const p = document.createElement("p");
-
         p.textContent = value;
-
         card.appendChild(p);
-
       });
 
       panel.appendChild(card);
-
     });
-
   }catch(error){
-
     panel.textContent = "Error: "+error.message;
-
   }
-
 }
 
 $("refreshMyBookings").addEventListener("click",loadMyBookings);
 
-/* ==================================
-   RESTORE CUSTOMER SESSION
-================================== */
-
 async function restoreCustomerSession(){
-
   try{
-
     const {data:{user},error} = await db.auth.getUser();
-
     if(error || !user) return;
-
     if(user.user_metadata?.account_type === "customer"){
-
       await showCustomerDashboard(user);
-
     }
-
   }catch(error){
-
     console.log("Customer session restore:",error.message);
-
   }
-
 }
 
-/* ==================================
-   CUSTOMER LOGOUT
-================================== */
-
 $("customerLogout").addEventListener("click",async()=>{
-
   const {error} = await db.auth.signOut();
-
   if(error){
-
     showMessage("customerAuthMessage",error.message);
-
     return;
-
   }
-
   $("customerBookingsBox").classList.add("hidden");
   $("customerAuthBox").classList.remove("hidden");
-
   showMessage("customerAuthMessage","You have logged out successfully.");
-
 });
 
-/* ==================================
-   CUSTOMER BOOKING
-================================== */
+/* CUSTOMER BOOKING */
 
 $("bookingForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
 
   if(!servicesLoaded){
-
     showMessage("bookingMessage","Please wait for services to load.");
-
     return;
-
   }
 
   const {data:{user},error:authError} = await db.auth.getUser();
-
   if(authError){
-
     showMessage("bookingMessage",authError.message);
-
     return;
-
   }
-
   if(!user){
-
     showMessage("bookingMessage","Please login to your customer account before booking.");
-
     $("customerDashboard").scrollIntoView({behavior:"smooth"});
-
     return;
-
   }
-
   if(user.user_metadata?.account_type !== "customer"){
-
     showMessage("bookingMessage","Please login using your customer account.");
-
     return;
-
   }
 
   const booking = {
-
     customer_name:$("customerName").value.trim(),
-
     phone:$("customerPhone").value.trim(),
-
     service_id:$("serviceSelect").value,
-
     address:$("customerLocation").value.trim(),
-
     description:$("customerDetails").value.trim() || null,
-
     status:"pending",
-
     customer_user_id:user.id
-
   };
 
   if(!booking.service_id){
-
     showMessage("bookingMessage","Please select a service.");
-
     return;
-
   }
 
   const button = $("bookingButton");
-
   setButton(button,"Submitting...",true);
 
   try{
-
-    const {error} = await db
-      .from("bookings")
-      .insert([booking]);
-
+    const {error} = await db.from("bookings").insert([booking]);
     if(error) throw error;
 
     showMessage("bookingMessage","SUCCESS! Your booking has been received.");
-
     $("bookingForm").reset();
-
     await loadMyBookings();
-
   }catch(error){
-
     showMessage("bookingMessage","Booking failed: "+error.message);
-
   }finally{
-
     setButton(button,"Submit Booking",false);
-
   }
-
 });
 
-/* ==================================
-   TECHNICIAN REGISTRATION
-================================== */
+/* RENTAL HELPERS */
+
+function makeElement(tag,text,className){
+  const el = document.createElement(tag);
+  if(text !== undefined && text !== null) el.textContent = text;
+  if(className) el.className = className;
+  return el;
+}
+
+function formatRent(value){
+  return "Rs. "+Number(value).toLocaleString("en-IN")+" / month";
+}
+
+const propertyTypeNames = {
+  room:"Room",
+  flat:"Flat",
+  house:"House",
+  shop:"Shop"
+};
+
+/* LOAD PUBLIC RENTAL PROPERTIES */
+
+async function loadRentalProperties(){
+  const panel = $("rentalPropertyList");
+  panel.textContent = "Searching approved properties...";
+
+  try{
+    let query = db.from("rental_properties")
+      .select("id,owner_id,property_type,title,description,monthly_rent,city,area,address,contact_name,contact_phone,photos,amenities,status,created_at")
+      .eq("status","approved")
+      .order("created_at",{ascending:false});
+
+    const type = $("rentalSearchType").value;
+    const city = $("rentalSearchCity").value.trim();
+    const maxRent = $("rentalMaxRent").value;
+
+    if(type) query = query.eq("property_type",type);
+    if(city) query = query.ilike("city","%"+city+"%");
+    if(maxRent){
+      const amount = Number(maxRent);
+      if(!Number.isFinite(amount) || amount < 0) throw new Error("Enter a valid maximum rent.");
+      query = query.lte("monthly_rent",amount);
+    }
+
+    const {data,error} = await query;
+    if(error) throw error;
+
+    panel.replaceChildren();
+
+    if(!data || !data.length){
+      panel.textContent = "No approved properties found. Try another location or rent range.";
+      return;
+    }
+
+    data.forEach(property=>{
+      const card = makeElement("div",null,"property-card");
+
+      card.appendChild(makeElement("h3",property.title || "Rental Property"));
+      card.appendChild(makeElement("div",formatRent(property.monthly_rent),"property-price"));
+
+      const typeText = propertyTypeNames[property.property_type] || property.property_type;
+      card.appendChild(makeElement("p",typeText+" • "+(property.city || "")+" • "+(property.area || ""),"property-meta"));
+
+      if(property.photos && property.photos.length){
+        const img = document.createElement("img");
+        img.src = property.photos[0];
+        img.alt = property.title || "Rental property";
+        img.loading = "lazy";
+        card.appendChild(img);
+
+        if(property.photos.length > 1){
+          const photoText = makeElement("p",property.photos.length+" photos available","small");
+          card.appendChild(photoText);
+          property.photos.slice(1).forEach(url=>{
+            const extra = document.createElement("img");
+            extra.src = url;
+            extra.alt = "Property photo";
+            extra.loading = "lazy";
+            card.appendChild(extra);
+          });
+        }
+      }
+
+      if(property.description){
+        card.appendChild(makeElement("p",property.description));
+      }
+
+      if(property.address){
+        card.appendChild(makeElement("p","Address: "+property.address,"property-meta"));
+      }
+
+      if(property.amenities && property.amenities.length){
+        const amenityBox = makeElement("div");
+        property.amenities.forEach(item=>{
+          amenityBox.appendChild(makeElement("span",item,"amenity-label"));
+        });
+        card.appendChild(amenityBox);
+      }
+
+      card.appendChild(makeElement("p","Owner: "+(property.contact_name || "Property Owner")));
+      card.appendChild(makeElement("p","Contact: "+(property.contact_phone || "Not provided")));
+
+      const callLink = document.createElement("a");
+      callLink.href = "tel:"+String(property.contact_phone || "").replace(/[^\d+]/g,"");
+      callLink.textContent = "Call Owner";
+      callLink.style.display = "inline-block";
+      callLink.style.padding = "11px 16px";
+      callLink.style.background = "#287a45";
+      callLink.style.color = "white";
+      callLink.style.borderRadius = "8px";
+      callLink.style.textDecoration = "none";
+      callLink.style.marginTop = "8px";
+      if(!property.contact_phone) callLink.hidden = true;
+      card.appendChild(callLink);
+
+      panel.appendChild(card);
+    });
+  }catch(error){
+    panel.textContent = "Rental search error: "+error.message;
+  }
+}
+
+$("searchRentalButton").addEventListener("click",loadRentalProperties);
+$("showAllRentalsButton").addEventListener("click",()=>{
+  $("rentalSearchType").value = "";
+  $("rentalSearchCity").value = "";
+  $("rentalMaxRent").value = "";
+  loadRentalProperties();
+});
+
+/* POST RENTAL PROPERTY */
+
+$("rentalPostForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+
+  const button = $("rentalSubmitButton");
+  setButton(button,"Submitting Property...",true);
+  showMessage("rentalMessage","Checking your account...");
+
+  const uploadedPaths = [];
+
+  try{
+    const {data:{user},error:authError} = await db.auth.getUser();
+    if(authError) throw authError;
+    if(!user) throw new Error("Please login to your RIGHT WAY account before posting a property.");
+
+    const files = Array.from($("rentalPhotos").files || []);
+
+    if(files.length > 5) throw new Error("You can upload a maximum of 5 photos.");
+
+    for(const file of files){
+      if(!file.type.startsWith("image/")) throw new Error("Only image files are allowed.");
+      if(file.size > 5 * 1024 * 1024) throw new Error("Each image must be 5 MB or smaller.");
+    }
+
+    const photoUrls = [];
+
+    for(const file of files){
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+      const path = user.id+"/"+crypto.randomUUID()+"-"+safeName;
+
+      const {error:uploadError} = await db.storage
+        .from("rental-photos")
+        .upload(path,file,{upsert:false,contentType:file.type});
+
+      if(uploadError) throw uploadError;
+
+      uploadedPaths.push(path);
+
+      const {data:urlData} = db.storage
+        .from("rental-photos")
+        .getPublicUrl(path);
+
+      photoUrls.push(urlData.publicUrl);
+    }
+
+    const amenities = Array.from(
+      document.querySelectorAll(".rentalAmenity:checked")
+    ).map(input=>input.value);
+
+    const property = {
+      owner_id:user.id,
+      property_type:$("rentalType").value,
+      title:$("rentalTitle").value.trim(),
+      description:$("rentalDescription").value.trim() || null,
+      monthly_rent:Number($("rentalRent").value),
+      city:$("rentalCity").value.trim(),
+      area:$("rentalArea").value.trim() || null,
+      address:$("rentalAddress").value.trim() || null,
+      contact_name:$("rentalOwnerName").value.trim(),
+      contact_phone:$("rentalPhone").value.trim(),
+      photos:photoUrls,
+      amenities:amenities,
+      status:"pending"
+    };
+
+    if(!property.title || !property.city || !property.contact_name || !property.contact_phone){
+      throw new Error("Please complete all required fields.");
+    }
+
+    if(!Number.isFinite(property.monthly_rent) || property.monthly_rent <= 0){
+      throw new Error("Please enter a valid monthly rent.");
+    }
+
+    const {error:insertError} = await db
+      .from("rental_properties")
+      .insert([property]);
+
+    if(insertError) throw insertError;
+
+    showMessage("rentalMessage","SUCCESS! Your property has been submitted. It will appear publicly after Admin approval.");
+
+    $("rentalPostForm").reset();
+    await loadRentalProperties();
+
+  }catch(error){
+    if(uploadedPaths.length){
+      await db.storage.from("rental-photos").remove(uploadedPaths);
+    }
+    showMessage("rentalMessage","Property submission failed: "+error.message);
+  }finally{
+    setButton(button,"Submit Property for Approval",false);
+  }
+});
+
+/* TECHNICIAN REGISTRATION */
 
 function getTechDetails(){
-
   return {
-
     full_name:$("techName").value.trim(),
-
     phone:$("techPhone").value.trim(),
-
     city:$("techCity").value.trim(),
-
     services_type:$("techService").value,
-
     email:$("techEmail").value.trim(),
-
     password:$("techPassword").value
-
   };
-
 }
 
 $("technicianForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
-
   const d = getTechDetails();
-
   const button = $("techRegisterButton");
 
   if(d.password.length < 8){
-
     showMessage("techMessage","Password must be at least 8 characters.");
-
     return;
-
   }
 
   setButton(button,"Creating Account...",true);
 
   try{
-
     const {data,error} = await db.auth.signUp({
-
       email:d.email,
-
       password:d.password,
-
-      options:{
-
-        data:{
-
-          full_name:d.full_name,
-
-          phone:d.phone,
-
-          city:d.city,
-
-          services_type:d.services_type,
-
-          account_type:"technician"
-
-        }
-
-      }
-
+      options:{data:{
+        full_name:d.full_name,
+        phone:d.phone,
+        city:d.city,
+        services_type:d.services_type,
+        account_type:"technician"
+      }}
     });
 
     if(error) throw error;
 
     if(data.session && data.user){
-
       await saveTechnician(d,data.user.id);
-
     }else{
-
-      showMessage(
-        "techMessage",
-        "Account created! Verify your email. Then login below to complete your profile."
-      );
-
+      showMessage("techMessage","Account created! Verify your email. Then login below to complete your profile.");
     }
-
   }catch(error){
-
     showMessage("techMessage","Registration error: "+error.message);
-
   }finally{
-
     setButton(button,"Create Technician Account",false);
-
   }
-
 });
 
-/* ==================================
-   SAVE TECHNICIAN PROFILE
-================================== */
+/* SAVE TECHNICIAN PROFILE */
 
 async function saveTechnician(d,userId){
-
   const {error} = await db.from("technicians").insert([{
-
     user_id:userId,
-
     full_name:d.full_name,
-
     phone:d.phone,
-
     city:d.city,
-
     services_type:d.services_type,
-
     active:false
-
   }]);
 
   if(error){
-
     if(error.code === "23505"){
-
       showMessage("techMessage","Technician profile already exists.");
-
     }else{
-
       showMessage("techMessage","Profile error: "+error.message);
-
     }
-
     return;
-
   }
 
   showMessage("techMessage","Registration successful! Waiting for Admin approval.");
-
   $("technicianForm").reset();
-
 }
 
-/* ==================================
-   TECHNICIAN LOGIN
-================================== */
+/* TECHNICIAN LOGIN */
 
 $("techLoginForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
-
   showMessage("techLoginMessage","Logging in...");
 
   try{
-
     const {data,error} = await db.auth.signInWithPassword({
-
       email:$("techLoginEmail").value.trim(),
-
       password:$("techLoginPassword").value
-
     });
 
     if(error) throw error;
 
     if(data.user.user_metadata?.account_type !== "technician"){
-
       await db.auth.signOut();
-
       throw new Error("This account is not registered as a technician.");
-
     }
 
     await showTechnicianDashboard(data.user);
-
   }catch(error){
-
     showMessage("techLoginMessage","Login error: "+error.message);
-
   }
-
 });
 
-/* ==================================
-   TECHNICIAN DASHBOARD
-================================== */
+/* TECHNICIAN DASHBOARD */
 
 async function showTechnicianDashboard(user){
-
-  const {data,error} = await db
-    .from("technicians")
-    .select("*")
-    .eq("user_id",user.id)
-    .maybeSingle();
+  const {data,error} = await db.from("technicians")
+    .select("*").eq("user_id",user.id).maybeSingle();
 
   if(error){
-
     showMessage("techLoginMessage",error.message);
-
     return;
-
   }
 
   if(!data){
-
     const metadata = user.user_metadata || {};
 
-    const {data:created,error:createError} = await db
-      .from("technicians")
+    const {data:created,error:createError} = await db.from("technicians")
       .insert([{
-
         user_id:user.id,
         full_name:metadata.full_name || "",
         phone:metadata.phone || "",
         city:metadata.city || "",
         services_type:metadata.services_type || "",
         active:false
-
-      }])
-      .select()
-      .single();
+      }]).select().single();
 
     if(createError){
-
-      showMessage(
-        "techLoginMessage",
-        "Technician profile not found: "+createError.message
-      );
-
+      showMessage("techLoginMessage","Technician profile not found: "+createError.message);
       return;
-
     }
 
     $("technicianDashboard").classList.remove("hidden");
-
-    $("technicianProfile").textContent =
-      "Welcome "+(created.full_name || "Technician")+
-      ". Your application is waiting for Admin approval.";
-
+    $("technicianProfile").textContent = "Welcome "+(created.full_name || "Technician")+". Your application is waiting for Admin approval.";
     showMessage("techLoginMessage","Profile created successfully.");
-
     return;
-
   }
 
   $("technicianDashboard").classList.remove("hidden");
-
   const profile = $("technicianProfile");
-
   profile.replaceChildren();
 
-  const fields = [
-
+  [
     ["Name",data.full_name],
     ["Phone",data.phone],
     ["City",data.city],
     ["Service",data.services_type],
     ["Approval",data.active ? "Approved" : "Pending Admin Approval"]
-
-  ];
-
-  fields.forEach(([label,value])=>{
-
+  ].forEach(([label,value])=>{
     const p = document.createElement("p");
-
     p.textContent = label+": "+(value ?? "");
-
     profile.appendChild(p);
-
   });
 
   showMessage("techLoginMessage","Login successful.");
-
 }
 
 $("techLogoutButton").addEventListener("click",async()=>{
-
   await db.auth.signOut();
-
   $("technicianDashboard").classList.add("hidden");
-
   showMessage("techLoginMessage","Logged out.");
-
 });
 
-/* ==================================
-   ADMIN LOGIN
-================================== */
+/* ADMIN LOGIN */
 
 $("adminLoginForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
-
   showMessage("loginMessage","Logging in...");
 
   try{
-
     const {data,error} = await db.auth.signInWithPassword({
-
       email:$("adminEmail").value.trim(),
-
       password:$("adminPassword").value
-
     });
 
     if(error) throw error;
 
-    const {data:admin,error:adminError} = await db
-      .from("admin_users")
-      .select("user_id")
-      .eq("user_id",data.user.id)
-      .maybeSingle();
+    const {data:admin,error:adminError} = await db.from("admin_users")
+      .select("user_id").eq("user_id",data.user.id).maybeSingle();
 
     if(adminError) throw adminError;
 
     if(!admin){
-
       await db.auth.signOut();
-
       throw new Error("Admin access denied.");
-
     }
 
     $("adminPanel").classList.remove("hidden");
-
     $("adminLogin").classList.add("hidden");
-
     showMessage("loginMessage","Admin login successful.");
 
     await loadAdminBookings();
-
     await loadAdminTechnicians();
+    await loadAdminRentals();
 
   }catch(error){
-
     showMessage("loginMessage",error.message);
-
   }
-
 });
 
-/* ==================================
-   ADMIN AUTHORIZATION
-================================== */
+/* ADMIN AUTHORIZATION */
 
 async function checkAdmin(){
-
   const {data:{user},error:authError} = await db.auth.getUser();
 
-  if(authError || !user){
+  if(authError || !user) throw new Error("Please login first.");
 
-    throw new Error("Please login first.");
-
-  }
-
-  const {data:admin,error} = await db
-    .from("admin_users")
-    .select("user_id")
-    .eq("user_id",user.id)
-    .maybeSingle();
+  const {data:admin,error} = await db.from("admin_users")
+    .select("user_id").eq("user_id",user.id).maybeSingle();
 
   if(error) throw error;
-
   if(!admin) throw new Error("Admin access denied.");
 
   return user;
-
 }
 
-/* ==================================
-   ADMIN BOOKINGS
-================================== */
+/* ADMIN BOOKINGS */
 
 window.loadAdminBookings = async function(){
-
   const panel = $("adminBookings");
-
   panel.textContent = "Loading bookings...";
 
   try{
-
     await checkAdmin();
 
-    const {data,error} = await db
-      .from("bookings")
-      .select("*")
-      .order("created_at",{ascending:false});
+    const {data,error} = await db.from("bookings")
+      .select("*").order("created_at",{ascending:false});
 
     if(error) throw error;
 
     if(!data || !data.length){
-
       panel.textContent = "No bookings yet.";
-
       return;
-
     }
 
     const serviceIds = [...new Set(data.map(b=>b.service_id).filter(Boolean))];
-
     const serviceNames = {};
 
     if(serviceIds.length){
-
-      const {data:services,error:serviceError} = await db
-        .from("services")
-        .select("id,name")
-        .in("id",serviceIds);
-
+      const {data:services,error:serviceError} = await db.from("services")
+        .select("id,name").in("id",serviceIds);
       if(serviceError) throw serviceError;
-
-      (services || []).forEach(s=>{
-        serviceNames[s.id] = s.name;
-      });
-
+      (services || []).forEach(s=>serviceNames[s.id]=s.name);
     }
 
     panel.replaceChildren();
 
     data.forEach(b=>{
-
-      const card = document.createElement("div");
-
-      card.className = "admin-card";
-
-      const title = document.createElement("h3");
-
-      title.textContent = b.customer_name || "Customer";
-
-      card.appendChild(title);
+      const card = makeElement("div",null,"admin-card");
+      card.appendChild(makeElement("h3",b.customer_name || "Customer"));
 
       [
-
         "Phone: "+(b.phone || ""),
         "Address: "+(b.address || ""),
         "Service: "+(serviceNames[b.service_id] || b.service_id || ""),
         "Description: "+(b.description || ""),
         "Status: "+(b.status || "pending"),
         "Date: "+(b.created_at ? new Date(b.created_at).toLocaleString() : "")
+      ].forEach(value=>card.appendChild(makeElement("p",value)));
 
-      ].forEach(value=>{
-
-        const p = document.createElement("p");
-
-        p.textContent = value;
-
-        card.appendChild(p);
-
-      });
-
-      const confirmButton = document.createElement("button");
-
+      const confirmButton = makeElement("button","Confirm");
       confirmButton.className = "green";
-
-      confirmButton.textContent = "Confirm";
-
       confirmButton.disabled = b.status === "confirmed";
-
       confirmButton.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));
 
-      const rejectButton = document.createElement("button");
-
+      const rejectButton = makeElement("button","Reject");
       rejectButton.className = "red";
-
-      rejectButton.textContent = "Reject";
-
       rejectButton.disabled = b.status === "rejected";
-
       rejectButton.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));
 
       card.append(confirmButton,rejectButton);
-
       panel.appendChild(card);
-
     });
-
   }catch(error){
-
     panel.textContent = error.message;
-
   }
-
 };
 
-/* ==================================
-   UPDATE BOOKING STATUS
-================================== */
+/* UPDATE BOOKING STATUS */
 
 window.updateBookingStatus = async function(id,status){
-
   if(!confirm("Change booking status to "+status+"?")) return;
 
   const panel = $("adminBookings");
-
   panel.textContent = "Updating booking...";
 
   try{
-
     await checkAdmin();
 
-    const {data,error} = await db
-      .from("bookings")
-      .update({status:status})
-      .eq("id",id)
-      .select("id");
+    const {data,error} = await db.from("bookings")
+      .update({status}).eq("id",id).select("id");
 
     if(error) throw error;
-
-    if(!data || !data.length){
-
-      throw new Error("No booking updated. Check database permissions.");
-
-    }
+    if(!data || !data.length) throw new Error("No booking updated. Check database permissions.");
 
     alert("Booking "+status+" successfully!");
-
     await loadAdminBookings();
-
   }catch(error){
-
     alert("Update failed: "+error.message);
-
     await loadAdminBookings();
-
   }
-
 };
 
-/* ==================================
-   ADMIN TECHNICIAN REQUESTS
-================================== */
+/* ADMIN TECHNICIAN REQUESTS */
 
 window.loadAdminTechnicians = async function(){
-
   const panel = $("technicianList");
-
   panel.textContent = "Loading technicians...";
 
   try{
-
     await checkAdmin();
 
-    const {data,error} = await db
-      .from("technicians")
-      .select("*")
-      .order("created_at",{ascending:false});
+    const {data,error} = await db.from("technicians")
+      .select("*").order("created_at",{ascending:false});
 
     if(error) throw error;
 
     if(!data || !data.length){
-
       panel.textContent = "No technician requests yet.";
-
       return;
-
     }
 
     panel.replaceChildren();
 
     data.forEach(tech=>{
-
-      const card = document.createElement("div");
-
-      card.className = "request-card";
-
-      const title = document.createElement("h3");
-
-      title.textContent = tech.full_name || "Technician";
-
-      card.appendChild(title);
+      const card = makeElement("div",null,"request-card");
+      card.appendChild(makeElement("h3",tech.full_name || "Technician"));
 
       [
-
         "Phone: "+(tech.phone || ""),
         "City: "+(tech.city || ""),
         "Service: "+(tech.services_type || ""),
         "Status: "+(tech.active ? "Approved" : "Pending")
+      ].forEach(value=>card.appendChild(makeElement("p",value)));
 
-      ].forEach(value=>{
-
-        const p = document.createElement("p");
-
-        p.textContent = value;
-
-        card.appendChild(p);
-
-      });
-
-      const button = document.createElement("button");
-
+      const button = makeElement("button",tech.active ? "Already Approved" : "Approve Technician");
       button.className = "green";
-
-      button.textContent = tech.active ? "Already Approved" : "Approve Technician";
-
       button.disabled = !!tech.active;
-
       button.addEventListener("click",()=>approveTechnician(tech.id));
 
       card.appendChild(button);
-
       panel.appendChild(card);
-
     });
-
   }catch(error){
-
     panel.textContent = error.message;
-
   }
-
 };
 
-/* ==================================
-   APPROVE TECHNICIAN
-================================== */
+/* APPROVE TECHNICIAN */
 
 window.approveTechnician = async function(id){
-
   if(!confirm("Approve this technician?")) return;
 
   try{
-
     await checkAdmin();
 
-    const {data,error} = await db
-      .from("technicians")
-      .update({active:true})
-      .eq("id",id)
-      .select("id");
+    const {data,error} = await db.from("technicians")
+      .update({active:true}).eq("id",id).select("id");
+
+    if(error) throw error;
+    if(!data || !data.length) throw new Error("Technician was not updated. Check RLS.");
+
+    alert("Technician approved successfully!");
+    await loadAdminTechnicians();
+  }catch(error){
+    alert("Approval failed: "+error.message);
+  }
+};
+
+/* ADMIN RENTAL REQUESTS */
+
+window.loadAdminRentals = async function(){
+  const panel = $("adminRentalList");
+  panel.textContent = "Loading rental properties...";
+
+  try{
+    await checkAdmin();
+
+    const {data,error} = await db.from("rental_properties")
+      .select("*").order("created_at",{ascending:false});
 
     if(error) throw error;
 
     if(!data || !data.length){
-
-      throw new Error("Technician was not updated. Check RLS.");
-
+      panel.textContent = "No rental property requests yet.";
+      return;
     }
 
-    alert("Technician approved successfully!");
+    panel.replaceChildren();
 
-    await loadAdminTechnicians();
+    data.forEach(property=>{
+      const card = makeElement("div",null,"request-card");
+      card.appendChild(makeElement("h3",property.title || "Rental Property"));
 
+      [
+        "Type: "+(propertyTypeNames[property.property_type] || property.property_type),
+        "Rent: "+formatRent(property.monthly_rent),
+        "City: "+(property.city || ""),
+        "Area: "+(property.area || ""),
+        "Address: "+(property.address || ""),
+        "Owner: "+(property.contact_name || ""),
+        "Phone: "+(property.contact_phone || ""),
+        "Description: "+(property.description || ""),
+        "Status: "+(property.status || "pending")
+      ].forEach(value=>card.appendChild(makeElement("p",value)));
+
+      (property.photos || []).forEach(url=>{
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Rental property";
+        img.loading = "lazy";
+        img.style.width = "100%";
+        img.style.maxHeight = "180px";
+        img.style.objectFit = "cover";
+        card.appendChild(img);
+      });
+
+      const approveButton = makeElement("button","Approve Property");
+      approveButton.className = "green";
+      approveButton.disabled = property.status === "approved";
+      approveButton.addEventListener("click",()=>updateRentalStatus(property.id,"approved"));
+
+      const rejectButton = makeElement("button","Reject Property");
+      rejectButton.className = "red";
+      rejectButton.disabled = property.status === "rejected";
+      rejectButton.addEventListener("click",()=>updateRentalStatus(property.id,"rejected"));
+
+      card.append(approveButton,rejectButton);
+      panel.appendChild(card);
+    });
   }catch(error){
-
-    alert("Approval failed: "+error.message);
-
+    panel.textContent = "Rental admin error: "+error.message;
   }
-
 };
 
-/* ==================================
-   ADMIN LOGOUT
-================================== */
+/* UPDATE RENTAL STATUS */
+
+window.updateRentalStatus = async function(id,status){
+  if(!confirm("Change property status to "+status+"?")) return;
+
+  try{
+    await checkAdmin();
+
+    const {data,error} = await db.from("rental_properties")
+      .update({status}).eq("id",id).select("id");
+
+    if(error) throw error;
+    if(!data || !data.length) throw new Error("Property was not updated. Check permissions.");
+
+    alert("Property "+status+" successfully!");
+    await loadAdminRentals();
+    await loadRentalProperties();
+  }catch(error){
+    alert("Rental update failed: "+error.message);
+  }
+};
+
+/* ADMIN LOGOUT */
 
 $("adminLogoutButton").addEventListener("click",async()=>{
-
   await db.auth.signOut();
-
   $("adminPanel").classList.add("hidden");
-
   $("adminLogin").classList.remove("hidden");
-
   showMessage("loginMessage","Logged out successfully.");
-
 });
 
-/* ==================================
-   PASSWORD RESET
-================================== */
+/* PASSWORD RESET */
 
 $("resetPasswordForm").addEventListener("submit",async e=>{
-
   e.preventDefault();
 
   const password = $("newPassword").value;
 
   if(password.length < 8){
-
     showMessage("resetMessage","Password must be at least 8 characters.");
-
     return;
-
   }
 
-  const {error} = await db.auth.updateUser({
-
-    password:password
-
-  });
+  const {error} = await db.auth.updateUser({password});
 
   if(error){
-
     showMessage("resetMessage",error.message);
-
   }else{
-
     showMessage("resetMessage","Password updated successfully!");
-
     $("resetPasswordForm").reset();
-
   }
-
 });
 
-/* ==================================
-   PASSWORD RECOVERY
-================================== */
-
 if(window.location.hash.includes("type=recovery")){
-
   $("resetPasswordBox").classList.remove("hidden");
-
 }
 
-/* ==================================
-   INITIALIZE WEBSITE
-================================== */
+/* INITIALIZE WEBSITE */
 
 loadServices();
-
+loadRentalProperties();
 restoreCustomerSession();
 
 </script>
-
 </body>
 </html>
