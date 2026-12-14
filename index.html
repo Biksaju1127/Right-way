@@ -189,6 +189,8 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 <input id="techLoginPassword" type="password" placeholder="Password" required>
 <button class="full" type="submit">Login as Technician</button>
 </form>
+<button class="full gray" type="button" id="techForgotPasswordButton">Forgot Password?</button>
+<p class="small">Enter your technician email above first.</p>
 <p id="techLoginMessage" class="message"></p>
 <div id="technicianDashboard" class="hidden">
 <h3>Technician Dashboard</h3><div id="technicianProfile"></div>
@@ -211,6 +213,8 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 <input id="adminPassword" type="password" placeholder="Password" required>
 <button class="full" type="submit">Admin Login</button>
 </form>
+<button class="full gray" type="button" id="adminForgotPasswordButton">Forgot Password?</button>
+<p class="small">Enter your admin email above first.</p>
 <p id="loginMessage" class="message"></p>
 </section>
 
@@ -293,19 +297,38 @@ await showCustomerDashboard(data.user);showMessage("customerAuthMessage","Login 
 finally{setButton(button,"Login to My Account",false);}
 });
 
-/* FORGOT PASSWORD */
-$("forgotPasswordButton").addEventListener("click",async()=>{
-const email=$("customerLoginEmail").value.trim();
-if(!email){showMessage("customerAuthMessage","Please enter your registered email address first.");$("customerLoginEmail").focus();return;}
-const button=$("forgotPasswordButton");
+/* FORGOT PASSWORD - CUSTOMER, TECHNICIAN AND ADMIN */
+async function sendPasswordReset(emailId,messageId,buttonId){
+const email=$(emailId).value.trim();
+if(!email){
+showMessage(messageId,"Please enter your registered email address first.");
+$(emailId).focus();
+return;
+}
+const button=$(buttonId);
 setButton(button,"Sending Reset Link...",true);
 try{
 const redirectUrl=window.location.origin+window.location.pathname;
 const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
 if(error)throw error;
-showMessage("customerAuthMessage","If an account exists for this email, a password reset link has been requested. Check your Inbox and Spam folder.");
-}catch(error){showMessage("customerAuthMessage","Password reset error: "+error.message);}
-finally{setButton(button,"Forgot Password?",false);}
+showMessage(messageId,"If an account exists for this email, a password reset link has been requested. Please check your Inbox and Spam folder.");
+}catch(error){
+showMessage(messageId,"Password reset error: "+error.message);
+}finally{
+setButton(button,"Forgot Password?",false);
+}
+}
+
+$("forgotPasswordButton").addEventListener("click",()=>{
+sendPasswordReset("customerLoginEmail","customerAuthMessage","forgotPasswordButton");
+});
+
+$("techForgotPasswordButton").addEventListener("click",()=>{
+sendPasswordReset("techLoginEmail","techLoginMessage","techForgotPasswordButton");
+});
+
+$("adminForgotPasswordButton").addEventListener("click",()=>{
+sendPasswordReset("adminEmail","loginMessage","adminForgotPasswordButton");
 });
 
 /* CUSTOMER DASHBOARD */
@@ -533,21 +556,30 @@ catch(error){alert("Rental update failed: "+error.message);}
 };
 $("adminLogoutButton").addEventListener("click",async()=>{await db.auth.signOut();$("adminPanel").classList.add("hidden");$("adminLogin").classList.remove("hidden");showMessage("loginMessage","Logged out successfully.");});
 
-/* PASSWORD RESET */
+/* PASSWORD RESET - SHARED BY ALL ACCOUNT TYPES */
 async function showPasswordRecovery(){
 $("customerAuthBox").classList.add("hidden");
 $("resetPasswordBox").classList.remove("hidden");
 $("resetPasswordBox").scrollIntoView({behavior:"smooth"});
 }
+
 db.auth.onAuthStateChange((event)=>{
-if(event==="PASSWORD_RECOVERY")showPasswordRecovery();
+if(event==="PASSWORD_RECOVERY"){
+showPasswordRecovery();
+}
 });
-if(window.location.hash.includes("type=recovery"))showPasswordRecovery();
+
+if(window.location.hash.includes("type=recovery")){
+showPasswordRecovery();
+}
 
 $("resetPasswordForm").addEventListener("submit",async e=>{
 e.preventDefault();
 const password=$("newPassword").value,button=$("updatePasswordButton");
-if(password.length<8){showMessage("resetMessage","Password must be at least 8 characters.");return;}
+if(password.length<8){
+showMessage("resetMessage","Password must be at least 8 characters.");
+return;
+}
 setButton(button,"Updating Password...",true);
 try{
 const {data:{user},error:userError}=await db.auth.getUser();
@@ -555,10 +587,13 @@ if(userError)throw userError;
 if(!user)throw new Error("Your reset session is missing. Please open the latest reset link from your email.");
 const {error}=await db.auth.updateUser({password});
 if(error)throw error;
-showMessage("resetMessage","SUCCESS! Your password has been updated. Please login with your new password.");
+showMessage("resetMessage","SUCCESS! Your password has been updated. You can now login using your new password.");
 $("resetPasswordForm").reset();
-}catch(error){showMessage("resetMessage","Password update error: "+error.message);}
-finally{setButton(button,"Update Password",false);}
+}catch(error){
+showMessage("resetMessage","Password update error: "+error.message);
+}finally{
+setButton(button,"Update Password",false);
+}
 });
 
 /* INITIALIZE */
