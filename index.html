@@ -321,8 +321,9 @@ if(window.location.hash.includes('type=recovery')){
 }
 </script>
 <script>
+
 async function updateBookingStatus(id, status) {
-  const { data, error } = await supabase
+  const { data, error } = await db
     .from('bookings')
     .update({ status: status })
     .eq('id', id)
@@ -334,8 +335,9 @@ async function updateBookingStatus(id, status) {
   }
 
   alert('Booking ' + status + ' successfully!');
-  location.reload();
+  await loadAdminBookings();
 }
+
 </script>
 </body>
 </html>
