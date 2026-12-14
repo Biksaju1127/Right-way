@@ -9,92 +9,157 @@
 <title>RIGHT WAY | Home Services & Rental Nepal</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fa;color:#172b40}
-header{background:#102b46;color:white;padding:30px 15px;text-align:center}
-header h1{font-size:36px;margin:0}
-header p{margin:8px 0}
-main{max-width:750px;margin:auto;padding:15px}
-.card{background:white;padding:20px;border-radius:15px;margin:16px 0;box-shadow:0 3px 12px #0001}
-h2{color:#102b46;margin-top:0}
-h3{color:#173b5b}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{background:#edf3f9;padding:20px 8px;text-align:center;border-radius:10px;font-weight:bold}
-input,select,textarea{width:100%;padding:14px;margin:8px 0;border:1px solid #ccd4df;border-radius:8px;font-size:16px;background:white}
-textarea{min-height:85px}
-button{background:#102b46;color:white;border:0;border-radius:9px;padding:13px;font-size:15px;font-weight:bold;cursor:pointer}
+:root{--navy:#102b46;--blue:#1769aa;--light:#f2f6fb;--green:#287a45;--text:#172b40;--muted:#68798c;--border:#e1e8f0}
+html{scroll-behavior:smooth;scroll-padding-top:15px}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.55}
+header{background:linear-gradient(135deg,#102b46,#174c75);color:white;padding:23px 14px 19px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 5px 18px #102b4620}
+header h1{font-size:30px;letter-spacing:1.5px;margin:0;font-weight:800}
+header p{margin:5px 0;color:#dce9f5;font-size:14px}
+header .tagline{font-size:13px;color:#c4d9eb}
+nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:15px auto 0;max-width:900px}
+nav a{color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff30;padding:8px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+nav a:hover{background:#ffffff35}
+main{width:100%;max-width:900px;margin:auto;padding:12px}
+.card{background:white;padding:18px;border:1px solid var(--border);border-radius:16px;margin:13px 0;box-shadow:0 3px 14px #102b4608}
+h2{color:var(--navy);font-size:20px;margin:0 0 10px}
+h3{color:#173b5b;font-size:16px;margin:15px 0 9px}
+p{margin:8px 0}
+.small{font-size:13px;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.service{background:#f0f5fb;border:1px solid #e2ebf5;padding:15px 6px;text-align:center;border-radius:12px;font-weight:bold;font-size:13px;color:#173b5b}
+input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #d3dce7;border-radius:10px;font-size:16px;background:white;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa15}
+textarea{min-height:85px;resize:vertical}
+button{background:var(--navy);color:white;border:0;border-radius:10px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+button:hover{filter:brightness(1.12)}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.full{width:100%;margin-top:8px}
-.green{background:#287a45}
+.green{background:var(--green)}
 .red{background:#c62828}
 .gray{background:#60758a}
-.admin-card,.request-card,.property-card{background:#f3f6fa;padding:15px;margin:12px 0;border-radius:10px;overflow-wrap:anywhere}
+.admin-card,.request-card,.property-card{background:#f8fafc;border:1px solid var(--border);padding:14px;margin:11px 0;border-radius:12px;overflow-wrap:anywhere}
 .admin-card button,.request-card button{margin:5px 5px 0 0}
-.message{padding:10px;border-radius:8px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f9}
-nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:15px}
-nav a{color:white;text-decoration:none;background:#ffffff22;padding:9px 12px;border-radius:8px}
-nav a:hover{background:#ffffff40}
-footer{text-align:center;padding:25px;color:#65758a}
+.message{padding:10px;border-radius:9px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f9;font-size:14px}
+footer{text-align:center;padding:24px 15px;color:var(--muted);font-size:13px}
 .hidden{display:none!important}
-.small{font-size:13px;color:#68798c}
-hr{border:0;border-top:1px solid #ddd;margin:22px 0}
-.account-info{background:#edf3f9;padding:12px;border-radius:8px;overflow-wrap:anywhere}
-.property-card img{width:100%;max-height:260px;object-fit:cover;border-radius:9px;margin:5px 0}
-.property-price{font-size:20px;font-weight:bold;color:#287a45}
-.property-meta{font-size:14px;color:#526579;line-height:1.7}
-.amenity-label{display:inline-block;background:#e8eef5;padding:6px 9px;border-radius:6px;margin:3px;font-size:13px}
+hr{border:0;border-top:1px solid var(--border);margin:18px 0}
+.account-info{background:#edf4fb;padding:12px;border-radius:10px;overflow-wrap:anywhere}
+.property-card{background:white;box-shadow:0 3px 12px #102b4608}
+.property-card img{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin:6px 0}
+.property-price{font-size:19px;font-weight:bold;color:var(--green)}
+.property-meta{font-size:13px;color:#526579;line-height:1.7}
+.amenity-label{display:inline-block;background:#e8eef5;padding:6px 9px;border-radius:20px;margin:3px;font-size:12px}
 .check-list label{display:inline-flex;align-items:center;margin:5px 10px 5px 0;font-size:14px}
 .check-list input{width:auto;margin-right:6px}
-@media(max-width:480px){header h1{font-size:30px}.card{padding:16px}nav a{font-size:13px;padding:8px}}
+details.expand-panel{border:1px solid var(--border);border-radius:12px;margin:12px 0;background:#fff;overflow:hidden}
+details.expand-panel>summary{cursor:pointer;list-style:none;padding:14px 15px;background:#f3f7fb;color:var(--navy);font-weight:bold}
+details.expand-panel>summary::-webkit-details-marker{display:none}
+details.expand-panel>summary:after{content:"＋";float:right;color:var(--blue);font-size:18px}
+details.expand-panel[open]>summary:after{content:"−"}
+.details-content{padding:14px}
+.hero{background:linear-gradient(135deg,#e8f2fc,#f7faff);border:1px solid #dce9f6}
+.hero h2{font-size:22px}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.hero-actions a{display:block;text-align:center;text-decoration:none;background:var(--navy);color:white;padding:12px;border-radius:10px;font-weight:bold;font-size:13px}
+.hero-actions a.secondary{background:#287a45}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.section-heading span{font-size:12px;color:var(--muted)}
+#rentalPropertyList,#myBookings,#adminBookings,#technicianList,#adminRentalList{margin-top:12px}
+@media(max-width:600px){
+header{padding:20px 12px 17px}
+header h1{font-size:27px}
+nav{gap:6px;margin-top:13px}
+nav a{font-size:11px;padding:7px 9px}
+main{padding:9px}
+.card{padding:15px;margin:10px 0;border-radius:14px}
+h2{font-size:19px}
+.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.service{padding:14px 5px;font-size:13px}
+.hero-actions{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
+
 <header>
 <h1>RIGHT WAY</h1>
 <p>Your Trusted Home Services & Rental Platform</p>
-<p>Serving All Nepal</p>
+<p class="tagline">One App. Every Home Need. | Serving Nepal</p>
 <nav>
-<a href="#services">Services</a><a href="#rentHome">Rent a Home</a><a href="#customerDashboard">My Account</a><a href="#booking">Book Now</a><a href="#technicianRegister">Join Us</a><a href="#customerSupport">Support</a>
+<a href="#services">Services</a>
+<a href="#rentHome">Rent a Home</a>
+<a href="#customerDashboard">My Account</a>
+<a href="#booking">Book Now</a>
+<a href="#technicianRegister">Join Us</a>
+<a href="#customerSupport">Support</a>
 </nav>
 </header>
+
 <main>
-<section class="card">
-<h2>Welcome to RIGHT WAY</h2>
-<p>Book trusted technicians, find rental rooms, flats, houses and shops across Nepal.</p>
+
+<section class="card hero">
+<h2>Welcome to RIGHT WAY 👋</h2>
+<p>Find trusted technicians, book home services and discover rooms, flats, houses and shops for rent.</p>
+<div class="hero-actions">
+<a href="#services">Explore Services</a>
+<a href="#rentHome" class="secondary">Find a Rental</a>
+</div>
 </section>
 
 <section class="card" id="services">
-<h2>Our Services</h2>
-<div class="services">
-<div class="service">🔧 Plumbing</div><div class="service">⚡ Electrical</div>
-<div class="service">❄️ AC Repair</div><div class="service">🏠 Appliance Repair</div>
-<div class="service">🎨 Painting</div><div class="service">🪚 Carpentry</div>
-<div class="service">🧹 Cleaning</div><div class="service">🔨 House Construction</div>
+<div class="section-heading">
+<h2>Our Home Services</h2>
+<span>8 categories</span>
 </div>
+<div class="services">
+<div class="service">🔧 Plumbing</div>
+<div class="service">⚡ Electrical</div>
+<div class="service">❄️ AC Repair</div>
+<div class="service">🏠 Appliance Repair</div>
+<div class="service">🎨 Painting</div>
+<div class="service">🪚 Carpentry</div>
+<div class="service">🧹 Cleaning</div>
+<div class="service">🔨 Construction</div>
+</div>
+<p class="small">Choose a service and book a trusted professional.</p>
+<a href="#booking" style="display:block;text-align:center;background:#102b46;color:white;text-decoration:none;padding:12px;border-radius:10px;font-weight:bold">Book a Service</a>
 </section>
 
 <section class="card" id="rentHome">
-<h2>🏠 Rent a Home</h2>
-<p>Find Rooms, Flats, Houses and Shops for Rent across Nepal.</p>
+<h2>🏠 Find a Rental Property</h2>
+<p class="small">Rooms, flats, houses and shops across Nepal.</p>
 <div class="services">
-<div class="service">🛏️ Room</div><div class="service">🏢 Flat</div>
-<div class="service">🏡 House</div><div class="service">🏬 Shop</div>
+<div class="service">🛏️ Room</div>
+<div class="service">🏢 Flat</div>
+<div class="service">🏡 House</div>
+<div class="service">🏬 Shop</div>
 </div>
 <hr>
-<h3>Find Your Property</h3>
+<h3>Search Properties</h3>
 <select id="rentalSearchType">
-<option value="">All Property Types</option><option value="room">Room</option><option value="flat">Flat</option><option value="house">House</option><option value="shop">Shop</option>
+<option value="">All Property Types</option>
+<option value="room">Room</option>
+<option value="flat">Flat</option>
+<option value="house">House</option>
+<option value="shop">Shop</option>
 </select>
 <input id="rentalSearchCity" placeholder="Search City / District">
 <input id="rentalMaxRent" type="number" min="0" placeholder="Maximum Monthly Rent (Rs.)">
 <button class="full" id="searchRentalButton" type="button">Search Properties</button>
 <button class="full gray" id="showAllRentalsButton" type="button">Show All Approved Properties</button>
 <div id="rentalPropertyList" aria-live="polite">Loading properties...</div>
-<hr>
-<h3>Post Your Property</h3>
+
+<details class="expand-panel">
+<summary>＋ Post Your Property</summary>
+<div class="details-content">
 <p class="small">Login to your RIGHT WAY account before posting. Your property will be visible after Admin approval.</p>
 <form id="rentalPostForm">
 <select id="rentalType" required>
-<option value="">Choose Property Type</option><option value="room">Room</option><option value="flat">Flat</option><option value="house">House</option><option value="shop">Shop</option>
+<option value="">Choose Property Type</option>
+<option value="room">Room</option>
+<option value="flat">Flat</option>
+<option value="house">House</option>
+<option value="shop">Shop</option>
 </select>
 <input id="rentalTitle" placeholder="Property Title" required>
 <textarea id="rentalDescription" placeholder="Describe your property"></textarea>
@@ -118,21 +183,28 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 <button class="full green" id="rentalSubmitButton" type="submit">Submit Property for Approval</button>
 </form>
 <p id="rentalMessage" class="message" role="status"></p>
+</div>
+</details>
 </section>
 
 <section class="card" id="customerDashboard">
-<h2>Customer Dashboard</h2>
-<p>Register or login using your email address.</p>
+<h2>👤 Customer Account</h2>
+<p class="small">Login or create an account to manage your bookings.</p>
 <div id="customerAuthBox">
-<h3>Create Customer Account</h3>
+<details class="expand-panel">
+<summary>Create Customer Account</summary>
+<div class="details-content">
 <form id="customerRegisterForm">
 <input id="customerRegName" placeholder="Full Name" required>
 <input id="customerRegEmail" type="email" placeholder="Email Address" required>
 <input id="customerRegPassword" type="password" minlength="8" placeholder="Create Password (minimum 8 characters)" required>
 <button class="full green" type="submit">Create Account</button>
 </form>
-<hr>
-<h3>Customer Login</h3>
+</div>
+</details>
+<details class="expand-panel" open>
+<summary>Customer Login</summary>
+<div class="details-content">
 <form id="customerLoginForm">
 <input id="customerLoginEmail" type="email" placeholder="Email Address" required>
 <input id="customerLoginPassword" type="password" placeholder="Password" required>
@@ -140,10 +212,13 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 </form>
 <button class="full gray" type="button" id="forgotPasswordButton">Forgot Password?</button>
 <p class="small">Enter your registered email above, then tap Forgot Password.</p>
+</div>
+</details>
 <p id="customerAuthMessage" class="message" role="status"></p>
 </div>
 <div id="customerBookingsBox" class="hidden">
-<h3>My Account</h3><div id="customerAccountInfo" class="account-info"></div>
+<h3>My Account</h3>
+<div id="customerAccountInfo" class="account-info"></div>
 <h3>My Bookings</h3>
 <button class="full" id="refreshMyBookings">Refresh My Bookings</button>
 <div id="myBookings">Your bookings will appear here.</div>
@@ -152,7 +227,7 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 </section>
 
 <section class="card" id="booking">
-<h2>Book a Service</h2>
+<h2>📅 Book a Home Service</h2>
 <p class="small">Login to your customer account before submitting a booking.</p>
 <form id="bookingForm">
 <input id="customerName" placeholder="Full Name" required>
@@ -166,24 +241,37 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 </section>
 
 <section class="card" id="technicianRegister">
-<h2>Join as a Technician</h2>
-<p>Register with RIGHT WAY and grow your service business.</p>
+<h2>🧰 Join RIGHT WAY</h2>
+<p class="small">Are you a technician? Register and grow your service business.</p>
+<details class="expand-panel">
+<summary>Technician Registration</summary>
+<div class="details-content">
 <form id="technicianForm">
 <input id="techName" placeholder="Full Name" required>
 <input id="techPhone" type="tel" placeholder="Phone Number" required>
 <input id="techCity" placeholder="City / District" required>
 <select id="techService" required>
-<option value="">Choose Service Type</option><option>Plumbing</option><option>Electrical</option><option>AC Repair</option><option>Appliance Repair</option><option>Painting</option><option>Carpentry</option><option>Cleaning</option><option>House Construction</option><option>Other</option>
+<option value="">Choose Service Type</option>
+<option>Plumbing</option>
+<option>Electrical</option>
+<option>AC Repair</option>
+<option>Appliance Repair</option>
+<option>Painting</option>
+<option>Carpentry</option>
+<option>Cleaning</option>
+<option>House Construction</option>
+<option>Other</option>
 </select>
 <input id="techEmail" type="email" placeholder="Email Address" required>
 <input id="techPassword" type="password" minlength="8" placeholder="Password (minimum 8 characters)" required>
-<button class="full" id="techRegisterButton" type="submit">Create Technician Account</button>
+<button class="full green" id="techRegisterButton" type="submit">Create Technician Account</button>
 </form>
 <p id="techMessage" class="message" role="status"></p>
-</section>
-
-<section class="card">
-<h2>Technician Login</h2>
+</div>
+</details>
+<details class="expand-panel">
+<summary>Technician Login</summary>
+<div class="details-content">
 <form id="techLoginForm">
 <input id="techLoginEmail" type="email" placeholder="Technician Email" required>
 <input id="techLoginPassword" type="password" placeholder="Password" required>
@@ -193,21 +281,27 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 <p class="small">Enter your technician email above first.</p>
 <p id="techLoginMessage" class="message"></p>
 <div id="technicianDashboard" class="hidden">
-<h3>Technician Dashboard</h3><div id="technicianProfile"></div>
+<h3>Technician Dashboard</h3>
+<div id="technicianProfile"></div>
 <button class="full gray" id="techLogoutButton">Logout</button>
 </div>
+</div>
+</details>
 </section>
 
 <section class="card" id="customerSupport">
-<h2>Customer Support</h2>
+<h2>💬 Customer Support</h2>
 <p>RIGHT WAY Customer Care</p>
 <p>We connect customers with trusted service professionals and rental property owners.</p>
-<p>Technician registrations and rental property listings require approval by the RIGHT WAY team.</p>
+<p class="small">Technician registrations and rental property listings require approval by the RIGHT WAY team.</p>
 </section>
+
 </main>
 
-<section class="card" id="adminLogin" style="max-width:750px;margin:20px auto">
-<h2>RIGHT WAY Admin Login</h2>
+<section class="card" id="adminLogin" style="max-width:900px;margin:15px auto">
+<details class="expand-panel">
+<summary>RIGHT WAY Admin Login</summary>
+<div class="details-content">
 <form id="adminLoginForm">
 <input id="adminEmail" type="email" placeholder="Admin Email" required>
 <input id="adminPassword" type="password" placeholder="Password" required>
@@ -216,23 +310,27 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 <button class="full gray" type="button" id="adminForgotPasswordButton">Forgot Password?</button>
 <p class="small">Enter your admin email above first.</p>
 <p id="loginMessage" class="message"></p>
+</div>
+</details>
 </section>
 
-<section class="card hidden" id="adminPanel" style="max-width:750px;margin:20px auto">
+<section class="card hidden" id="adminPanel" style="max-width:900px;margin:15px auto">
 <h2>RIGHT WAY ADMIN DASHBOARD</h2>
 <p>Welcome, Admin</p>
 <button class="full" onclick="loadAdminBookings()">Refresh Bookings</button>
 <div id="adminBookings">Bookings will appear here.</div>
-<hr><h2>Technician Requests</h2>
+<hr>
+<h2>Technician Requests</h2>
 <button class="full green" onclick="loadAdminTechnicians()">Load Technician Requests</button>
 <div id="technicianList">Technician requests will appear here.</div>
-<hr><h2>Rental Property Requests</h2>
+<hr>
+<h2>Rental Property Requests</h2>
 <button class="full green" onclick="loadAdminRentals()">Load Rental Requests</button>
 <div id="adminRentalList">Rental requests will appear here.</div>
 <button class="full gray" id="adminLogoutButton">Logout Admin</button>
 </section>
 
-<section class="card hidden" id="resetPasswordBox" style="max-width:750px;margin:20px auto">
+<section class="card hidden" id="resetPasswordBox" style="max-width:900px;margin:15px auto">
 <h2>Set New Password</h2>
 <p>Enter your new password below.</p>
 <form id="resetPasswordForm">
@@ -243,6 +341,7 @@ hr{border:0;border-top:1px solid #ddd;margin:22px 0}
 </section>
 
 <footer>RIGHT WAY © 2026 | All Nepal</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL="https://przradnpenpvstkcvyyx.supabase.co";
@@ -297,39 +396,22 @@ await showCustomerDashboard(data.user);showMessage("customerAuthMessage","Login 
 finally{setButton(button,"Login to My Account",false);}
 });
 
-/* FORGOT PASSWORD - CUSTOMER, TECHNICIAN AND ADMIN */
+/* FORGOT PASSWORD */
 async function sendPasswordReset(emailId,messageId,buttonId){
 const email=$(emailId).value.trim();
-if(!email){
-showMessage(messageId,"Please enter your registered email address first.");
-$(emailId).focus();
-return;
-}
-const button=$(buttonId);
-setButton(button,"Sending Reset Link...",true);
+if(!email){showMessage(messageId,"Please enter your registered email address first.");$(emailId).focus();return;}
+const button=$(buttonId);setButton(button,"Sending Reset Link...",true);
 try{
 const redirectUrl=window.location.origin+window.location.pathname;
 const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
 if(error)throw error;
 showMessage(messageId,"If an account exists for this email, a password reset link has been requested. Please check your Inbox and Spam folder.");
-}catch(error){
-showMessage(messageId,"Password reset error: "+error.message);
-}finally{
-setButton(button,"Forgot Password?",false);
+}catch(error){showMessage(messageId,"Password reset error: "+error.message);}
+finally{setButton(button,"Forgot Password?",false);}
 }
-}
-
-$("forgotPasswordButton").addEventListener("click",()=>{
-sendPasswordReset("customerLoginEmail","customerAuthMessage","forgotPasswordButton");
-});
-
-$("techForgotPasswordButton").addEventListener("click",()=>{
-sendPasswordReset("techLoginEmail","techLoginMessage","techForgotPasswordButton");
-});
-
-$("adminForgotPasswordButton").addEventListener("click",()=>{
-sendPasswordReset("adminEmail","loginMessage","adminForgotPasswordButton");
-});
+$("forgotPasswordButton").addEventListener("click",()=>sendPasswordReset("customerLoginEmail","customerAuthMessage","forgotPasswordButton"));
+$("techForgotPasswordButton").addEventListener("click",()=>sendPasswordReset("techLoginEmail","techLoginMessage","techForgotPasswordButton"));
+$("adminForgotPasswordButton").addEventListener("click",()=>sendPasswordReset("adminEmail","loginMessage","adminForgotPasswordButton"));
 
 /* CUSTOMER DASHBOARD */
 async function showCustomerDashboard(user){
@@ -556,30 +638,20 @@ catch(error){alert("Rental update failed: "+error.message);}
 };
 $("adminLogoutButton").addEventListener("click",async()=>{await db.auth.signOut();$("adminPanel").classList.add("hidden");$("adminLogin").classList.remove("hidden");showMessage("loginMessage","Logged out successfully.");});
 
-/* PASSWORD RESET - SHARED BY ALL ACCOUNT TYPES */
+/* PASSWORD RESET */
 async function showPasswordRecovery(){
 $("customerAuthBox").classList.add("hidden");
 $("resetPasswordBox").classList.remove("hidden");
 $("resetPasswordBox").scrollIntoView({behavior:"smooth"});
 }
-
 db.auth.onAuthStateChange((event)=>{
-if(event==="PASSWORD_RECOVERY"){
-showPasswordRecovery();
-}
+if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();}
 });
-
-if(window.location.hash.includes("type=recovery")){
-showPasswordRecovery();
-}
-
+if(window.location.hash.includes("type=recovery")){showPasswordRecovery();}
 $("resetPasswordForm").addEventListener("submit",async e=>{
 e.preventDefault();
 const password=$("newPassword").value,button=$("updatePasswordButton");
-if(password.length<8){
-showMessage("resetMessage","Password must be at least 8 characters.");
-return;
-}
+if(password.length<8){showMessage("resetMessage","Password must be at least 8 characters.");return;}
 setButton(button,"Updating Password...",true);
 try{
 const {data:{user},error:userError}=await db.auth.getUser();
@@ -589,11 +661,8 @@ const {error}=await db.auth.updateUser({password});
 if(error)throw error;
 showMessage("resetMessage","SUCCESS! Your password has been updated. You can now login using your new password.");
 $("resetPasswordForm").reset();
-}catch(error){
-showMessage("resetMessage","Password update error: "+error.message);
-}finally{
-setButton(button,"Update Password",false);
-}
+}catch(error){showMessage("resetMessage","Password update error: "+error.message);}
+finally{setButton(button,"Update Password",false);}
 });
 
 /* INITIALIZE */
