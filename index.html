@@ -87,6 +87,11 @@ details.expand-panel[open]>summary:after{content:"−"}
 .review-stars button{padding:9px 13px;background:#e8eef5;color:#102b46}
 .review-stars button.selected{background:#f28b18;color:white}
 .review-status{display:inline-block;padding:5px 10px;border-radius:20px;background:#e8eef5;font-size:12px;font-weight:bold}
+.support-ticket{background:#f8fafc;border:1px solid #dce5ef;border-radius:14px;padding:15px;margin:12px 0;overflow-wrap:anywhere}
+.support-reply{background:#edf4fb;border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}
+.support-reply.admin{background:#e5f5e9}
+.support-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.support-actions button{flex:1}
 .rw-footer{background:#071e38;color:white;padding:30px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .rw-footer a{color:#dcecff;text-decoration:none;display:block;margin:6px 0}
 .rw-footer strong{color:white}
@@ -299,10 +304,21 @@ h2{font-size:21px}
 </section>
 
 <section class="card" id="customerSupport">
-<h2>💬 Customer Support</h2>
-<p>RIGHT WAY Customer Care</p>
-<p>We connect customers with trusted service professionals and rental property owners.</p>
-<p class="small">Provider registrations and rental property listings require approval by the RIGHT WAY team.</p>
+<h2>💬 RIGHT WAY Customer Support</h2>
+<p>Customer, Technician, Provider र Admin/Staff सबैका लागि सहायता सेवा।</p>
+<div id="supportLoginNotice" class="message">Support प्रयोग गर्न आफ्नो RIGHT WAY Account मा Login गर्नुहोस्।</div>
+<div id="supportFormBox" class="hidden">
+<h3>Send a Support Request</h3>
+<form id="supportTicketForm">
+<input id="supportSubject" maxlength="150" placeholder="Subject / समस्या के हो?" required>
+<textarea id="supportMessage" maxlength="5000" placeholder="आफ्नो समस्या विस्तारमा लेख्नुहोस्..." required></textarea>
+<button class="full green" id="supportSubmitButton" type="submit">Send Support Request</button>
+</form>
+<hr>
+<h3>My Support Requests</h3>
+<button class="full" type="button" id="refreshSupportTickets">Refresh My Requests</button>
+<div id="mySupportTickets">Login गरेपछि आफ्ना Support Requests देखिनेछन्।</div>
+</div>
 </section>
 </main>
 
@@ -339,6 +355,11 @@ h2{font-size:21px}
 <h2>Rental Property Requests</h2>
 <button class="full green" onclick="loadAdminRentals()">Load Rental Requests</button>
 <div id="adminRentalList"></div>
+<hr>
+<h2>💬 Customer & Provider Support Inbox</h2>
+<p class="small">सबै Customer, Technician र Staff का Support Requests यहाँ देखिन्छन्।</p>
+<button class="full green" type="button" id="loadAdminSupportTickets">Load All Support Tickets</button>
+<div id="adminSupportTickets">Support tickets यहाँ देखिनेछन्।</div>
 <hr>
 <div id="ownerStaffPanel" class="hidden">
 <h2>👥 Staff Management</h2>
@@ -387,13 +408,9 @@ function makeElement(tag,text,className){
 function formatRent(value){return "Rs. "+Number(value).toLocaleString("en-IN")+" / month";}
 const propertyTypeNames={room:"Room",flat:"Flat",house:"House",shop:"Shop"};
 const statusNames={
- pending:"Pending Admin Confirmation",
- confirmed:"Confirmed",
- rejected:"Rejected",
- on_the_way:"Technician On the Way",
- arrived:"Technician Arrived",
- work_started:"Work Started",
- completed:"Completed"
+ pending:"Pending Admin Confirmation",confirmed:"Confirmed",rejected:"Rejected",
+ on_the_way:"Technician On the Way",arrived:"Technician Arrived",
+ work_started:"Work Started",completed:"Completed"
 };
 
 /* SERVICES */
@@ -501,193 +518,106 @@ async function showCustomerDashboard(user){
  $("customerAuthBox").classList.add("hidden");
  $("customerBookingsBox").classList.remove("hidden");
  $("customerAccountInfo").textContent="Logged in as: "+(user.email||"Customer");
+ await initializeSupport();
  await loadMyBookings();
 }
 
 async function loadMyBookings(){
  const panel=$("myBookings");
  panel.textContent="Loading your bookings...";
-
  try{
   const {data:{user},error:authError}=await db.auth.getUser();
   if(authError)throw authError;
   if(!user)throw new Error("Please login first.");
-
   const {data,error}=await db.from("bookings")
    .select("id,customer_name,phone,service_id,address,description,status,created_at,rejection_reason,assigned_technician_id,assigned_at")
-   .eq("customer_user_id",user.id)
-   .order("created_at",{ascending:false});
-
+   .eq("customer_user_id",user.id).order("created_at",{ascending:false});
   if(error)throw error;
-
-  if(!data?.length){
-   panel.textContent="No bookings found in your account yet.";
-   return;
-  }
-
-  const ids=[...new Set(data.map(b=>b.service_id).filter(Boolean))];
-  const names={};
-
+  if(!data?.length){panel.textContent="No bookings found in your account yet.";return;}
+  const ids=[...new Set(data.map(b=>b.service_id).filter(Boolean))],names={};
   if(ids.length){
-   const {data:services,error:se}=await db.from("services")
-    .select("id,name").in("id",ids);
-   if(se)throw se;
-   (services||[]).forEach(s=>names[s.id]=s.name);
+   const {data:services,error:se}=await db.from("services").select("id,name").in("id",ids);
+   if(se)throw se;(services||[]).forEach(s=>names[s.id]=s.name);
   }
-
   const bookingIds=data.map(b=>b.id);
-  const {data:reviews,error:re}=await db.from("reviews")
-   .select("booking_id,rating,feedback,status")
-   .eq("customer_user_id",user.id)
-   .in("booking_id",bookingIds);
-
+  const {data:reviews,error:re}=await db.from("reviews").select("booking_id,rating,feedback,status")
+   .eq("customer_user_id",user.id).in("booking_id",bookingIds);
   if(re)throw re;
-
-  const reviewMap={};
-  (reviews||[]).forEach(r=>reviewMap[r.booking_id]=r);
-
+  const reviewMap={};(reviews||[]).forEach(r=>reviewMap[r.booking_id]=r);
   panel.replaceChildren();
-
   data.forEach(b=>{
    const card=makeElement("div",null,"admin-card");
-
    card.appendChild(makeElement("h3",names[b.service_id]||"Service"));
-   card.appendChild(makeElement(
-    "span",
-    statusNames[b.status]||b.status||"Pending",
-    "status-pill"
-   ));
-
+   card.appendChild(makeElement("span",statusNames[b.status]||b.status||"Pending","status-pill"));
    [
-    "Booking ID: "+b.id,
-    "Customer: "+(b.customer_name||""),
-    "Phone: "+(b.phone||""),
-    "Location: "+(b.address||""),
-    "Description: "+(b.description||""),
+    "Booking ID: "+b.id,"Customer: "+(b.customer_name||""),"Phone: "+(b.phone||""),
+    "Location: "+(b.address||""),"Description: "+(b.description||""),
     "Technician Assignment: "+(b.assigned_technician_id?"Technician assigned":"Waiting for technician assignment"),
     "Assigned Date: "+(b.assigned_at?new Date(b.assigned_at).toLocaleString():"Not assigned"),
     "Rejection Reason: "+(b.rejection_reason||"Not applicable"),
     "Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")
    ].forEach(v=>card.appendChild(makeElement("p",v)));
-
    const progress=makeElement("div",null,"progress-line");
    progress.appendChild(makeElement("strong","Booking Progress"));
-
    ["pending","confirmed","on_the_way","arrived","work_started","completed"].forEach(s=>{
-    if(b.status===s){
-     progress.appendChild(makeElement("p","● "+(statusNames[s]||s)));
-    }
+    if(b.status===s)progress.appendChild(makeElement("p","● "+(statusNames[s]||s)));
    });
-
-   if(b.status==="rejected"){
-    progress.appendChild(makeElement("p","● Booking Rejected"));
-   }
-
+   if(b.status==="rejected")progress.appendChild(makeElement("p","● Booking Rejected"));
    card.appendChild(progress);
-
    if(b.status==="completed"&&b.assigned_technician_id){
     const existing=reviewMap[b.id];
-
     if(existing){
      const box=makeElement("div",null,"review-box");
-     box.appendChild(makeElement("strong","Your Review"));
-     box.appendChild(makeElement("p","Rating: "+"⭐".repeat(existing.rating)));
-     if(existing.feedback){
-      box.appendChild(makeElement("p",existing.feedback));
-     }
-     box.appendChild(makeElement(
-      "span",
-      "Review Status: "+existing.status.toUpperCase(),
-      "review-status"
-     ));
+     box.append(makeElement("strong","Your Review"),makeElement("p","Rating: "+"⭐".repeat(existing.rating)));
+     if(existing.feedback)box.appendChild(makeElement("p",existing.feedback));
+     box.appendChild(makeElement("span","Review Status: "+existing.status.toUpperCase(),"review-status"));
      card.appendChild(box);
     }else{
      const box=makeElement("div",null,"review-box");
      box.appendChild(makeElement("strong","⭐ Rate Your Experience"));
-
-     const stars=makeElement("div",null,"review-stars");
-     let selectedRating=0;
-     const starButtons=[];
-
+     const stars=makeElement("div",null,"review-stars");let selectedRating=0;const starButtons=[];
      for(let i=1;i<=5;i++){
-      const star=makeElement("button","★");
-      star.type="button";
-      star.addEventListener("click",()=>{
-       selectedRating=i;
-       starButtons.forEach((btn,index)=>{
-        btn.classList.toggle("selected",index<i);
-       });
-      });
-      starButtons.push(star);
-      stars.appendChild(star);
+      const star=makeElement("button","★");star.type="button";
+      star.addEventListener("click",()=>{selectedRating=i;starButtons.forEach((btn,index)=>btn.classList.toggle("selected",index<i));});
+      starButtons.push(star);stars.appendChild(star);
      }
-
-     const feedback=makeElement("textarea");
-     feedback.placeholder="Write your feedback (optional)";
-     feedback.maxLength=1000;
-
-     const submit=makeElement("button","Submit Review","full green");
-     submit.type="button";
-
+     const feedback=makeElement("textarea");feedback.placeholder="Write your feedback (optional)";feedback.maxLength=1000;
+     const submit=makeElement("button","Submit Review","full green");submit.type="button";
      submit.addEventListener("click",async()=>{
-      if(!selectedRating){
-       alert("Please select a star rating.");
-       return;
-      }
-
+      if(!selectedRating){alert("Please select a star rating.");return;}
       setButton(submit,"Submitting...",true);
-
       try{
        const {error}=await db.from("reviews").insert([{
-        booking_id:b.id,
-        customer_user_id:user.id,
-        technician_id:b.assigned_technician_id,
-        rating:selectedRating,
-        feedback:feedback.value.trim()||null,
-        status:"pending"
+        booking_id:b.id,customer_user_id:user.id,technician_id:b.assigned_technician_id,
+        rating:selectedRating,feedback:feedback.value.trim()||null,status:"pending"
        }]);
-
        if(error)throw error;
-
-       alert("Thank you! Your review has been submitted for Admin approval.");
-       await loadMyBookings();
-
-      }catch(error){
-       alert("Review submission failed: "+error.message);
-       setButton(submit,"Submit Review",false);
-      }
+       alert("Thank you! Your review has been submitted for Admin approval.");await loadMyBookings();
+      }catch(error){alert("Review submission failed: "+error.message);setButton(submit,"Submit Review",false);}
      });
-
-     box.append(
-      makeElement("p","Please rate your completed service."),
-      stars,
-      feedback,
-      submit
-     );
-     card.appendChild(box);
+     box.append(makeElement("p","Please rate your completed service."),stars,feedback,submit);card.appendChild(box);
     }
    }
-
    panel.appendChild(card);
   });
-
- }catch(error){
-  panel.textContent="Error: "+error.message;
- }
+ }catch(error){panel.textContent="Error: "+error.message;}
 }
-
 $("refreshMyBookings").addEventListener("click",loadMyBookings);
 
 async function restoreCustomerSession(){
  try{
   const {data:{user},error}=await db.auth.getUser();
-  if(!error&&user?.user_metadata?.account_type==="customer")await showCustomerDashboard(user);
- }catch(error){console.log("Customer session restore:",error.message);}
+  if(!error&&user){
+   await initializeSupport();
+   if(user.user_metadata?.account_type==="customer")await showCustomerDashboard(user);
+  }
+ }catch(error){console.log("Session restore:",error.message);}
 }
 $("customerLogout").addEventListener("click",async()=>{
  const {error}=await db.auth.signOut();
  if(error){showMessage("customerAuthMessage",error.message);return;}
  $("customerBookingsBox").classList.add("hidden");$("customerAuthBox").classList.remove("hidden");
+ await initializeSupport();
  showMessage("customerAuthMessage","You have logged out successfully.");
 });
 
@@ -808,41 +738,19 @@ async function saveTechnician(d,userId){
 /* TECHNICIAN APPROVED REVIEWS */
 window.loadTechnicianReviews=async function(){
  const panel=$("technicianReviewList");
-
- if(!currentTechnician?.id){
-  panel.textContent="Please login as an approved technician.";
-  return;
- }
-
+ if(!currentTechnician?.id){panel.textContent="Please login as an approved technician.";return;}
  panel.textContent="Loading approved reviews...";
-
  try{
-  const {data,error}=await db.from("reviews")
-   .select("rating,feedback,created_at")
-   .eq("technician_id",currentTechnician.id)
-   .eq("status","approved")
-   .order("created_at",{ascending:false});
-
-  if(error)throw error;
-
-  panel.replaceChildren();
-
-  if(!data?.length){
-   panel.textContent="No approved customer reviews yet.";
-   return;
-  }
-
+  const {data,error}=await db.from("reviews").select("rating,feedback,created_at")
+   .eq("technician_id",currentTechnician.id).eq("status","approved").order("created_at",{ascending:false});
+  if(error)throw error;panel.replaceChildren();
+  if(!data?.length){panel.textContent="No approved customer reviews yet.";return;}
   data.forEach(r=>{
    const card=makeElement("div",null,"admin-card");
-   card.appendChild(makeElement("h3","⭐".repeat(r.rating)));
-   card.appendChild(makeElement("p",r.feedback||"No written feedback."));
-   card.appendChild(makeElement("p",r.created_at?new Date(r.created_at).toLocaleDateString():"","small"));
+   card.append(makeElement("h3","⭐".repeat(r.rating)),makeElement("p",r.feedback||"No written feedback."),makeElement("p",r.created_at?new Date(r.created_at).toLocaleDateString():"","small"));
    panel.appendChild(card);
   });
-
- }catch(error){
-  panel.textContent="Review loading error: "+error.message;
- }
+ }catch(error){panel.textContent="Review loading error: "+error.message;}
 };
 
 /* TECHNICIAN LOGIN AND DASHBOARD */
@@ -864,24 +772,17 @@ async function showTechnicianDashboard(user){
  $("technicianDashboard").classList.remove("hidden");
  const profile=$("technicianProfile");profile.replaceChildren();
  [["Name",data.full_name],["Phone",data.phone],["City",data.city],["Service",data.service_type],["Approval",data.active?"Approved":"Pending Admin Approval"]].forEach(([k,v])=>profile.appendChild(makeElement("p",k+": "+(v??""))));
- if(data.active){
-  await loadTechnicianJobs();
-  await loadTechnicianReviews();
- }else{
-  $("technicianJobs").textContent="Your provider application is waiting for Admin approval.";
-  $("technicianReviewList").textContent="Reviews are available after provider approval.";
- }
+ await initializeSupport();
+ if(data.active){await loadTechnicianJobs();await loadTechnicianReviews();}
+ else{$("technicianJobs").textContent="Your provider application is waiting for Admin approval.";$("technicianReviewList").textContent="Reviews are available after provider approval.";}
  showMessage("techLoginMessage","Login successful.");
 }
 async function loadTechnicianJobs(){
  const panel=$("technicianJobs");panel.textContent="Loading assigned bookings...";
  try{
   if(!currentTechnician?.active)throw new Error("Your provider account is not approved yet.");
-  const {data,error}=await db.from("bookings").select("*")
-   .eq("assigned_technician_id",currentTechnician.id)
-   .order("created_at",{ascending:false});
-  if(error)throw error;
-  panel.replaceChildren();
+  const {data,error}=await db.from("bookings").select("*").eq("assigned_technician_id",currentTechnician.id).order("created_at",{ascending:false});
+  if(error)throw error;panel.replaceChildren();
   if(!data?.length){panel.textContent="No bookings assigned to you yet.";return;}
   const serviceIds=[...new Set(data.map(x=>x.service_id).filter(Boolean))],names={};
   if(serviceIds.length){
@@ -891,23 +792,11 @@ async function loadTechnicianJobs(){
   data.forEach(b=>{
    const card=makeElement("div",null,"admin-card");
    card.append(makeElement("h3",names[b.service_id]||"Assigned Service"),makeElement("span",statusNames[b.status]||b.status,"status-pill"));
-   [
-    "Booking ID: "+b.id,"Customer: "+(b.customer_name||""),"Phone: "+(b.phone||""),
-    "Location: "+(b.address||""),"Description: "+(b.description||""),
-    "Booking Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")
-   ].forEach(v=>card.appendChild(makeElement("p",v)));
-   const allowed={
-    confirmed:[["on_the_way","On the Way"]],
-    on_the_way:[["arrived","Arrived"]],
-    arrived:[["work_started","Work Started"]],
-    work_started:[["completed","Completed"]]
-   };
+   ["Booking ID: "+b.id,"Customer: "+(b.customer_name||""),"Phone: "+(b.phone||""),"Location: "+(b.address||""),"Description: "+(b.description||""),"Booking Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")].forEach(v=>card.appendChild(makeElement("p",v)));
+   const allowed={confirmed:[["on_the_way","On the Way"]],on_the_way:[["arrived","Arrived"]],arrived:[["work_started","Work Started"]],work_started:[["completed","Completed"]]};
    const next=allowed[b.status]||[];
-   if(next.length){
-    const btn=makeElement("button",next[0][1],"green");
-    btn.addEventListener("click",()=>updateTechnicianBookingStatus(b.id,next[0][0]));
-    card.appendChild(btn);
-   }else if(b.status==="completed")card.appendChild(makeElement("p","This job is completed."));
+   if(next.length){const btn=makeElement("button",next[0][1],"green");btn.addEventListener("click",()=>updateTechnicianBookingStatus(b.id,next[0][0]));card.appendChild(btn);}
+   else if(b.status==="completed")card.appendChild(makeElement("p","This job is completed."));
    else card.appendChild(makeElement("p","Waiting for Admin confirmation or assignment."));
    panel.appendChild(card);
   });
@@ -918,21 +807,17 @@ async function updateTechnicianBookingStatus(bookingId,newStatus){
  const label=statusNames[newStatus]||newStatus;
  if(!confirm("Update this booking to "+label+"?"))return;
  try{
-  const {data,error}=await db.from("bookings")
-   .update({status:newStatus})
-   .eq("id",bookingId)
-   .eq("assigned_technician_id",currentTechnician.id)
-   .select("id");
-  if(error)throw error;
-  if(!data?.length)throw new Error("No booking updated. Check assignment and database permissions.");
-  alert("Booking status updated: "+label);
-  await loadTechnicianJobs();
+  const {data,error}=await db.from("bookings").update({status:newStatus})
+   .eq("id",bookingId).eq("assigned_technician_id",currentTechnician.id).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("No booking updated. Check assignment and database permissions.");
+  alert("Booking status updated: "+label);await loadTechnicianJobs();
  }catch(error){alert("Status update failed: "+error.message);}
 }
 $("refreshTechBookings").addEventListener("click",loadTechnicianJobs);
 $("techLogoutButton").addEventListener("click",async()=>{
- await db.auth.signOut();currentTechnician=null;
- $("technicianDashboard").classList.add("hidden");showMessage("techLoginMessage","Logged out.");
+ const {error}=await db.auth.signOut();if(error){alert(error.message);return;}
+ currentTechnician=null;$("technicianDashboard").classList.add("hidden");
+ await initializeSupport();showMessage("techLoginMessage","Logged out.");
 });
 
 /* ADMIN AUTHENTICATION */
@@ -956,11 +841,9 @@ $("adminLoginForm").addEventListener("submit",async e=>{
   if(admin.is_active===false){await db.auth.signOut();throw new Error("Admin account is inactive.");}
   $("adminPanel").classList.remove("hidden");$("adminLogin").classList.add("hidden");
   $("ownerStaffPanel").classList.toggle("hidden",admin.owner!==true);
+  await initializeSupport();
   showMessage("loginMessage","Admin login successful.");
-  await loadAdminBookings();
-  await loadAdminReviews();
-  await loadAdminTechnicians();
-  await loadAdminRentals();
+  await loadAdminBookings();await loadAdminReviews();await loadAdminTechnicians();await loadAdminRentals();
  }catch(error){showMessage("loginMessage",error.message);}
 });
 
@@ -978,116 +861,53 @@ window.loadAdminBookings=async function(){
    if(se)throw se;(services||[]).forEach(s=>names[s.id]=s.name);
   }
   const {data:techs,error:te}=await db.from("technicians").select("id,full_name,service_type,active").eq("active",true);
-  if(te)throw te;
-  panel.replaceChildren();
+  if(te)throw te;panel.replaceChildren();
   data.forEach(b=>{
-   const serviceName=names[b.service_id]||"";
-   const card=makeElement("div",null,"admin-card");
+   const serviceName=names[b.service_id]||"",card=makeElement("div",null,"admin-card");
    card.append(makeElement("h3",b.customer_name||"Customer"),makeElement("span",statusNames[b.status]||b.status,"status-pill"));
-   [
-    "Booking ID: "+b.id,"Phone: "+(b.phone||""),"Address: "+(b.address||""),
-    "Service: "+serviceName,"Description: "+(b.description||""),
-    "Date: "+(b.created_at?new Date(b.created_at).toLocaleString():""),
-    "Assigned Technician ID: "+(b.assigned_technician_id||"Not assigned"),
-    "Assigned At: "+(b.assigned_at?new Date(b.assigned_at).toLocaleString():"Not assigned")
-   ].forEach(v=>card.appendChild(makeElement("p",v)));
-   if(b.status==="pending"){
-    const confirmBtn=makeElement("button","Confirm Booking","green");
-    confirmBtn.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));
-    card.appendChild(confirmBtn);
-   }
+   ["Booking ID: "+b.id,"Phone: "+(b.phone||""),"Address: "+(b.address||""),"Service: "+serviceName,"Description: "+(b.description||""),"Date: "+(b.created_at?new Date(b.created_at).toLocaleString():""),"Assigned Technician ID: "+(b.assigned_technician_id||"Not assigned"),"Assigned At: "+(b.assigned_at?new Date(b.assigned_at).toLocaleString():"Not assigned")].forEach(v=>card.appendChild(makeElement("p",v)));
+   if(b.status==="pending"){const confirmBtn=makeElement("button","Confirm Booking","green");confirmBtn.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));card.appendChild(confirmBtn);}
    if(b.status==="confirmed"){
     const matching=(techs||[]).filter(t=>(t.service_type||"").trim().toLowerCase()===serviceName.trim().toLowerCase());
     if(matching.length){
-     const select=document.createElement("select");
-     select.appendChild(new Option("Choose Approved "+serviceName+" Technician",""));
+     const select=document.createElement("select");select.appendChild(new Option("Choose Approved "+serviceName+" Technician",""));
      matching.forEach(t=>select.appendChild(new Option(t.full_name+" — "+t.service_type,t.id)));
      if(b.assigned_technician_id)select.value=b.assigned_technician_id;
      const assignBtn=makeElement("button",b.assigned_technician_id?"Reassign Technician":"Assign Technician","green");
-     assignBtn.addEventListener("click",()=>assignTechnicianToBooking(b.id,select.value));
-     card.append(select,assignBtn);
+     assignBtn.addEventListener("click",()=>assignTechnicianToBooking(b.id,select.value));card.append(select,assignBtn);
     }else card.appendChild(makeElement("p","No approved technician found for "+serviceName+"."));
-    const rejectBtn=makeElement("button","Reject Booking","red");
-    rejectBtn.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));
-    card.appendChild(rejectBtn);
+    const rejectBtn=makeElement("button","Reject Booking","red");rejectBtn.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));card.appendChild(rejectBtn);
    }
-   if(["on_the_way","arrived","work_started","completed"].includes(b.status)){
-    card.appendChild(makeElement("p","Technician has started the assigned job. Current status: "+(statusNames[b.status]||b.status)));
-   }
+   if(["on_the_way","arrived","work_started","completed"].includes(b.status))card.appendChild(makeElement("p","Technician has started the assigned job. Current status: "+(statusNames[b.status]||b.status)));
    panel.appendChild(card);
   });
  }catch(error){panel.textContent="Booking loading error: "+error.message;}
 };
 
-
 window.assignTechnicianToBooking=async function(bookingId,technicianId){
- if(!technicianId){
-  alert("Please choose an approved technician.");
-  return;
- }
+ if(!technicianId){alert("Please choose an approved technician.");return;}
  if(!confirm("Assign this technician to the booking?"))return;
-
  try{
   await checkAdmin();
-
-  const {data:tech,error:te}=await db.from("technicians")
-   .select("id,full_name,service_type,active")
-   .eq("id",technicianId)
-   .maybeSingle();
-
-  if(te)throw te;
-  if(!tech||tech.active!==true)
-   throw new Error("Technician is not approved or active.");
-
-  const {data:booking,error:be}=await db.from("bookings")
-   .select("id,status,service_id")
-   .eq("id",bookingId)
-   .single();
-
-  if(be)throw be;
-  if(booking.status!=="confirmed")
-   throw new Error("Only confirmed bookings can be assigned.");
-
-  const {data:service,error:se}=await db.from("services")
-   .select("name")
-   .eq("id",booking.service_id)
-   .single();
-
+  const {data:tech,error:te}=await db.from("technicians").select("id,full_name,service_type,active").eq("id",technicianId).maybeSingle();
+  if(te)throw te;if(!tech||tech.active!==true)throw new Error("Technician is not approved or active.");
+  const {data:booking,error:be}=await db.from("bookings").select("id,status,service_id").eq("id",bookingId).single();
+  if(be)throw be;if(booking.status!=="confirmed")throw new Error("Only confirmed bookings can be assigned.");
+  const {data:service,error:se}=await db.from("services").select("name").eq("id",booking.service_id).single();
   if(se)throw se;
-
-  if((tech.service_type||"").trim().toLowerCase()!==service.name.trim().toLowerCase())
-   throw new Error("Technician service does not match this booking.");
-
+  if((tech.service_type||"").trim().toLowerCase()!==service.name.trim().toLowerCase())throw new Error("Technician service does not match this booking.");
   const {data:{user}}=await db.auth.getUser();
-
-  const {data,error}=await db.from("bookings")
-   .update({
-    assigned_technician_id:tech.id,
-    assigned_at:new Date().toISOString(),
-    assigned_by:user.id
-   })
-   .eq("id",bookingId)
-   .select("id");
-
-  if(error)throw error;
-  if(!data?.length)
-   throw new Error("Assignment was not saved. Check Admin update permissions.");
-
-  alert("Technician assigned successfully: "+tech.full_name);
-  await loadAdminBookings();
-
- }catch(error){
-  alert("Technician assignment failed: "+error.message);
- }
+  const {data,error}=await db.from("bookings").update({assigned_technician_id:tech.id,assigned_at:new Date().toISOString(),assigned_by:user.id}).eq("id",bookingId).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("Assignment was not saved. Check Admin update permissions.");
+  alert("Technician assigned successfully: "+tech.full_name);await loadAdminBookings();
+ }catch(error){alert("Technician assignment failed: "+error.message);}
 };
-
 
 window.updateBookingStatus=async function(id,status){
  const updates={status};
  if(status==="rejected"){
   const reason=prompt("Enter the reason for rejecting this booking:");
-  if(reason===null)return;
-  if(!reason.trim()){alert("Rejection reason is required.");return;}
+  if(reason===null)return;if(!reason.trim()){alert("Rejection reason is required.");return;}
   updates.rejection_reason=reason.trim();updates.rejected_at=new Date().toISOString();
  }
  if(!confirm("Change booking status to "+status+"?"))return;
@@ -1101,92 +921,36 @@ window.updateBookingStatus=async function(id,status){
 
 /* ADMIN CUSTOMER REVIEWS */
 window.loadAdminReviews=async function(){
- const panel=$("adminReviewList");
- panel.textContent="Loading customer reviews...";
-
+ const panel=$("adminReviewList");panel.textContent="Loading customer reviews...";
  try{
   await checkAdmin();
-
-  const {data,error}=await db.from("reviews")
-   .select("*")
-   .order("created_at",{ascending:false});
-
+  const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false});
   if(error)throw error;
-
-  if(!data?.length){
-   panel.textContent="No customer reviews submitted yet.";
-   return;
-  }
-
-  const techIds=[...new Set(data.map(r=>r.technician_id).filter(Boolean))];
-  const techNames={};
-
+  if(!data?.length){panel.textContent="No customer reviews submitted yet.";return;}
+  const techIds=[...new Set(data.map(r=>r.technician_id).filter(Boolean))],techNames={};
   if(techIds.length){
-   const {data:techs,error:te}=await db.from("technicians")
-    .select("id,full_name")
-    .in("id",techIds);
-
-   if(te)throw te;
-   (techs||[]).forEach(t=>techNames[t.id]=t.full_name);
+   const {data:techs,error:te}=await db.from("technicians").select("id,full_name").in("id",techIds);
+   if(te)throw te;(techs||[]).forEach(t=>techNames[t.id]=t.full_name);
   }
-
   panel.replaceChildren();
-
   data.forEach(r=>{
-   const card=makeElement("div",null,"request-card");
-
-   card.appendChild(makeElement("h3","⭐ Customer Review"));
-   [
-    "Booking ID: "+r.booking_id,
-    "Technician: "+(techNames[r.technician_id]||"Technician"),
-    "Rating: "+"⭐".repeat(r.rating),
-    "Feedback: "+(r.feedback||"No written feedback"),
-    "Customer ID: "+r.customer_user_id,
-    "Submitted: "+new Date(r.created_at).toLocaleString(),
-    "Status: "+r.status.toUpperCase()
-   ].forEach(v=>card.appendChild(makeElement("p",v)));
-
-   if(r.status!=="approved"){
-    const approve=makeElement("button","Approve Review","green");
-    approve.addEventListener("click",()=>updateReviewStatus(r.id,"approved"));
-    card.appendChild(approve);
-   }
-
-   if(r.status!=="hidden"){
-    const hide=makeElement("button","Hide Review","red");
-    hide.addEventListener("click",()=>updateReviewStatus(r.id,"hidden"));
-    card.appendChild(hide);
-   }
-
+   const card=makeElement("div",null,"request-card");card.appendChild(makeElement("h3","⭐ Customer Review"));
+   ["Booking ID: "+r.booking_id,"Technician: "+(techNames[r.technician_id]||"Technician"),"Rating: "+"⭐".repeat(r.rating),"Feedback: "+(r.feedback||"No written feedback"),"Customer ID: "+r.customer_user_id,"Submitted: "+new Date(r.created_at).toLocaleString(),"Status: "+r.status.toUpperCase()].forEach(v=>card.appendChild(makeElement("p",v)));
+   if(r.status!=="approved"){const approve=makeElement("button","Approve Review","green");approve.addEventListener("click",()=>updateReviewStatus(r.id,"approved"));card.appendChild(approve);}
+   if(r.status!=="hidden"){const hide=makeElement("button","Hide Review","red");hide.addEventListener("click",()=>updateReviewStatus(r.id,"hidden"));card.appendChild(hide);}
    panel.appendChild(card);
   });
-
- }catch(error){
-  panel.textContent="Review loading error: "+error.message;
- }
+ }catch(error){panel.textContent="Review loading error: "+error.message;}
 };
-
 window.updateReviewStatus=async function(id,status){
  if(!["approved","hidden"].includes(status))return;
  if(!confirm("Change review status to "+status+"?"))return;
-
  try{
   await checkAdmin();
-
-  const {data,error}=await db.from("reviews")
-   .update({status})
-   .eq("id",id)
-   .select("id");
-
-  if(error)throw error;
-  if(!data?.length)throw new Error("Review was not updated. Check permissions.");
-
-  alert("Review "+status+" successfully!");
-  await loadAdminReviews();
-
- }catch(error){
-  alert("Review update failed: "+error.message);
- }
+  const {data,error}=await db.from("reviews").update({status}).eq("id",id).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("Review was not updated. Check permissions.");
+  alert("Review "+status+" successfully!");await loadAdminReviews();
+ }catch(error){alert("Review update failed: "+error.message);}
 };
 
 /* ADMIN TECHNICIANS */
@@ -1195,16 +959,13 @@ window.loadAdminTechnicians=async function(){
  try{
   await checkAdmin();
   const {data,error}=await db.from("technicians").select("*").order("created_at",{ascending:false});
-  if(error)throw error;
-  if(!data?.length){panel.textContent="No technician requests yet.";return;}
+  if(error)throw error;if(!data?.length){panel.textContent="No technician requests yet.";return;}
   panel.replaceChildren();
   data.forEach(tech=>{
-   const card=makeElement("div",null,"request-card");
-   card.appendChild(makeElement("h3",tech.full_name||"Technician"));
+   const card=makeElement("div",null,"request-card");card.appendChild(makeElement("h3",tech.full_name||"Technician"));
    ["Phone: "+(tech.phone||""),"City: "+(tech.city||""),"Service: "+(tech.service_type||""),"Status: "+(tech.active?"Approved":"Pending")].forEach(v=>card.appendChild(makeElement("p",v)));
    const button=makeElement("button",tech.active?"Already Approved":"Approve Provider","green");
-   button.disabled=!!tech.active;button.addEventListener("click",()=>approveTechnician(tech.id));
-   card.appendChild(button);panel.appendChild(card);
+   button.disabled=!!tech.active;button.addEventListener("click",()=>approveTechnician(tech.id));card.appendChild(button);panel.appendChild(card);
   });
  }catch(error){panel.textContent=error.message;}
 };
@@ -1227,8 +988,7 @@ window.loadAdminRentals=async function(){
   if(error)throw error;if(!data?.length){panel.textContent="No rental property requests yet.";return;}
   panel.replaceChildren();
   data.forEach(p=>{
-   const card=makeElement("div",null,"request-card");
-   card.appendChild(makeElement("h3",p.title||"Rental Property"));
+   const card=makeElement("div",null,"request-card");card.appendChild(makeElement("h3",p.title||"Rental Property"));
    ["Type: "+(propertyTypeNames[p.property_type]||p.property_type),"Rent: "+formatRent(p.monthly_rent),"City: "+(p.city||""),"Area: "+(p.area||""),"Address: "+(p.address||""),"Owner: "+(p.contact_name||""),"Phone: "+(p.contact_phone||""),"Description: "+(p.description||""),"Status: "+(p.status||"pending")].forEach(v=>card.appendChild(makeElement("p",v)));
    (p.photos||[]).forEach(url=>{const img=document.createElement("img");img.src=url;img.alt="Rental property";img.loading="lazy";img.style.width="100%";img.style.maxHeight="180px";img.style.objectFit="cover";card.appendChild(img);});
    const a=makeElement("button","Approve Property","green");a.disabled=p.status==="approved";a.addEventListener("click",()=>updateRentalStatus(p.id,"approved"));
@@ -1262,8 +1022,7 @@ async function loadStaffMembers(){
   if(!result.staff.length){panel.textContent="No staff members added yet.";return;}
   panel.replaceChildren();
   result.staff.forEach(s=>{
-   const card=makeElement("div",null,"admin-card");
-   card.appendChild(makeElement("h3",s.full_name||"Staff Member"));
+   const card=makeElement("div",null,"admin-card");card.appendChild(makeElement("h3",s.full_name||"Staff Member"));
    ["Email: "+(s.email||"Not provided"),"Role: "+(s.role||"Custom Staff"),"Status: "+(s.active?"Active":"Suspended"),"Created: "+(s.created_at?new Date(s.created_at).toLocaleString():"Not available")].forEach(v=>card.appendChild(makeElement("p",v)));
    panel.appendChild(card);
   });
@@ -1272,10 +1031,220 @@ async function loadStaffMembers(){
 }
 $("loadStaffMembersButton").addEventListener("click",loadStaffMembers);
 
+/* SUPPORT SYSTEM: CUSTOMER, TECHNICIAN AND ADMIN/STAFF */
+let currentSupportIdentity=null;
+
+async function getSupportIdentity(){
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError)throw authError;
+ if(!user)return null;
+
+ const {data:admin,error:adminError}=await db.from("admin_users")
+  .select("user_id,is_active").eq("user_id",user.id).maybeSingle();
+ if(adminError)throw adminError;
+ if(admin&&admin.is_active===true){
+  return {user,type:"admin_staff"};
+ }
+
+ const {data:tech,error:techError}=await db.from("technicians")
+  .select("id,user_id").eq("user_id",user.id).maybeSingle();
+ if(techError)throw techError;
+ if(tech)return {user,type:"technician"};
+
+ if(user.user_metadata?.account_type==="customer"){
+  return {user,type:"customer"};
+ }
+ throw new Error("This account is not registered for RIGHT WAY Support.");
+}
+
+async function initializeSupport(){
+ const notice=$("supportLoginNotice"),box=$("supportFormBox");
+ try{
+  const identity=await getSupportIdentity();
+  currentSupportIdentity=identity;
+  if(!identity){
+   box.classList.add("hidden");
+   notice.textContent="Support प्रयोग गर्न आफ्नो RIGHT WAY Account मा Login गर्नुहोस्।";
+   return;
+  }
+  box.classList.remove("hidden");
+  notice.textContent="Logged in as "+identity.type.replace("_","/")+" — तपाईं Support Request पठाउन सक्नुहुन्छ।";
+  await loadMySupportTickets();
+ }catch(error){
+  currentSupportIdentity=null;
+  box.classList.add("hidden");
+  notice.textContent="Support account जाँच गर्न समस्या भयो: "+error.message;
+ }
+}
+
+function supportStatusLabel(status){
+ return {new:"New",in_progress:"In Progress",waiting:"Waiting",resolved:"Resolved"}[status]||status;
+}
+
+async function renderSupportTicket(panel,ticket,isAdmin){
+ const card=makeElement("div",null,"support-ticket");
+ card.append(
+  makeElement("h3",ticket.subject||"Support Request"),
+  makeElement("span","Status: "+supportStatusLabel(ticket.status),"status-pill"),
+  makeElement("p","Request Type: "+ticket.requester_type),
+  makeElement("p","Ticket ID: "+ticket.id),
+  makeElement("p","Created: "+new Date(ticket.created_at).toLocaleString()),
+  makeElement("p",ticket.message)
+ );
+ if(isAdmin)card.appendChild(makeElement("p","User ID: "+ticket.user_id,"small"));
+
+ const replyArea=makeElement("div");
+ replyArea.appendChild(makeElement("strong","Conversation"));
+ const repliesBox=makeElement("div","Loading replies...");
+ replyArea.appendChild(repliesBox);
+ try{
+  const {data:replies,error}=await db.from("support_replies")
+   .select("id,user_id,message,sender_type,created_at")
+   .eq("ticket_id",ticket.id).order("created_at",{ascending:true});
+  if(error)throw error;
+  repliesBox.replaceChildren();
+  if(!replies?.length)repliesBox.appendChild(makeElement("p","No replies yet.","small"));
+  (replies||[]).forEach(reply=>{
+   const replyCard=makeElement("div",null,"support-reply"+(reply.sender_type==="admin_staff"?" admin":""));
+   replyCard.append(
+    makeElement("strong",reply.sender_type==="admin_staff"?"RIGHT WAY Support Team":reply.sender_type),
+    makeElement("p",reply.message),
+    makeElement("small",new Date(reply.created_at).toLocaleString())
+   );
+   repliesBox.appendChild(replyCard);
+  });
+ }catch(error){repliesBox.textContent="Replies loading error: "+error.message;}
+
+ card.appendChild(replyArea);
+
+ if(isAdmin){
+  const statusSelect=document.createElement("select");
+  [["new","New"],["in_progress","In Progress"],["waiting","Waiting"],["resolved","Resolved"]].forEach(([value,label])=>{
+   statusSelect.appendChild(new Option(label,value));
+  });
+  statusSelect.value=ticket.status;
+  const statusButton=makeElement("button","Update Status","green");
+  statusButton.type="button";
+  statusButton.addEventListener("click",()=>updateSupportStatus(ticket.id,statusSelect.value));
+  card.append(statusSelect,statusButton);
+ }
+
+ const replyForm=document.createElement("form");
+ const replyInput=document.createElement("textarea");
+ replyInput.placeholder="Write your reply...";
+ replyInput.maxLength=5000;
+ replyInput.required=true;
+ const sendButton=makeElement("button","Send Reply","full");
+ sendButton.type="submit";
+ replyForm.append(replyInput,sendButton);
+ replyForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const message=replyInput.value.trim();
+  if(!message)return;
+  setButton(sendButton,"Sending...",true);
+  try{
+   const identity=await getSupportIdentity();
+   if(!identity)throw new Error("Please login again.");
+   const {error}=await db.from("support_replies").insert([{
+    ticket_id:ticket.id,
+    user_id:identity.user.id,
+    message,
+    sender_type:identity.type
+   }]);
+   if(error)throw error;
+   await loadSupportTicketsForPanel(isAdmin?"adminSupportTickets":"mySupportTickets",isAdmin);
+  }catch(error){
+   alert("Reply failed: "+error.message);
+   setButton(sendButton,"Send Reply",false);
+  }
+ });
+ card.appendChild(replyForm);
+ panel.appendChild(card);
+}
+
+async function loadSupportTicketsForPanel(panelId,isAdmin){
+ const panel=$(panelId);
+ panel.textContent="Loading support requests...";
+ try{
+  const identity=await getSupportIdentity();
+  if(!identity)throw new Error("Please login first.");
+  if(isAdmin&&identity.type!=="admin_staff")throw new Error("Admin access required.");
+  let query=db.from("support_tickets")
+   .select("id,user_id,requester_type,subject,message,status,created_at,updated_at")
+   .order("created_at",{ascending:false});
+  if(!isAdmin)query=query.eq("user_id",identity.user.id);
+  const {data,error}=await query;
+  if(error)throw error;
+  panel.replaceChildren();
+  if(!data?.length){
+   panel.textContent=isAdmin?"No support requests have been submitted yet.":"You have not submitted any support requests yet.";
+   return;
+  }
+  for(const ticket of data){
+   await renderSupportTicket(panel,ticket,isAdmin);
+  }
+ }catch(error){panel.textContent="Support loading error: "+error.message;}
+}
+
+async function loadMySupportTickets(){
+ await loadSupportTicketsForPanel("mySupportTickets",false);
+}
+
+async function loadAdminSupportTickets(){
+ await loadSupportTicketsForPanel("adminSupportTickets",true);
+}
+
+$("supportTicketForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=$("supportSubmitButton");
+ const subject=$("supportSubject").value.trim();
+ const message=$("supportMessage").value.trim();
+ if(!subject||!message){alert("Please enter both subject and message.");return;}
+ setButton(button,"Sending Request...",true);
+ try{
+  const identity=await getSupportIdentity();
+  if(!identity)throw new Error("Please login before sending a support request.");
+  const {data,error}=await db.from("support_tickets").insert([{
+   user_id:identity.user.id,
+   requester_type:identity.type,
+   subject,
+   message,
+   status:"new"
+  }]).select("id").single();
+  if(error)throw error;
+  $("supportTicketForm").reset();
+  alert("Support request submitted successfully. Ticket ID: "+data.id);
+  await loadMySupportTickets();
+ }catch(error){
+  alert("Support request failed: "+error.message);
+ }finally{
+  setButton(button,"Send Support Request",false);
+ }
+});
+
+async function updateSupportStatus(ticketId,newStatus){
+ if(!["new","in_progress","waiting","resolved"].includes(newStatus))return;
+ if(!confirm("Change support ticket status to "+supportStatusLabel(newStatus)+"?"))return;
+ try{
+  const identity=await getSupportIdentity();
+  if(!identity||identity.type!=="admin_staff")throw new Error("Admin access required.");
+  const {data,error}=await db.from("support_tickets")
+   .update({status:newStatus,updated_at:new Date().toISOString()})
+   .eq("id",ticketId).select("id");
+  if(error)throw error;
+  if(!data?.length)throw new Error("Ticket status was not updated. Check database permissions.");
+  await loadAdminSupportTickets();
+ }catch(error){alert("Status update failed: "+error.message);}
+}
+
+$("refreshSupportTickets").addEventListener("click",loadMySupportTickets);
+$("loadAdminSupportTickets").addEventListener("click",loadAdminSupportTickets);
+
 /* ADMIN LOGOUT */
 $("adminLogoutButton").addEventListener("click",async()=>{
  const {error}=await db.auth.signOut();if(error){alert(error.message);return;}
  $("adminPanel").classList.add("hidden");$("adminLogin").classList.remove("hidden");$("ownerStaffPanel").classList.add("hidden");
+ await initializeSupport();
  showMessage("loginMessage","Logged out successfully.");
 });
 
