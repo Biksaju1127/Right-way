@@ -1310,6 +1310,198 @@ $("resetPasswordForm").addEventListener("submit",async e=>{
 loadServices();
 loadRentalProperties();
 restoreCustomerSession();
+// ===== RIGHT WAY CUSTOMER LOCATION SYSTEM =====
+let customerLocationMap = null;
+let customerLocationMarker = null;
+let selectedLatitude = null;
+let selectedLongitude = null;
+
+function updateCustomerMapPin(lat, lng) {
+  selectedLatitude = Number(lat);
+  selectedLongitude = Number(lng);
+
+  if (customerLocationMarker) {
+    customerLocationMarker.setLatLng([lat, lng]);
+  } else {
+    customerLocationMarker = L.marker([lat, lng], {
+      draggable: true
+    }).addTo(customerLocationMap);
+
+    customerLocationMarker.on("dragend", function () {
+      const point = customerLocationMarker.getLatLng();
+      updateCustomerMapPin(point.lat, point.lng);
+    });
+  }
+
+  $("locationMessage").textContent =
+    "Location selected: " + selectedLatitude.toFixed(6) +
+    ", " + selectedLongitude.toFixed(6);
+}
+
+function initCustomerLocationMap() {
+  if (!window.L || customerLocationMap) return;
+
+  const mapBox = $("customerLocationMap");
+  if (!mapBox) return;
+
+  customerLocationMap = L.map("customerLocationMap")
+    .setView([27.7172, 85.3240], 13);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(customerLocationMap);
+
+  customerLocationMap.on("click", function (e) {
+    updateCustomerMapPin(e.latlng.lat, e.latlng.lng);
+  });
+
+  setTimeout(() => customerLocationMap.invalidateSize(), 500);
+}
+
+function getCustomerAddressDetails() {
+  return {
+    province: $("locationProvince").value.trim(),
+    district: $("locationDistrict").value.trim(),
+    municipality: $("locationMunicipality").value.trim(),
+    ward: $("locationWard").value.trim(),
+    tole: $("locationTole").value.trim(),
+    house_number: $("locationHouse").value.trim()
+  };
+}
+
+function fillCustomerAddress(details) {
+  $("locationProvince").value = details.province || "";
+  $("locationDistrict").value = details.district || "";
+  $("locationMunicipality").value = details.municipality || "";
+  $("locationWard").value = details.ward || "";
+  $("locationTole").value = details.tole || "";
+  $("locationHouse").value = details.house_number || "";
+}
+
+async function loadCustomerDefaultLocation(userId) {
+  const { data, error } = await db
+    .from("customer_locations")
+    .select("*")
+    .eq("user_id", userId)
+    .eq("is_default", true)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Location loading error:", error.message);
+    return;
+  }
+
+  if (!data) return;
+
+  fillCustomerAddress(data);
+
+  if (data.latitude != null && data.longitude != null) {
+    updateCustomerMapPin(data.latitude, data.longitude);
+    customerLocationMap.setView(
+      [data.latitude, data.longitude], 16
+    );
+  }
+
+  $("locationMessage").textContent = "Your saved Home Address is loaded.";
+}
+
+async function saveCustomerHomeLocation() {
+  const { data: { user }, error: authError } = await db.auth.getUser();
+
+  if (authError || !user || user.user_metadata?.account_type !== "customer") {
+    $("locationMessage").textContent = "Please login to your customer account first.";
+    return;
+  }
+
+  const details = getCustomerAddressDetails();
+
+  if (!details.province || !details.district ||
+      !details.municipality || !details.ward || !details.tole) {
+    $("locationMessage").textContent = "Please fill all required address fields.";
+    return;
+  }
+
+  const saveButton = $("saveHomeLocation");
+  saveButton.disabled = true;
+  saveButton.textContent = "Saving...";
+
+  try {
+    const { error: updateError } = await db
+      .from("customer_locations")
+      .update({ is_default: false })
+      .eq("user_id", user.id);
+
+    if (updateError) throw updateError;
+
+    const { error: insertError } = await db
+      .from("customer_locations")
+      .insert([{
+        user_id: user.id,
+        label: "Home",
+        ...details,
+        latitude: selectedLatitude,
+        longitude: selectedLongitude,
+        is_default: true
+      }]);
+
+    if (insertError) throw insertError;
+
+    $("locationMessage").textContent = "Home Address saved successfully!";
+  } catch (error) {
+    $("locationMessage").textContent = "Save failed: " + error.message;
+  } finally {
+    saveButton.disabled = false;
+    saveButton.textContent = "Save as My Home Address";
+  }
+}
+
+$("getCurrentLocation").addEventListener("click", function () {
+  if (!navigator.geolocation) {
+    $("locationMessage").textContent = "GPS is not supported by this browser.";
+    return;
+  }
+
+  $("locationMessage").textContent = "Getting your GPS location...";
+
+  navigator.geolocation.getCurrentPosition(
+    function (position) {
+      const lat = position.coords.latitude;
+      const lng = position.coords.longitude;
+
+      updateCustomerMapPin(lat, lng);
+      customerLocationMap.setView([lat, lng], 17);
+      $("locationMessage").textContent =
+        "GPS location selected. You can move the map pin if needed.";
+    },
+    function (error) {
+      $("locationMessage").textContent =
+        "GPS error: " + error.message +
+        ". Please allow Location access in Safari.";
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+});
+
+$("saveHomeLocation").addEventListener("click", saveCustomerHomeLocation);
+
+initCustomerLocationMap();
+
+db.auth.getUser().then(({ data }) => {
+  if (data.user && data.user.user_metadata?.account_type === "customer") {
+    loadCustomerDefaultLocation(data.user.id);
+  }
+});
+
+db.auth.onAuthStateChange((event, session) => {
+  if (session?.user && session.user.user_metadata?.account_type === "customer") {
+    loadCustomerDefaultLocation(session.user.id);
+  }
+});
+// ===== END CUSTOMER LOCATION SYSTEM =====
 </script>
 </body>
 </html>
