@@ -1422,6 +1422,9 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 
 setTimeout(() => customerLocationMap.invalidateSize(true), 1000);
 window.addEventListener("resize", () => customerLocationMap.invalidateSize(true));
+}
+
+function getCustomerAddressDetails() {
 
 function getCustomerAddressDetails() {
   return {
