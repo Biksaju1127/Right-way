@@ -658,29 +658,93 @@ $("customerLogout").addEventListener("click",async()=>{
 });
 
 /* CUSTOMER BOOKING */
-$("bookingForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!servicesLoaded){showMessage("bookingMessage","Please wait for services to load.");return;}
- const {data:{user},error:authError}=await db.auth.getUser();
- if(authError){showMessage("bookingMessage",authError.message);return;}
- if(!user||user.user_metadata?.account_type!=="customer"){
-  showMessage("bookingMessage","Please login to your customer account before booking.");
-  $("customerDashboard").scrollIntoView({behavior:"smooth"});return;
- }
- const booking={
-  customer_name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),
-  service_id:$("serviceSelect").value,address:$("customerLocation").value.trim(),
-  description:$("customerDetails").value.trim()||null,status:"pending",customer_user_id:user.id
- };
- if(!booking.service_id){showMessage("bookingMessage","Please select a service.");return;}
- const button=$("bookingButton");setButton(button,"Submitting...",true);
- try{
-  const {data:saved,error}=await db.from("bookings").insert([booking]).select("id").single();
-  if(error)throw error;
-  showMessage("bookingMessage","SUCCESS! Your booking has been received. Booking ID: "+saved.id+". Status: Pending Admin Confirmation.");
-  $("bookingForm").reset();await loadMyBookings();
- }catch(error){showMessage("bookingMessage","Booking failed: "+error.message);}
- finally{setButton(button,"Submit Booking",false);}
+$("bookingForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  if (!servicesLoaded) {
+    showMessage("bookingMessage", "Please wait for services to load.");
+    return;
+  }
+
+  const { data: { user }, error: authError } = await db.auth.getUser();
+
+  if (authError) {
+    showMessage("bookingMessage", authError.message);
+    return;
+  }
+
+  if (!user || user.user_metadata?.account_type !== "customer") {
+    showMessage("bookingMessage", "Please login to your customer account before booking.");
+    $("customerDashboard").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const details = getCustomerAddressDetails();
+
+  if (!details.province || !details.district ||
+      !details.municipality || !details.ward || !details.tole) {
+    showMessage("bookingMessage", "Please complete your service address.");
+    return;
+  }
+
+  if (selectedLatitude === null || selectedLongitude === null) {
+    showMessage("bookingMessage", "Please select your location using GPS or the map pin.");
+    return;
+  }
+
+  const address = [
+    details.province,
+    details.district,
+    details.municipality,
+    "Ward " + details.ward,
+    details.tole,
+    details.house_number
+  ].filter(Boolean).join(", ");
+
+  const booking = {
+    customer_name: $("customerName").value.trim(),
+    phone: $("customerPhone").value.trim(),
+    service_id: $("serviceSelect").value,
+    address: address,
+    latitude: selectedLatitude,
+    longitude: selectedLongitude,
+    location_details: details,
+    description: $("customerDetails").value.trim() || null,
+    status: "pending",
+    customer_user_id: user.id
+  };
+
+  if (!booking.service_id) {
+    showMessage("bookingMessage", "Please select a service.");
+    return;
+  }
+
+  const button = $("bookingButton");
+  setButton(button, "Submitting...", true);
+
+  try {
+    const { data: saved, error } = await db
+      .from("bookings")
+      .insert([booking])
+      .select("id")
+      .single();
+
+    if (error) throw error;
+
+    showMessage(
+      "bookingMessage",
+      "SUCCESS! Your booking has been received. Booking ID: " +
+      saved.id + ". Status: Pending Admin Confirmation."
+    );
+
+    $("bookingForm").reset();
+    await loadMyBookings();
+
+  } catch (error) {
+    showMessage("bookingMessage", "Booking failed: " + error.message);
+  } finally {
+    setButton(button, "Submit Booking", false);
+  }
 });
 
 /* RENTAL SEARCH */
