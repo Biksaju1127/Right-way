@@ -1453,25 +1453,34 @@ showMessage("techLoginMessage","Logged out.");
 ========================================= */
 
 async function checkAdmin(){
-const {data:{user},error:authError}=await db.auth.getUser();
+  const {data:{user},error:authError}=await db.auth.getUser();
 
-if(authError||!user){
-throw new Error("Please login first.");
-}
+  if(authError || !user){
+    throw new Error("Login session missing. Please login again.");
+  }
 
-const {data:admin,error}=await db.from("admin_users")
-.select("user_id,is_active,owner")
-.eq("user_id",user.id)
-.maybeSingle();
+  const {data:admin,error}=await db
+    .from("admin_users")
+    .select("user_id,is_active,owner")
+    .eq("user_id",user.id)
+    .maybeSingle();
 
-if(error)throw error;
-if(!admin)throw new Error("Admin access denied.");
+  if(error){
+    throw new Error("Admin database error: "+error.message);
+  }
 
-if(admin.is_active===false){
-throw new Error("This admin account is inactive.");
-}
+  if(!admin){
+    throw new Error(
+      "Admin record not found. Email: "+user.email+
+      " | User ID: "+user.id
+    );
+  }
 
-return user;
+  if(admin.is_active===false){
+    throw new Error("Admin account is inactive.");
+  }
+
+  return user;
 }
 
 /* ADMIN LOGIN */
