@@ -1019,26 +1019,68 @@ window.loadAdminBookings=async function(){
  }catch(error){panel.textContent="Booking loading error: "+error.message;}
 };
 
+
 window.assignTechnicianToBooking=async function(bookingId,technicianId){
- if(!technicianId){alert("Please choose an approved technician.");return;}
+ if(!technicianId){
+  alert("Please choose an approved technician.");
+  return;
+ }
  if(!confirm("Assign this technician to the booking?"))return;
+
  try{
   await checkAdmin();
-  const {data:tech,error:te}=await db.from("technicians").select("id,full_name,service_type,active").eq("id",technicianId).maybeSingle();
-  if(te)throw te;if(!tech||tech.active!==true)throw new Error("Technician is not approved or active.");
-  const {data:booking,error:be}=await db.from("bookings").select("id,status,service_id").eq("id",bookingId).single();
-  if(be)throw be;if(booking.status!=="confirmed")throw new Error("Only confirmed bookings can be assigned.");
-  const {data:service,error:se}=await db.from("services").select("name").eq("id",booking.service_id).single();
+
+  const {data:tech,error:te}=await db.from("technicians")
+   .select("id,full_name,service_type,active")
+   .eq("id",technicianId)
+   .maybeSingle();
+
+  if(te)throw te;
+  if(!tech||tech.active!==true)
+   throw new Error("Technician is not approved or active.");
+
+  const {data:booking,error:be}=await db.from("bookings")
+   .select("id,status,service_id")
+   .eq("id",bookingId)
+   .single();
+
+  if(be)throw be;
+  if(booking.status!=="confirmed")
+   throw new Error("Only confirmed bookings can be assigned.");
+
+  const {data:service,error:se}=await db.from("services")
+   .select("name")
+   .eq("id",booking.service_id)
+   .single();
+
   if(se)throw se;
-  if((tech.service_type||"").trim().toLowerCase()!==service.name.trim().toLowerCase())throw new Error("Technician service does not match this booking.");
+
+  if((tech.service_type||"").trim().toLowerCase()!==service.name.trim().toLowerCase())
+   throw new Error("Technician service does not match this booking.");
+
   const {data:{user}}=await db.auth.getUser();
-  const {data,error}=await db.from("bookings").update({
-   assigned_technician_id:tech.id,assigned_at:new Date().toISOString(),assigned_by:user.id
-  }).eq("id",bookingId).select("id");
-  if(error)throw error;if(!data?.length)throw new Error("Assignment was not saved. Check Admin update permissions.");
+
+  const {data,error}=await db.from("bookings")
+   .update({
+    assigned_technician_id:tech.id,
+    assigned_at:new Date().toISOString(),
+    assigned_by:user.id
+   })
+   .eq("id",bookingId)
+   .select("id");
+
+  if(error)throw error;
+  if(!data?.length)
+   throw new Error("Assignment was not saved. Check Admin update permissions.");
+
   alert("Technician assigned successfully: "+tech.full_name);
   await loadAdminBookings();
+
+ }catch(error){
+  alert("Technician assignment failed: "+error.message);
+ }
 };
+
 
 window.updateBookingStatus=async function(id,status){
  const updates={status};
