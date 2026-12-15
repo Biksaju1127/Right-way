@@ -1411,9 +1411,10 @@ function initCustomerLocationMap() {
   customerLocationMap = L.map("customerLocationMap")
     .setView([27.7172, 85.3240], 13);
 
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: "&copy; OpenStreetMap contributors"
-  }).addTo(customerLocationMap);
+L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  attribution: "&copy; OpenStreetMap contributors",
+  maxZoom: 19
+}).addTo(customerLocationMap);
 
   customerLocationMap.on("click", function (e) {
     updateCustomerMapPin(e.latlng.lat, e.latlng.lng);
