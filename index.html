@@ -8,75 +8,234 @@
 <meta name="description" content="RIGHT WAY - Home Services and Rental Platform Across Nepal">
 <title>RIGHT WAY | Home Services & Rental Nepal</title>
 <style>
+
 *{box-sizing:border-box}
-:root{--navy:#102b46;--blue:#1769aa;--light:#f2f6fb;--green:#287a45;--text:#172b40;--muted:#68798c;--border:#e1e8f0}
+:root{
+ --navy:#102b46;
+ --blue:#1769aa;
+ --green:#287a45;
+ --light:#f3f7fc;
+ --text:#172b40;
+ --muted:#68798c;
+ --border:#e1e8f0;
+ --white:#fff;
+}
 html{scroll-behavior:smooth;scroll-padding-top:15px}
-body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.55}
-header{background:linear-gradient(135deg,#102b46,#174c75);color:white;padding:23px 14px 19px;text-align:center;border-radius:0 0 22px 22px;box-shadow:0 5px 18px #102b4620}
-header h1{font-size:30px;letter-spacing:1.5px;margin:0;font-weight:800}
-header p{margin:5px 0;color:#dce9f5;font-size:14px}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.6;
+}
+header{
+ background:linear-gradient(135deg,#0b2037,#174c75);
+ color:white;
+ padding:30px 15px 25px;
+ text-align:center;
+ border-radius:0 0 28px 28px;
+ box-shadow:0 8px 25px #102b4620;
+}
+header h1{
+ font-size:34px;
+ letter-spacing:2px;
+ margin:0;
+ font-weight:900;
+}
+header p{margin:5px 0;color:#dce9f5}
 header .tagline{font-size:13px;color:#c4d9eb}
-nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:15px auto 0;max-width:900px}
-nav a{color:white;text-decoration:none;background:#ffffff18;border:1px solid #ffffff30;padding:8px 11px;border-radius:20px;font-size:12px;font-weight:bold}
+nav{
+ display:flex;
+ gap:8px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin:18px auto 0;
+ max-width:950px;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ background:#ffffff18;
+ border:1px solid #ffffff35;
+ padding:9px 14px;
+ border-radius:22px;
+ font-size:12px;
+ font-weight:bold;
+}
 nav a:hover{background:#ffffff35}
-main{width:100%;max-width:900px;margin:auto;padding:12px}
-.card{background:white;padding:18px;border:1px solid var(--border);border-radius:16px;margin:13px 0;box-shadow:0 3px 14px #102b4608}
-h2{color:var(--navy);font-size:20px;margin:0 0 10px}
-h3{color:#173b5b;font-size:16px;margin:15px 0 9px}
+main{width:100%;max-width:1000px;margin:auto;padding:15px}
+.card{
+ background:white;
+ padding:21px;
+ border:1px solid var(--border);
+ border-radius:20px;
+ margin:15px 0;
+ box-shadow:0 5px 20px #102b4609;
+}
+h2{color:var(--navy);font-size:22px;margin:0 0 12px}
+h3{color:#173b5b;font-size:17px;margin:15px 0 9px}
 p{margin:8px 0}
 .small{font-size:13px;color:var(--muted)}
-.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.service{background:#f0f5fb;border:1px solid #e2ebf5;padding:15px 6px;text-align:center;border-radius:12px;font-weight:bold;font-size:13px;color:#173b5b}
-input,select,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #d3dce7;border-radius:10px;font-size:16px;background:white;color:var(--text);outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa15}
-textarea{min-height:85px;resize:vertical}
-button{background:var(--navy);color:white;border:0;border-radius:10px;padding:12px 15px;font-size:14px;font-weight:bold;cursor:pointer;transition:.2s}
+.services{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:12px;
+}
+.service{
+ background:#f0f5fb;
+ border:1px solid #e2ebf5;
+ padding:18px 8px;
+ text-align:center;
+ border-radius:15px;
+ font-weight:bold;
+ font-size:14px;
+ color:#173b5b;
+ transition:.2s;
+}
+.service:hover{transform:translateY(-3px);box-shadow:0 5px 15px #102b4615}
+input,select,textarea{
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ border:1px solid #d3dce7;
+ border-radius:11px;
+ font-size:16px;
+ background:white;
+ color:var(--text);
+ outline:none;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:var(--blue);
+ box-shadow:0 0 0 3px #1769aa15;
+}
+textarea{min-height:90px;resize:vertical}
+button{
+ background:var(--navy);
+ color:white;
+ border:0;
+ border-radius:11px;
+ padding:13px 17px;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ transition:.2s;
+}
 button:hover{filter:brightness(1.12)}
 button:disabled{opacity:.5;cursor:not-allowed}
-button.full{width:100%;margin-top:8px}
+button.full{width:100%;margin-top:9px}
 .green{background:var(--green)}
 .red{background:#c62828}
 .gray{background:#60758a}
-.admin-card,.request-card,.property-card{background:#f8fafc;border:1px solid var(--border);padding:14px;margin:11px 0;border-radius:12px;overflow-wrap:anywhere}
+.admin-card,.request-card,.property-card{
+ background:#f8fafc;
+ border:1px solid var(--border);
+ padding:15px;
+ margin:12px 0;
+ border-radius:14px;
+ overflow-wrap:anywhere;
+}
 .admin-card button,.request-card button{margin:5px 5px 0 0}
-.message{padding:10px;border-radius:9px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f9;font-size:14px}
-footer{text-align:center;padding:24px 15px;color:var(--muted);font-size:13px}
+.message{
+ padding:12px;
+ border-radius:10px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+ background:#f1f5f9;
+ font-size:14px;
+}
+footer{
+ text-align:center;
+ padding:28px 15px;
+ color:var(--muted);
+ font-size:13px;
+}
 .hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:18px 0}
-.account-info{background:#edf4fb;padding:12px;border-radius:10px;overflow-wrap:anywhere}
-.property-card{background:white;box-shadow:0 3px 12px #102b4608}
-.property-card img{width:100%;max-height:230px;object-fit:cover;border-radius:10px;margin:6px 0}
-.property-price{font-size:19px;font-weight:bold;color:var(--green)}
+hr{border:0;border-top:1px solid var(--border);margin:20px 0}
+.account-info{background:#edf4fb;padding:13px;border-radius:11px;overflow-wrap:anywhere}
+.property-card{background:white;box-shadow:0 4px 15px #102b4609}
+.property-card img{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:7px 0}
+.property-price{font-size:20px;font-weight:bold;color:var(--green)}
 .property-meta{font-size:13px;color:#526579;line-height:1.7}
-.amenity-label{display:inline-block;background:#e8eef5;padding:6px 9px;border-radius:20px;margin:3px;font-size:12px}
+.amenity-label{
+ display:inline-block;
+ background:#e8eef5;
+ padding:6px 10px;
+ border-radius:20px;
+ margin:3px;
+ font-size:12px;
+}
 .check-list label{display:inline-flex;align-items:center;margin:5px 10px 5px 0;font-size:14px}
 .check-list input{width:auto;margin-right:6px}
-details.expand-panel{border:1px solid var(--border);border-radius:12px;margin:12px 0;background:#fff;overflow:hidden}
-details.expand-panel>summary{cursor:pointer;list-style:none;padding:14px 15px;background:#f3f7fb;color:var(--navy);font-weight:bold}
-details.expand-panel>summary::-webkit-details-marker{display:none}
-details.expand-panel>summary:after{content:"＋";float:right;color:var(--blue);font-size:18px}
-details.expand-panel[open]>summary:after{content:"−"}
-.details-content{padding:14px}
-.hero{background:linear-gradient(135deg,#e8f2fc,#f7faff);border:1px solid #dce9f6}
-.hero h2{font-size:22px}
-.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
-.hero-actions a{display:block;text-align:center;text-decoration:none;background:var(--navy);color:white;padding:12px;border-radius:10px;font-weight:bold;font-size:13px}
-.hero-actions a.secondary{background:#287a45}
-.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.section-heading span{font-size:12px;color:var(--muted)}
-#rentalPropertyList,#myBookings,#adminBookings,#technicianList,#adminRentalList{margin-top:12px}
-@media(max-width:600px){
-header{padding:20px 12px 17px}
-header h1{font-size:27px}
-nav{gap:6px;margin-top:13px}
-nav a{font-size:11px;padding:7px 9px}
-main{padding:9px}
-.card{padding:15px;margin:10px 0;border-radius:14px}
-h2{font-size:19px}
-.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.service{padding:14px 5px;font-size:13px}
-.hero-actions{grid-template-columns:1fr 1fr}
+details.expand-panel{
+ border:1px solid var(--border);
+ border-radius:13px;
+ margin:13px 0;
+ background:#fff;
+ overflow:hidden;
 }
+details.expand-panel>summary{
+ cursor:pointer;
+ list-style:none;
+ padding:15px;
+ background:#f3f7fb;
+ color:var(--navy);
+ font-weight:bold;
+}
+details.expand-panel>summary::-webkit-details-marker{display:none}
+details.expand-panel>summary:after{
+ content:"＋";
+ float:right;
+ color:var(--blue);
+ font-size:18px;
+}
+details.expand-panel[open]>summary:after{content:"−"}
+.details-content{padding:15px}
+.hero{
+ background:linear-gradient(135deg,#e5f1fc,#f9fbff);
+ border:1px solid #dce9f6;
+ padding:27px 22px;
+}
+.hero h2{font-size:27px}
+.hero-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:17px;
+}
+.hero-actions a{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:var(--navy);
+ color:white;
+ padding:14px;
+ border-radius:12px;
+ font-weight:bold;
+ font-size:13px;
+}
+.hero-actions a.secondary{background:var(--green)}
+.section-heading{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+.section-heading span{font-size:12px;color:var(--muted)}
+#rentalPropertyList,#myBookings,#adminBookings,#technicianList,#adminRentalList{margin-top:13px}
+@media(max-width:600px){
+ header{padding:22px 12px 19px}
+ header h1{font-size:29px}
+ nav{gap:6px;margin-top:14px}
+ nav a{font-size:11px;padding:8px 10px}
+ main{padding:9px}
+ .card{padding:16px;margin:11px 0;border-radius:16px}
+ h2{font-size:20px}
+ .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .service{padding:15px 6px;font-size:13px}
+ .hero h2{font-size:23px}
+ .hero-actions{grid-template-columns:1fr 1fr}
+}
+
 </style>
 </head>
 <body>
