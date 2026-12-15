@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#102b46">
 <meta name="description" content="RIGHT WAY - Trusted Home Services and Rental Platform Across Nepal">
 <title>RIGHT WAY | Home Services & Rental Nepal</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 *{box-sizing:border-box}
 :root{--navy:#102b46;--blue:#1769aa;--orange:#f28b18;--green:#287a45;--light:#f3f7fc;--text:#172b40;--muted:#68798c;--border:#e1e8f0}
@@ -251,7 +252,41 @@ h2{font-size:21px}
 <input id="customerName" placeholder="Full Name" required>
 <input id="customerPhone" type="tel" placeholder="Contact Phone Number" required>
 <select id="serviceSelect" required disabled><option value="">Loading services...</option></select>
-<input id="customerLocation" placeholder="Your City / Location" required>
+
+<div class="account-info">
+  <h3>📍 Your Service Location</h3>
+  <p class="small">आफ्नो ठेगाना भर्नुहोस् वा GPS बाट Location छान्नुहोस्।</p>
+
+  <select id="locationProvince" required>
+    <option value="">Choose Province</option>
+    <option>Koshi Province</option>
+    <option>Madhesh Province</option>
+    <option>Bagmati Province</option>
+    <option>Gandaki Province</option>
+    <option>Lumbini Province</option>
+    <option>Karnali Province</option>
+    <option>Sudurpashchim Province</option>
+  </select>
+
+  <input id="locationDistrict" placeholder="District" required>
+  <input id="locationMunicipality" placeholder="Municipality / Rural Municipality" required>
+  <input id="locationWard" placeholder="Ward Number" required>
+  <input id="locationTole" placeholder="Tole / Street" required>
+  <input id="locationHouse" placeholder="House Number (Optional)">
+
+  <button class="full green" type="button" id="getCurrentLocation">
+    📍 Use My Current GPS Location
+  </button>
+
+  <div id="customerLocationMap" style="height:300px;width:100%;border-radius:13px;margin:12px 0;z-index:1"></div>
+
+  <p id="locationMessage" class="message">Map मा Pin तानेर आफ्नो सही Location छान्नुहोस्।</p>
+
+  <button class="full gray" type="button" id="saveHomeLocation">
+    Save as My Home Address
+  </button>
+</div>
+
 <textarea id="customerDetails" placeholder="Describe your problem or requirements"></textarea>
 <button class="full" id="bookingButton" type="submit" disabled>Loading...</button>
 </form>
@@ -388,6 +423,7 @@ h2{font-size:21px}
 <div class="rw-footer-bottom">© 2026 RIGHT WAY. All rights reserved.</div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 "use strict";
