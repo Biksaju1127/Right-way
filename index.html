@@ -5,115 +5,94 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#102b46">
-<meta name="description" content="RIGHT WAY - Home Services and Rental Platform Across Nepal">
+<meta name="description" content="RIGHT WAY - Trusted Home Services and Rental Platform Across Nepal">
 <title>RIGHT WAY | Home Services & Rental Nepal</title>
 
 <style>
 *{box-sizing:border-box}
 :root{
- --navy:#102b46;
- --blue:#1769aa;
- --green:#287a45;
- --light:#f3f7fc;
- --text:#172b40;
- --muted:#68798c;
- --border:#e1e8f0;
- --white:#fff;
+--navy:#102b46;--blue:#1769aa;--orange:#f28b18;
+--green:#287a45;--light:#f3f7fc;--text:#172b40;
+--muted:#68798c;--border:#e1e8f0;--white:#fff
 }
 html{scroll-behavior:smooth;scroll-padding-top:18px}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:var(--text);
- line-height:1.6;
-}
-header{
- background:linear-gradient(125deg,#081a2e 0%,#103858 55%,#1769aa 100%);
- color:white;
- padding:30px 15px 24px;
- text-align:center;
- border-radius:0 0 30px 30px;
- box-shadow:0 12px 35px #102b4630;
- position:relative;
- overflow:hidden;
-}
-header:before{
- content:"";
- position:absolute;
- width:260px;height:260px;
- border:1px solid #ffffff20;
- border-radius:50%;
- top:-160px;right:-60px;
-}
-header:after{
- content:"";
- position:absolute;
- width:180px;height:180px;
- border:1px solid #ffffff18;
- border-radius:50%;
- bottom:-130px;left:-40px;
-}
-header h1{
- font-size:36px;
- letter-spacing:3px;
- margin:0;
- font-weight:900;
- position:relative;
- z-index:1;
-}
-header p{margin:5px 0;color:#e0edf8;position:relative;z-index:1}
-header .tagline{font-size:13px;color:#c5dced}
-nav{
- display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
- margin:19px auto 0;max-width:950px;position:relative;z-index:1
-}
-nav a{
- color:white;text-decoration:none;
- background:#ffffff15;border:1px solid #ffffff35;
- padding:9px 14px;border-radius:25px;
- font-size:12px;font-weight:bold;transition:.2s
-}
-nav a:hover{background:#ffffff35;transform:translateY(-2px)}
-main{width:100%;max-width:1050px;margin:auto;padding:18px}
-.card{
- background:white;padding:23px;
- border:1px solid #e6edf5;border-radius:21px;
- margin:16px 0;box-shadow:0 7px 24px #102b460b;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:var(--text);line-height:1.6}
 h2{color:var(--navy);font-size:23px;margin:0 0 12px;line-height:1.3}
 h3{color:#173b5b;font-size:17px;margin:15px 0 9px}
 p{margin:8px 0}
 .small{font-size:13px;color:var(--muted)}
-.services{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--border);margin:21px 0}
+
+/* NEW HEADER */
+.rw-header{
+background:#fff;color:var(--navy);padding:12px 4%;
+display:flex;align-items:center;justify-content:space-between;
+gap:12px;box-shadow:0 3px 15px #102b4615
 }
+.rw-brand{font-size:25px;font-weight:900;line-height:1.2;white-space:nowrap}
+.rw-brand span{color:var(--orange)}
+.rw-brand small{display:block;font-size:11px;font-weight:500;color:#526579}
+.rw-header nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0}
+.rw-header nav a{
+color:var(--navy);background:#fff;text-decoration:none;
+padding:9px 11px;border-radius:9px;font-size:13px;font-weight:bold
+}
+.rw-header nav a:hover{background:#eaf3fc}
+
+/* HERO */
+.rw-hero{
+background:linear-gradient(110deg,#071c35,#124d7c 65%,#2685c4);
+color:white;padding:55px 5%;display:flex;
+justify-content:space-between;align-items:center;gap:25px;
+overflow:hidden
+}
+.rw-hero h2{color:white;font-size:clamp(30px,5vw,48px);max-width:650px}
+.rw-hero h2 span{color:#ff991e}
+.rw-hero p{color:#e6f2ff;max-width:580px}
+.rw-hero-art{font-size:110px;min-width:180px;text-align:center}
+.rw-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.rw-hero-actions a{
+text-decoration:none;padding:13px 21px;border-radius:12px;
+font-weight:bold;background:#0875cf;color:white
+}
+.rw-hero-actions a.alt{background:white;color:#102b46}
+.rw-trust{display:flex;gap:15px;flex-wrap:wrap;margin-top:17px;font-size:13px;color:white}
+
+/* PAGE LAYOUT */
+main{width:100%;max-width:1150px;margin:auto;padding:12px}
+.card{
+background:white;padding:23px;border:1px solid #e6edf5;
+border-radius:21px;margin:16px 0;box-shadow:0 7px 24px #102b460b
+}
+.rw-section{max-width:1150px;margin:22px auto;padding:22px}
+.rw-section h2{text-align:center}
+.section-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.section-heading span{font-size:12px;color:#1769aa;background:#edf5fc;padding:5px 10px;border-radius:20px}
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .service{
- background:linear-gradient(145deg,#f7faff,#edf4fb);
- border:1px solid #e0eaf5;padding:20px 9px;
- text-align:center;border-radius:17px;font-weight:bold;
- font-size:14px;color:#173b5b;transition:.2s;
- box-shadow:0 3px 10px #102b4607
+background:white;border:1px solid #e2eaf3;border-radius:17px;
+padding:18px 8px;text-align:center;font-weight:bold;
+box-shadow:0 4px 15px #102b4610;color:#102b46
 }
-.service:hover{
- transform:translateY(-4px);
- box-shadow:0 9px 20px #102b4615;
- border-color:#b8d3ec
-}
+.service b{display:block;font-size:30px;margin-bottom:7px}
+.rw-steps,.rw-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
+.rw-step,.rw-benefit{background:#edf5ff;border-radius:16px;padding:18px;font-weight:bold}
+.rw-step b{display:block;font-size:28px;color:#0875cf}
+.rw-benefits{grid-template-columns:repeat(4,1fr)}
+.rw-rental-intro{background:linear-gradient(120deg,#e8f3ff,#fff);padding:20px;border-radius:17px;margin-bottom:15px}
+
+/* FORMS */
 input,select,textarea{
- width:100%;padding:14px;margin:7px 0;
- border:1px solid #d8e1ec;border-radius:12px;
- font-size:16px;background:white;color:var(--text);outline:none
+width:100%;padding:14px;margin:7px 0;border:1px solid #d8e1ec;
+border-radius:12px;font-size:16px;background:white;color:var(--text);outline:none
 }
-input:focus,select:focus,textarea:focus{
- border-color:var(--blue);box-shadow:0 0 0 3px #1769aa16
-}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa16}
 textarea{min-height:90px;resize:vertical}
 button{
- background:linear-gradient(135deg,#102b46,#1769aa);
- color:white;border:0;border-radius:12px;
- padding:14px 18px;font-size:14px;font-weight:bold;
- cursor:pointer;transition:.2s
+background:linear-gradient(135deg,#102b46,#1769aa);color:white;border:0;
+border-radius:12px;padding:14px 18px;font-size:14px;font-weight:bold;
+cursor:pointer;transition:.2s
 }
 button:hover{filter:brightness(1.1);transform:translateY(-1px)}
 button:disabled{opacity:.5;cursor:not-allowed;transform:none}
@@ -122,161 +101,121 @@ button.full{width:100%;margin-top:9px}
 .red{background:#c62828}
 .gray{background:#60758a}
 .admin-card,.request-card,.property-card{
- background:#f8fafc;border:1px solid var(--border);
- padding:16px;margin:12px 0;border-radius:15px;overflow-wrap:anywhere
+background:#f8fafc;border:1px solid var(--border);
+padding:16px;margin:12px 0;border-radius:15px;overflow-wrap:anywhere
 }
 .admin-card button,.request-card button{margin:5px 5px 0 0}
-.message{
- padding:12px;border-radius:11px;line-height:1.5;
- overflow-wrap:anywhere;background:#f1f5f9;font-size:14px
-}
-footer{text-align:center;padding:30px 15px;color:var(--muted);font-size:13px}
-.hidden{display:none!important}
-hr{border:0;border-top:1px solid var(--border);margin:21px 0}
+.message{padding:12px;border-radius:11px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f9;font-size:14px}
 .account-info{background:#edf4fb;padding:14px;border-radius:12px;overflow-wrap:anywhere}
 .property-card{background:white;box-shadow:0 5px 18px #102b460c}
-.property-card img{
- width:100%;max-height:230px;object-fit:cover;
- border-radius:13px;margin:7px 0
-}
+.property-card img{width:100%;max-height:230px;object-fit:cover;border-radius:13px;margin:7px 0}
 .property-price{font-size:21px;font-weight:bold;color:var(--green)}
 .property-meta{font-size:13px;color:#526579;line-height:1.7}
-.amenity-label{
- display:inline-block;background:#e8eef5;padding:6px 11px;
- border-radius:20px;margin:3px;font-size:12px
-}
-.check-list label{
- display:inline-flex;align-items:center;margin:5px 10px 5px 0;font-size:14px
-}
+.amenity-label{display:inline-block;background:#e8eef5;padding:6px 11px;border-radius:20px;margin:3px;font-size:12px}
+.check-list label{display:inline-flex;align-items:center;margin:5px 10px 5px 0;font-size:14px}
 .check-list input{width:auto;margin-right:6px}
-details.expand-panel{
- border:1px solid var(--border);border-radius:14px;
- margin:13px 0;background:#fff;overflow:hidden
-}
-details.expand-panel>summary{
- cursor:pointer;list-style:none;padding:16px;
- background:#f3f7fb;color:var(--navy);font-weight:bold
-}
+details.expand-panel{border:1px solid var(--border);border-radius:14px;margin:13px 0;background:#fff;overflow:hidden}
+details.expand-panel>summary{cursor:pointer;list-style:none;padding:16px;background:#f3f7fb;color:var(--navy);font-weight:bold}
 details.expand-panel>summary::-webkit-details-marker{display:none}
-details.expand-panel>summary:after{
- content:"＋";float:right;color:var(--blue);font-size:18px
-}
+details.expand-panel>summary:after{content:"＋";float:right;color:var(--blue);font-size:18px}
 details.expand-panel[open]>summary:after{content:"−"}
 .details-content{padding:16px}
-.hero{
- background:
- radial-gradient(circle at 90% 10%,#d4e9fb 0,transparent 35%),
- linear-gradient(135deg,#eaf4ff,#ffffff 70%);
- border:1px solid #d8e8f7;
- padding:38px 30px;
- position:relative;overflow:hidden
-}
-.hero h2{font-size:34px;line-height:1.25;max-width:650px}
-.hero p:not(.small){max-width:680px;color:#425970;font-size:16px}
-.hero-actions{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
- margin-top:22px;max-width:440px
-}
-.hero-actions a{
- display:block;text-align:center;text-decoration:none;
- background:linear-gradient(135deg,#102b46,#1769aa);
- color:white;padding:14px;border-radius:13px;
- font-weight:bold;font-size:13px;transition:.2s
-}
-.hero-actions a:hover{transform:translateY(-2px)}
-.hero-actions a.secondary{background:linear-gradient(135deg,#20643a,#329456)}
-.section-heading{
- display:flex;align-items:center;justify-content:space-between;gap:8px
-}
-.section-heading span{
- font-size:12px;color:#1769aa;background:#edf5fc;
- padding:5px 10px;border-radius:20px;white-space:nowrap
-}
 #rentalPropertyList,#myBookings,#adminBookings,#technicianList,#adminRentalList,#staffMembersList{margin-top:13px}
-footer strong{color:var(--navy)}
-@media(max-width:600px){
- header{padding:24px 12px 20px;border-radius:0 0 23px 23px}
- header h1{font-size:30px}
- nav{gap:6px;margin-top:15px}
- nav a{font-size:11px;padding:8px 10px}
- main{padding:9px}
- .card{padding:17px;margin:11px 0;border-radius:17px}
- h2{font-size:21px}
- .services{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
- .service{padding:17px 7px;font-size:13px}
- .hero{padding:27px 19px}
- .hero h2{font-size:27px}
- .hero p:not(.small){font-size:14px}
- .hero-actions{grid-template-columns:1fr 1fr;gap:8px}
- .hero-actions a{padding:13px 8px;font-size:12px}
+
+/* FOOTER */
+.rw-footer{
+background:#071e38;color:white;padding:30px 5%;
+display:grid;grid-template-columns:repeat(4,1fr);gap:20px
+}
+.rw-footer a{color:#dcecff;text-decoration:none;display:block;margin:6px 0}
+.rw-footer strong{color:white}
+.rw-footer-bottom{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:12px;font-size:13px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+
+@media(max-width:650px){
+.rw-header{display:block;text-align:center;padding:12px}
+.rw-header nav{margin-top:10px;gap:5px}
+.rw-header nav a{font-size:11px;padding:7px}
+.rw-hero{padding:35px 20px}
+.rw-hero h2{font-size:31px}
+.rw-hero-art{display:none}
+main{padding:9px}
+.card{padding:17px;margin:11px 0;border-radius:17px}
+h2{font-size:21px}
+.services{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.service{padding:15px 5px;font-size:13px}
+.rw-section{padding:12px}
+.rw-steps{grid-template-columns:1fr}
+.rw-benefits{grid-template-columns:repeat(2,1fr)}
+.rw-footer{grid-template-columns:repeat(2,1fr);padding:25px 18px}
 }
 </style>
 </head>
 
 <body>
-<header>
-<h1>RIGHT WAY</h1>
-<p>Your Trusted Home Services & Rental Platform</p>
-<p class="tagline">One App. Every Home Need. | Serving Nepal</p>
+
+<header class="rw-header">
+<div class="rw-brand">⌂ RIGHT <span>WAY</span>
+<small>Home Services & Rental Nepal</small>
+</div>
 <nav>
+<a href="#">Home</a>
 <a href="#services">Services</a>
-<a href="#rentHome">Rent a Home</a>
-<a href="#customerDashboard">My Account</a>
-<a href="#booking">Book Now</a>
-<a href="#technicianRegister">Join Us</a>
+<a href="#rentHome">Rentals</a>
+<a href="#howItWorks">How It Works</a>
 <a href="#customerSupport">Support</a>
+<a href="#customerDashboard">Login / Sign Up</a>
 </nav>
 </header>
 
-<main>
-
-<section class="card hero">
-<p class="small">WELCOME TO RIGHT WAY</p>
-<h2>Your Home. Our Responsibility. 🏡</h2>
-<p>Find trusted professionals, book reliable home services and discover rooms, flats, houses and shops for rent anywhere across Nepal.</p>
-<div class="hero-actions">
-<a href="#services">Explore Services</a>
-<a href="#rentHome" class="secondary">Find a Rental</a>
+<section class="rw-hero">
+<div>
+<p>WELCOME TO RIGHT WAY — ALL NEPAL</p>
+<h2>Your Trusted Home Services & Rental Platform in <span>Nepal</span></h2>
+<p>Book trusted technicians for your home needs or find your next rental property — all in one place, across Nepal.</p>
+<div class="rw-hero-actions">
+<a href="#booking">🛠 Book a Service</a>
+<a href="#rentHome" class="alt">⌂ Find Rental</a>
 </div>
-<p class="small">Trusted Home Services & Rental Platform | All Nepal</p>
+<div class="rw-trust">
+<span>✓ Trusted Service</span><span>✓ Secure Booking</span><span>✓ All Nepal</span>
+</div>
+</div>
+<div class="rw-hero-art">🧑‍🔧🏔️</div>
 </section>
 
-<section class="card" id="services">
-<div class="section-heading">
+<main>
+
+<section class="rw-section" id="services">
 <h2>Our Home Services</h2>
-<span>8 categories</span>
-</div>
+<p class="small" style="text-align:center">Reliable help for every home need.</p>
 <div class="services">
-<div class="service">🔧 Plumbing</div>
-<div class="service">🏗️ House Construction</div>
-<div class="service">🪚 Carpentry</div>
-<div class="service">❄️ A/C Repair</div>
-<div class="service">🎨 Painting</div>
-<div class="service">⚡ Electrician</div>
-<div class="service">🧹 Cleaning</div>
-<div class="service">🏠 Appliance Repair</div>
+<div class="service"><b>🧹</b>Cleaning</div>
+<div class="service"><b>🏗️</b>House Construction</div>
+<div class="service"><b>🪚</b>Carpentry</div>
+<div class="service"><b>❄️</b>A/C Repair</div>
+<div class="service"><b>🚰</b>Plumbing</div>
+<div class="service"><b>🎨</b>Painting</div>
+<div class="service"><b>⚡</b>Electrician</div>
+<div class="service"><b>🧺</b>Appliance Repair</div>
 </div>
-<p class="small">Choose a service and book a trusted professional.</p>
-<a href="#booking" style="display:block;text-align:center;background:#102b46;color:white;text-decoration:none;padding:13px;border-radius:11px;font-weight:bold">Book a Service</a>
+<p style="text-align:center;margin-top:18px"><a href="#booking">Book a Service →</a></p>
 </section>
 
 <section class="card" id="rentHome">
-<h2>🏠 Find a Rental Property</h2>
+<div class="rw-rental-intro">
+<h2>🏠 Find or Post Rental Property</h2>
 <p class="small">Rooms, flats, houses and shops across Nepal.</p>
 <div class="services">
-<div class="service">🛏️ Room</div>
-<div class="service">🏢 Flat</div>
-<div class="service">🏡 House</div>
-<div class="service">🏬 Shop</div>
+<div class="service">🛏️ Room</div><div class="service">🏢 Flat</div>
+<div class="service">🏡 House</div><div class="service">🏬 Shop</div>
 </div>
-<hr>
+</div>
 <h3>Search Properties</h3>
 <select id="rentalSearchType">
 <option value="">All Property Types</option>
-<option value="room">Room</option>
-<option value="flat">Flat</option>
-<option value="house">House</option>
-<option value="shop">Shop</option>
+<option value="room">Room</option><option value="flat">Flat</option>
+<option value="house">House</option><option value="shop">Shop</option>
 </select>
 <input id="rentalSearchCity" placeholder="Search City / District">
 <input id="rentalMaxRent" type="number" min="0" placeholder="Maximum Monthly Rent (Rs.)">
@@ -287,14 +226,12 @@ footer strong{color:var(--navy)}
 <details class="expand-panel">
 <summary>Post Your Property</summary>
 <div class="details-content">
-<p class="small">Login to your RIGHT WAY account before posting. Your property will be visible after Admin approval.</p>
+<p class="small">Login before posting. Your property will be visible after Admin approval.</p>
 <form id="rentalPostForm">
 <select id="rentalType" required>
 <option value="">Choose Property Type</option>
-<option value="room">Room</option>
-<option value="flat">Flat</option>
-<option value="house">House</option>
-<option value="shop">Shop</option>
+<option value="room">Room</option><option value="flat">Flat</option>
+<option value="house">House</option><option value="shop">Shop</option>
 </select>
 <input id="rentalTitle" placeholder="Property Title" required>
 <textarea id="rentalDescription" placeholder="Describe your property"></textarea>
@@ -320,6 +257,25 @@ footer strong{color:var(--navy)}
 <p id="rentalMessage" class="message" role="status"></p>
 </div>
 </details>
+</section>
+
+<section class="rw-section" id="howItWorks">
+<h2>How RIGHT WAY Works</h2>
+<div class="rw-steps">
+<div class="rw-step"><b>①</b>Choose a Service or Rental</div>
+<div class="rw-step"><b>②</b>Book & Confirm Your Request</div>
+<div class="rw-step"><b>③</b>Technician Arrives</div>
+</div>
+</section>
+
+<section class="rw-section">
+<h2>Why RIGHT WAY?</h2>
+<div class="rw-benefits">
+<div class="rw-step">🛡️<br>Verified Technicians</div>
+<div class="rw-step">🔒<br>Secure Booking</div>
+<div class="rw-step">📍<br>All Nepal Coverage</div>
+<div class="rw-step">🎧<br>Customer Support</div>
+</div>
 </section>
 
 <section class="card" id="customerDashboard">
@@ -352,8 +308,7 @@ footer strong{color:var(--navy)}
 <p id="customerAuthMessage" class="message" role="status"></p>
 </div>
 <div id="customerBookingsBox" class="hidden">
-<h3>My Account</h3>
-<div id="customerAccountInfo" class="account-info"></div>
+<h3>My Account</h3><div id="customerAccountInfo" class="account-info"></div>
 <h3>My Bookings</h3>
 <button class="full" id="refreshMyBookings">Refresh My Bookings</button>
 <div id="myBookings">Your bookings will appear here.</div>
@@ -387,15 +342,10 @@ footer strong{color:var(--navy)}
 <input id="techCity" placeholder="City / District" required>
 <select id="techService" required>
 <option value="">Choose Service Type</option>
-<option>Plumbing</option>
-<option>House Construction</option>
-<option>Carpentry</option>
-<option>A/C Repair</option>
-<option>Painting</option>
-<option>Electrician</option>
-<option>Cleaning</option>
-<option>Appliance Repair</option>
-<option>Other</option>
+<option>Plumbing</option><option>House Construction</option>
+<option>Carpentry</option><option>A/C Repair</option>
+<option>Painting</option><option>Electrician</option>
+<option>Cleaning</option><option>Appliance Repair</option><option>Other</option>
 </select>
 <input id="techEmail" type="email" placeholder="Email Address" required>
 <input id="techPassword" type="password" minlength="8" placeholder="Password (minimum 8 characters)" required>
@@ -416,8 +366,7 @@ footer strong{color:var(--navy)}
 <p class="small">Enter your technician email above first.</p>
 <p id="techLoginMessage" class="message"></p>
 <div id="technicianDashboard" class="hidden">
-<h3>Technician Dashboard</h3>
-<div id="technicianProfile"></div>
+<h3>Technician Dashboard</h3><div id="technicianProfile"></div>
 <button class="full gray" id="techLogoutButton">Logout</button>
 </div>
 </div>
@@ -453,12 +402,10 @@ footer strong{color:var(--navy)}
 <p>Welcome, Admin</p>
 <button class="full" onclick="loadAdminBookings()">Refresh Bookings</button>
 <div id="adminBookings">Bookings will appear here.</div>
-<hr>
-<h2>Technician Requests</h2>
+<hr><h2>Technician Requests</h2>
 <button class="full green" onclick="loadAdminTechnicians()">Load Technician Requests</button>
 <div id="technicianList">Technician requests will appear here.</div>
-<hr>
-<h2>Rental Property Requests</h2>
+<hr><h2>Rental Property Requests</h2>
 <button class="full green" onclick="loadAdminRentals()">Load Rental Requests</button>
 <div id="adminRentalList">Rental requests will appear here.</div>
 <hr>
@@ -467,14 +414,13 @@ footer strong{color:var(--navy)}
 <p class="small">Owner-only staff management panel.</p>
 <button class="full green" type="button" id="loadStaffMembersButton">Load Staff Members</button>
 <div id="staffMembersList">Staff members will appear here.</div>
-<p class="small">Current setup: Staff listing only. Secure staff creation, editing and suspension actions are not enabled yet.</p>
+<p class="small">Staff listing only. Secure staff creation, editing and suspension actions are not enabled yet.</p>
 </div>
 <button class="full gray" id="adminLogoutButton">Logout Admin</button>
 </section>
 
 <section class="card hidden" id="resetPasswordBox" style="max-width:900px;margin:15px auto">
-<h2>Set New Password</h2>
-<p>Enter your new password below.</p>
+<h2>Set New Password</h2><p>Enter your new password below.</p>
 <form id="resetPasswordForm">
 <input id="newPassword" type="password" minlength="8" placeholder="New Password (minimum 8 characters)" required>
 <button class="full" id="updatePasswordButton" type="submit">Update Password</button>
@@ -482,7 +428,13 @@ footer strong{color:var(--navy)}
 <p id="resetMessage" class="message"></p>
 </section>
 
-<footer><strong>RIGHT WAY</strong> © 2026 | All Nepal</footer>
+<footer class="rw-footer">
+<div><strong style="font-size:23px">⌂ RIGHT WAY</strong><p>Home Services & Rental Nepal</p><p>Right Service… Right Way…</p></div>
+<div><strong>Quick Links</strong><a href="#services">Services</a><a href="#rentHome">Rentals</a><a href="#howItWorks">How It Works</a></div>
+<div><strong>For Users</strong><a href="#booking">Book a Service</a><a href="#customerDashboard">My Bookings</a><a href="#technicianRegister">Join as Technician</a></div>
+<div><strong>Support</strong><a href="#customerSupport">Contact & Help</a><a href="#adminLogin">Admin Login</a><p>Nepal 🇳🇵</p></div>
+<div class="rw-footer-bottom">© 2026 RIGHT WAY. All rights reserved.</div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -503,23 +455,36 @@ const {data,error}=await db.from("services").select("id,name").eq("active",true)
 if(error)throw error;
 if(!data||!data.length)throw new Error("No active services found.");
 select.innerHTML='<option value="">Choose a Service</option>';
-data.forEach(item=>{const option=document.createElement("option");option.value=item.id;option.textContent=item.name;select.appendChild(option);});
+data.forEach(item=>{
+const option=document.createElement("option");
+option.value=item.id;option.textContent=item.name;select.appendChild(option);
+});
 servicesLoaded=true;select.disabled=false;setButton(button,"Submit Booking",false);
 showMessage("bookingMessage","Services are ready.");
-}catch(error){showMessage("bookingMessage","Service loading error: "+error.message);setButton(button,"Connection Error",true);}
+}catch(error){
+showMessage("bookingMessage","Service loading error: "+error.message);
+setButton(button,"Connection Error",true);
+}
 }
 
 /* CUSTOMER REGISTRATION */
 $("customerRegisterForm").addEventListener("submit",async e=>{
 e.preventDefault();
-const name=$("customerRegName").value.trim(),email=$("customerRegEmail").value.trim(),password=$("customerRegPassword").value,button=e.submitter;
+const name=$("customerRegName").value.trim();
+const email=$("customerRegEmail").value.trim();
+const password=$("customerRegPassword").value;
+const button=e.submitter;
 if(password.length<8){showMessage("customerAuthMessage","Password must contain at least 8 characters.");return;}
 setButton(button,"Creating Account...",true);
 try{
 const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,account_type:"customer"}}});
 if(error)throw error;
-if(data.session&&data.user){await showCustomerDashboard(data.user);showMessage("customerAuthMessage","Customer account created successfully!");}
-else{showMessage("customerAuthMessage","Account created. Check your email if confirmation is required, then login.");}
+if(data.session&&data.user){
+await showCustomerDashboard(data.user);
+showMessage("customerAuthMessage","Customer account created successfully!");
+}else{
+showMessage("customerAuthMessage","Account created. Check your email if confirmation is required, then login.");
+}
 $("customerRegisterForm").reset();
 }catch(error){showMessage("customerAuthMessage","Registration error: "+error.message);}
 finally{setButton(button,"Create Account",false);}
@@ -528,13 +493,19 @@ finally{setButton(button,"Create Account",false);}
 /* CUSTOMER LOGIN */
 $("customerLoginForm").addEventListener("submit",async e=>{
 e.preventDefault();
-const email=$("customerLoginEmail").value.trim(),password=$("customerLoginPassword").value,button=e.submitter;
+const email=$("customerLoginEmail").value.trim();
+const password=$("customerLoginPassword").value;
+const button=e.submitter;
 setButton(button,"Logging in...",true);
 try{
 const {data,error}=await db.auth.signInWithPassword({email,password});
 if(error)throw error;
-if(data.user.user_metadata?.account_type!=="customer"){await db.auth.signOut();throw new Error("This account is not registered as a customer.");}
-await showCustomerDashboard(data.user);showMessage("customerAuthMessage","Login successful!");$("customerLoginForm").reset();
+if(data.user.user_metadata?.account_type!=="customer"){
+await db.auth.signOut();throw new Error("This account is not registered as a customer.");
+}
+await showCustomerDashboard(data.user);
+showMessage("customerAuthMessage","Login successful!");
+$("customerLoginForm").reset();
 }catch(error){showMessage("customerAuthMessage","Login error: "+error.message);}
 finally{setButton(button,"Login to My Account",false);}
 });
@@ -548,7 +519,7 @@ try{
 const redirectUrl=window.location.origin+window.location.pathname;
 const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
 if(error)throw error;
-showMessage(messageId,"If an account exists for this email, a password reset link has been requested. Please check your Inbox and Spam folder.");
+showMessage(messageId,"If an account exists for this email, a password reset link has been requested. Check Inbox and Spam.");
 }catch(error){showMessage(messageId,"Password reset error: "+error.message);}
 finally{setButton(button,"Forgot Password?",false);}
 }
@@ -567,25 +538,42 @@ async function loadMyBookings(){
 const panel=$("myBookings");panel.textContent="Loading your bookings...";
 try{
 const {data:{user},error:authError}=await db.auth.getUser();
-if(authError)throw authError;if(!user)throw new Error("Please login first.");
-const {data,error}=await db.from("bookings").select("id,customer_name,service_id,address,description,status,created_at").eq("customer_user_id",user.id).neq("status","rejected").order("created_at",{ascending:false});
+if(authError)throw authError;
+if(!user)throw new Error("Please login first.");
+const {data,error}=await db.from("bookings")
+.select("id,customer_name,service_id,address,description,status,created_at")
+.eq("customer_user_id",user.id).order("created_at",{ascending:false});
 if(error)throw error;
 if(!data||!data.length){panel.textContent="No bookings found in your account yet.";return;}
 const serviceIds=[...new Set(data.map(b=>b.service_id).filter(Boolean))],serviceNames={};
-if(serviceIds.length){const {data:services,error:serviceError}=await db.from("services").select("id,name").in("id",serviceIds);if(serviceError)throw serviceError;(services||[]).forEach(s=>serviceNames[s.id]=s.name);}
+if(serviceIds.length){
+const {data:services,error:serviceError}=await db.from("services").select("id,name").in("id",serviceIds);
+if(serviceError)throw serviceError;
+(services||[]).forEach(s=>serviceNames[s.id]=s.name);
+}
 panel.replaceChildren();
 data.forEach(booking=>{
 const card=document.createElement("div");card.className="admin-card";
 const title=document.createElement("h3");title.textContent=serviceNames[booking.service_id]||"Service";card.appendChild(title);
-["Booking ID: "+booking.id,"Customer: "+(booking.customer_name||""),"Location: "+(booking.address||""),"Description: "+(booking.description||""),"Status: "+(booking.status||"pending"),"Date: "+(booking.created_at?new Date(booking.created_at).toLocaleString():"")].forEach(value=>{const p=document.createElement("p");p.textContent=value;card.appendChild(p);});
+[
+"Booking ID: "+booking.id,
+"Customer: "+(booking.customer_name||""),
+"Location: "+(booking.address||""),
+"Description: "+(booking.description||""),
+"Status: "+(booking.status||"pending"),
+"Date: "+(booking.created_at?new Date(booking.created_at).toLocaleString():"")
+].forEach(value=>{const p=document.createElement("p");p.textContent=value;card.appendChild(p);});
 panel.appendChild(card);
 });
 }catch(error){panel.textContent="Error: "+error.message;}
 }
 $("refreshMyBookings").addEventListener("click",loadMyBookings);
 async function restoreCustomerSession(){
-try{const {data:{user},error}=await db.auth.getUser();if(error||!user)return;if(user.user_metadata?.account_type==="customer")await showCustomerDashboard(user);}
-catch(error){console.log("Customer session restore:",error.message);}
+try{
+const {data:{user},error}=await db.auth.getUser();
+if(error||!user)return;
+if(user.user_metadata?.account_type==="customer")await showCustomerDashboard(user);
+}catch(error){console.log("Customer session restore:",error.message);}
 }
 $("customerLogout").addEventListener("click",async()=>{
 const {error}=await db.auth.signOut();
@@ -601,13 +589,29 @@ e.preventDefault();
 if(!servicesLoaded){showMessage("bookingMessage","Please wait for services to load.");return;}
 const {data:{user},error:authError}=await db.auth.getUser();
 if(authError){showMessage("bookingMessage",authError.message);return;}
-if(!user){showMessage("bookingMessage","Please login to your customer account before booking.");$("customerDashboard").scrollIntoView({behavior:"smooth"});return;}
-if(user.user_metadata?.account_type!=="customer"){showMessage("bookingMessage","Please login using your customer account.");return;}
-const booking={customer_name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),service_id:$("serviceSelect").value,address:$("customerLocation").value.trim(),description:$("customerDetails").value.trim()||null,status:"pending",customer_user_id:user.id};
+if(!user){
+showMessage("bookingMessage","Please login to your customer account before booking.");
+$("customerDashboard").scrollIntoView({behavior:"smooth"});return;
+}
+if(user.user_metadata?.account_type!=="customer"){
+showMessage("bookingMessage","Please login using your customer account.");return;
+}
+const booking={
+customer_name:$("customerName").value.trim(),
+phone:$("customerPhone").value.trim(),
+service_id:$("serviceSelect").value,
+address:$("customerLocation").value.trim(),
+description:$("customerDetails").value.trim()||null,
+status:"pending",customer_user_id:user.id
+};
 if(!booking.service_id){showMessage("bookingMessage","Please select a service.");return;}
 const button=$("bookingButton");setButton(button,"Submitting...",true);
-try{const {error}=await db.from("bookings").insert([booking]);if(error)throw error;showMessage("bookingMessage","SUCCESS! Your booking has been received.");$("bookingForm").reset();await loadMyBookings();}
-catch(error){showMessage("bookingMessage","Booking failed: "+error.message);}
+try{
+const {error}=await db.from("bookings").insert([booking]);
+if(error)throw error;
+showMessage("bookingMessage","SUCCESS! Your booking has been received.");
+$("bookingForm").reset();await loadMyBookings();
+}catch(error){showMessage("bookingMessage","Booking failed: "+error.message);}
 finally{setButton(button,"Submit Booking",false);}
 });
 
@@ -621,26 +625,43 @@ return el;
 function formatRent(value){return "Rs. "+Number(value).toLocaleString("en-IN")+" / month";}
 const propertyTypeNames={room:"Room",flat:"Flat",house:"House",shop:"Shop"};
 
-/* LOAD PUBLIC RENTAL PROPERTIES */
+/* PUBLIC RENTAL PROPERTIES */
 async function loadRentalProperties(){
 const panel=$("rentalPropertyList");panel.textContent="Searching approved properties...";
 try{
-let query=db.from("rental_properties").select("id,owner_id,property_type,title,description,monthly_rent,city,area,address,contact_name,contact_phone,photos,amenities,status,created_at").eq("status","approved").order("created_at",{ascending:false});
-const type=$("rentalSearchType").value,city=$("rentalSearchCity").value.trim(),maxRent=$("rentalMaxRent").value;
+let query=db.from("rental_properties")
+.select("id,owner_id,property_type,title,description,monthly_rent,city,area,address,contact_name,contact_phone,photos,amenities,status,created_at")
+.eq("status","approved").order("created_at",{ascending:false});
+const type=$("rentalSearchType").value;
+const city=$("rentalSearchCity").value.trim();
+const maxRent=$("rentalMaxRent").value;
 if(type)query=query.eq("property_type",type);
 if(city)query=query.ilike("city","%"+city+"%");
-if(maxRent){const amount=Number(maxRent);if(!Number.isFinite(amount)||amount<0)throw new Error("Enter a valid maximum rent.");query=query.lte("monthly_rent",amount);}
-const {data,error}=await query;if(error)throw error;panel.replaceChildren();
+if(maxRent){
+const amount=Number(maxRent);
+if(!Number.isFinite(amount)||amount<0)throw new Error("Enter a valid maximum rent.");
+query=query.lte("monthly_rent",amount);
+}
+const {data,error}=await query;if(error)throw error;
+panel.replaceChildren();
 if(!data||!data.length){panel.textContent="No approved properties found. Try another location or rent range.";return;}
 data.forEach(property=>{
 const card=makeElement("div",null,"property-card");
 card.appendChild(makeElement("h3",property.title||"Rental Property"));
 card.appendChild(makeElement("div",formatRent(property.monthly_rent),"property-price"));
 card.appendChild(makeElement("p",(propertyTypeNames[property.property_type]||property.property_type)+" • "+(property.city||"")+" • "+(property.area||""),"property-meta"));
-if(property.photos&&property.photos.length){property.photos.forEach(url=>{const img=document.createElement("img");img.src=url;img.alt=property.title||"Rental property";img.loading="lazy";card.appendChild(img);});}
+if(property.photos&&property.photos.length){
+property.photos.forEach(url=>{
+const img=document.createElement("img");img.src=url;img.alt=property.title||"Rental property";img.loading="lazy";card.appendChild(img);
+});
+}
 if(property.description)card.appendChild(makeElement("p",property.description));
 if(property.address)card.appendChild(makeElement("p","Address: "+property.address,"property-meta"));
-if(property.amenities&&property.amenities.length){const amenityBox=makeElement("div");property.amenities.forEach(item=>amenityBox.appendChild(makeElement("span",item,"amenity-label")));card.appendChild(amenityBox);}
+if(property.amenities&&property.amenities.length){
+const amenityBox=makeElement("div");
+property.amenities.forEach(item=>amenityBox.appendChild(makeElement("span",item,"amenity-label")));
+card.appendChild(amenityBox);
+}
 card.appendChild(makeElement("p","Owner: "+(property.contact_name||"Property Owner")));
 card.appendChild(makeElement("p","Contact: "+(property.contact_phone||"Not provided")));
 const callLink=document.createElement("a");
@@ -703,21 +724,20 @@ if(!Number.isFinite(property.monthly_rent)||property.monthly_rent<=0)throw new E
 const {error:insertError}=await db.from("rental_properties").insert([property]);
 if(insertError)throw insertError;
 showMessage("rentalMessage","SUCCESS! Your property has been submitted. It will appear publicly after Admin approval.");
-$("rentalPostForm").reset();
-await loadRentalProperties();
+$("rentalPostForm").reset();await loadRentalProperties();
 }catch(error){
 if(uploadedPaths.length)await db.storage.from("rental-photos").remove(uploadedPaths);
 showMessage("rentalMessage","Property submission failed: "+error.message);
 }finally{setButton(button,"Submit Property for Approval",false);}
 });
 
-/* TECHNICIAN REGISTRATION */
+/* TECHNICIAN REGISTRATION — DATABASE COLUMN IS service_type */
 function getTechDetails(){
 return{
 full_name:$("techName").value.trim(),
 phone:$("techPhone").value.trim(),
 city:$("techCity").value.trim(),
-services_type:$("techService").value,
+service_type:$("techService").value,
 email:$("techEmail").value.trim(),
 password:$("techPassword").value
 };
@@ -728,7 +748,10 @@ const d=getTechDetails(),button=$("techRegisterButton");
 if(d.password.length<8){showMessage("techMessage","Password must be at least 8 characters.");return;}
 setButton(button,"Creating Account...",true);
 try{
-const {data,error}=await db.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.full_name,phone:d.phone,city:d.city,services_type:d.services_type,account_type:"technician"}}});
+const {data,error}=await db.auth.signUp({
+email:d.email,password:d.password,
+options:{data:{full_name:d.full_name,phone:d.phone,city:d.city,service_type:d.service_type,account_type:"technician"}}
+});
 if(error)throw error;
 if(data.session&&data.user)await saveTechnician(d,data.user.id);
 else showMessage("techMessage","Account created! Verify your email if requested, then login below to complete your profile.");
@@ -736,8 +759,13 @@ else showMessage("techMessage","Account created! Verify your email if requested,
 finally{setButton(button,"Create Technician Account",false);}
 });
 async function saveTechnician(d,userId){
-const {error}=await db.from("technicians").insert([{user_id:userId,full_name:d.full_name,phone:d.phone,city:d.city,services_type:d.services_type,active:false}]);
-if(error){showMessage("techMessage",error.code==="23505"?"Technician profile already exists.":"Profile error: "+error.message);return;}
+const {error}=await db.from("technicians").insert([{
+user_id:userId,full_name:d.full_name,phone:d.phone,
+city:d.city,service_type:d.service_type,active:false
+}]);
+if(error){
+showMessage("techMessage",error.code==="23505"?"Technician profile already exists.":"Profile error: "+error.message);return;
+}
 showMessage("techMessage","Registration successful! Waiting for Admin approval.");
 $("technicianForm").reset();
 }
@@ -746,9 +774,13 @@ $("technicianForm").reset();
 $("techLoginForm").addEventListener("submit",async e=>{
 e.preventDefault();showMessage("techLoginMessage","Logging in...");
 try{
-const {data,error}=await db.auth.signInWithPassword({email:$("techLoginEmail").value.trim(),password:$("techLoginPassword").value});
+const {data,error}=await db.auth.signInWithPassword({
+email:$("techLoginEmail").value.trim(),password:$("techLoginPassword").value
+});
 if(error)throw error;
-if(data.user.user_metadata?.account_type!=="technician"){await db.auth.signOut();throw new Error("This account is not registered as a technician.");}
+if(data.user.user_metadata?.account_type!=="technician"){
+await db.auth.signOut();throw new Error("This account is not registered as a technician.");
+}
 await showTechnicianDashboard(data.user);
 }catch(error){showMessage("techLoginMessage","Login error: "+error.message);}
 });
@@ -757,7 +789,10 @@ const {data,error}=await db.from("technicians").select("*").eq("user_id",user.id
 if(error){showMessage("techLoginMessage",error.message);return;}
 if(!data){
 const m=user.user_metadata||{};
-const {data:created,error:createError}=await db.from("technicians").insert([{user_id:user.id,full_name:m.full_name||"",phone:m.phone||"",city:m.city||"",services_type:m.services_type||"",active:false}]).select().single();
+const {data:created,error:createError}=await db.from("technicians").insert([{
+user_id:user.id,full_name:m.full_name||"",phone:m.phone||"",
+city:m.city||"",service_type:m.service_type||m.services_type||"",active:false
+}]).select().single();
 if(createError){showMessage("techLoginMessage","Technician profile not found: "+createError.message);return;}
 $("technicianDashboard").classList.remove("hidden");
 $("technicianProfile").textContent="Welcome "+(created.full_name||"Technician")+". Your application is waiting for Admin approval.";
@@ -765,7 +800,10 @@ showMessage("techLoginMessage","Profile created successfully.");return;
 }
 $("technicianDashboard").classList.remove("hidden");
 const profile=$("technicianProfile");profile.replaceChildren();
-[["Name",data.full_name],["Phone",data.phone],["City",data.city],["Service",data.services_type],["Approval",data.active?"Approved":"Pending Admin Approval"]].forEach(([label,value])=>{
+[
+["Name",data.full_name],["Phone",data.phone],["City",data.city],
+["Service",data.service_type],["Approval",data.active?"Approved":"Pending Admin Approval"]
+].forEach(([label,value])=>{
 const p=document.createElement("p");p.textContent=label+": "+(value??"");profile.appendChild(p);
 });
 showMessage("techLoginMessage","Login successful.");
@@ -780,9 +818,11 @@ showMessage("techLoginMessage","Logged out.");
 async function checkAdmin(){
 const {data:{user},error:authError}=await db.auth.getUser();
 if(authError||!user)throw new Error("Please login first.");
-const {data:admin,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+const {data:admin,error}=await db.from("admin_users")
+.select("user_id,is_active").eq("user_id",user.id).maybeSingle();
 if(error)throw error;
 if(!admin)throw new Error("Admin access denied.");
+if(admin.is_active===false)throw new Error("This admin account is inactive.");
 return user;
 }
 
@@ -790,18 +830,18 @@ return user;
 $("adminLoginForm").addEventListener("submit",async e=>{
 e.preventDefault();showMessage("loginMessage","Logging in...");
 try{
-const {data,error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+const {data,error}=await db.auth.signInWithPassword({
+email:$("adminEmail").value.trim(),password:$("adminPassword").value
+});
 if(error)throw error;
-const {data:admin,error:adminError}=await db.from("admin_users").select("user_id,owner").eq("user_id",data.user.id).maybeSingle();
+const {data:admin,error:adminError}=await db.from("admin_users")
+.select("user_id,owner,is_active").eq("user_id",data.user.id).maybeSingle();
 if(adminError)throw adminError;
 if(!admin){await db.auth.signOut();throw new Error("Admin access denied.");}
+if(admin.is_active===false){await db.auth.signOut();throw new Error("Admin account is inactive.");}
 $("adminPanel").classList.remove("hidden");
 $("adminLogin").classList.add("hidden");
-if(admin.owner===true){
-$("ownerStaffPanel").classList.remove("hidden");
-}else{
-$("ownerStaffPanel").classList.add("hidden");
-}
+$("ownerStaffPanel").classList.toggle("hidden",admin.owner!==true);
 showMessage("loginMessage","Admin login successful.");
 await loadAdminBookings();
 await loadAdminTechnicians();
@@ -809,89 +849,45 @@ await loadAdminRentals();
 }catch(error){showMessage("loginMessage",error.message);}
 });
 
-
 /* OWNER STAFF LIST */
 async function loadStaffMembers(){
-  const panel=$("staffMembersList");
-  const button=$("loadStaffMembersButton");
-
-  panel.textContent="Loading staff members...";
-  setButton(button,"Loading Staff...",true);
-
-  try{
-    const {data:{user},error:authError}=await db.auth.getUser();
-    if(authError) throw authError;
-    if(!user) throw new Error("Please login first.");
-
-    const {data:owner,error:ownerError}=await db
-      .from("admin_users")
-      .select("owner")
-      .eq("user_id",user.id)
-      .maybeSingle();
-
-    if(ownerError) throw ownerError;
-    if(!owner || owner.owner!==true)
-      throw new Error("Owner permission required.");
-
-    const {data,error}=await db.functions.invoke(
-      "manage-staff",
-      {body:{action:"list"}}
-    );
-
-    if(error) throw error;
-    if(data?.error) throw new Error(data.error);
-
-    if(typeof data==="string"){
-      try{
-        const parsed=JSON.parse(data);
-        if(!parsed || !Array.isArray(parsed.staff))
-          throw new Error("Invalid staff response");
-        panel.textContent=parsed.staff.length
-          ? "Staff data received."
-          : "No staff members added yet.";
-        return;
-      }catch(e){
-        throw new Error("Invalid response: "+data);
-      }
-    }
-
-    if(!data || !Array.isArray(data.staff))
-      throw new Error("Unexpected response: "+JSON.stringify(data));
-
-    if(!data.staff.length){
-      panel.textContent="No staff members added yet.";
-      return;
-    }
-
-    panel.replaceChildren();
-
-    data.staff.forEach(staff=>{
-      const card=makeElement("div",null,"admin-card");
-      card.appendChild(makeElement("h3",staff.full_name||"Staff Member"));
-
-      [
-        "Email: "+(staff.email||"Not provided"),
-        "Role: "+(staff.role||"Custom Staff"),
-        "Status: "+(staff.active?"Active":"Suspended"),
-        "Created: "+(staff.created_at
-          ? new Date(staff.created_at).toLocaleString()
-          : "Not available")
-      ].forEach(value=>{
-        card.appendChild(makeElement("p",value));
-      });
-
-      panel.appendChild(card);
-    });
-
-  }catch(error){
-    panel.textContent="Staff loading error: "+error.message;
-  }finally{
-    setButton(button,"Load Staff Members",false);
-  }
+const panel=$("staffMembersList"),button=$("loadStaffMembersButton");
+panel.textContent="Loading staff members...";
+setButton(button,"Loading Staff...",true);
+try{
+const {data:{user},error:authError}=await db.auth.getUser();
+if(authError)throw authError;
+if(!user)throw new Error("Please login first.");
+const {data:owner,error:ownerError}=await db.from("admin_users")
+.select("owner").eq("user_id",user.id).maybeSingle();
+if(ownerError)throw ownerError;
+if(!owner||owner.owner!==true)throw new Error("Owner permission required.");
+const {data,error}=await db.functions.invoke("manage-staff",{body:{action:"list"}});
+if(error)throw error;
+if(data?.error)throw new Error(data.error);
+if(typeof data==="string"){
+const parsed=JSON.parse(data);
+if(!Array.isArray(parsed.staff))throw new Error("Invalid staff response");
+panel.textContent=parsed.staff.length?"Staff data received.":"No staff members added yet.";
+return;
 }
-
-
-
+if(!data||!Array.isArray(data.staff))throw new Error("Unexpected staff response.");
+if(!data.staff.length){panel.textContent="No staff members added yet.";return;}
+panel.replaceChildren();
+data.staff.forEach(staff=>{
+const card=makeElement("div",null,"admin-card");
+card.appendChild(makeElement("h3",staff.full_name||"Staff Member"));
+[
+"Email: "+(staff.email||"Not provided"),
+"Role: "+(staff.role||"Custom Staff"),
+"Status: "+(staff.active?"Active":"Suspended"),
+"Created: "+(staff.created_at?new Date(staff.created_at).toLocaleString():"Not available")
+].forEach(value=>card.appendChild(makeElement("p",value)));
+panel.appendChild(card);
+});
+}catch(error){panel.textContent="Staff loading error: "+error.message;}
+finally{setButton(button,"Load Staff Members",false);}
+}
 $("loadStaffMembersButton").addEventListener("click",loadStaffMembers);
 
 /* ADMIN BOOKINGS */
@@ -913,30 +909,34 @@ data.forEach(b=>{
 const card=makeElement("div",null,"admin-card");
 card.appendChild(makeElement("h3",b.customer_name||"Customer"));
 [
-"Phone: "+(b.phone||""),
-"Address: "+(b.address||""),
+"Phone: "+(b.phone||""),"Address: "+(b.address||""),
 "Service: "+(names[b.service_id]||b.service_id||""),
-"Description: "+(b.description||""),
-"Status: "+(b.status||"pending"),
+"Description: "+(b.description||""),"Status: "+(b.status||"pending"),
 "Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")
 ].forEach(v=>card.appendChild(makeElement("p",v)));
 const confirmButton=makeElement("button","Confirm");
-confirmButton.className="green";
-confirmButton.disabled=b.status==="confirmed";
+confirmButton.className="green";confirmButton.disabled=b.status==="confirmed";
 confirmButton.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));
 const rejectButton=makeElement("button","Reject");
 rejectButton.className="red";
 rejectButton.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));
-card.append(confirmButton,rejectButton);
-panel.appendChild(card);
+card.append(confirmButton,rejectButton);panel.appendChild(card);
 });
 }catch(error){panel.textContent=error.message;}
 };
 window.updateBookingStatus=async function(id,status){
+let updates={status};
+if(status==="rejected"){
+const reason=prompt("Enter the reason for rejecting this booking:");
+if(reason===null)return;
+if(!reason.trim()){alert("Rejection reason is required.");return;}
+updates.rejection_reason=reason.trim();
+updates.rejected_at=new Date().toISOString();
+}
 if(!confirm("Change booking status to "+status+"?"))return;
 try{
 await checkAdmin();
-const {data,error}=await db.from("bookings").update({status}).eq("id",id).select("id");
+const {data,error}=await db.from("bookings").update(updates).eq("id",id).select("id");
 if(error)throw error;
 if(!data||!data.length)throw new Error("No booking updated. Check database permissions.");
 alert("Booking "+status+" successfully!");
@@ -956,7 +956,10 @@ panel.replaceChildren();
 data.forEach(tech=>{
 const card=makeElement("div",null,"request-card");
 card.appendChild(makeElement("h3",tech.full_name||"Technician"));
-["Phone: "+(tech.phone||""),"City: "+(tech.city||""),"Service: "+(tech.services_type||""),"Status: "+(tech.active?"Approved":"Pending")].forEach(v=>card.appendChild(makeElement("p",v)));
+[
+"Phone: "+(tech.phone||""),"City: "+(tech.city||""),
+"Service: "+(tech.service_type||""),"Status: "+(tech.active?"Approved":"Pending")
+].forEach(v=>card.appendChild(makeElement("p",v)));
 const button=makeElement("button",tech.active?"Already Approved":"Approve Technician");
 button.className="green";button.disabled=!!tech.active;
 button.addEventListener("click",()=>approveTechnician(tech.id));
@@ -990,20 +993,15 @@ const card=makeElement("div",null,"request-card");
 card.appendChild(makeElement("h3",property.title||"Rental Property"));
 [
 "Type: "+(propertyTypeNames[property.property_type]||property.property_type),
-"Rent: "+formatRent(property.monthly_rent),
-"City: "+(property.city||""),
-"Area: "+(property.area||""),
-"Address: "+(property.address||""),
-"Owner: "+(property.contact_name||""),
-"Phone: "+(property.contact_phone||""),
-"Description: "+(property.description||""),
-"Status: "+(property.status||"pending")
+"Rent: "+formatRent(property.monthly_rent),"City: "+(property.city||""),
+"Area: "+(property.area||""),"Address: "+(property.address||""),
+"Owner: "+(property.contact_name||""),"Phone: "+(property.contact_phone||""),
+"Description: "+(property.description||""),"Status: "+(property.status||"pending")
 ].forEach(v=>card.appendChild(makeElement("p",v)));
 (property.photos||[]).forEach(url=>{
-const img=document.createElement("img");
-img.src=url;img.alt="Rental property";img.loading="lazy";
-img.style.width="100%";img.style.maxHeight="180px";img.style.objectFit="cover";
-card.appendChild(img);
+const img=document.createElement("img");img.src=url;img.alt="Rental property";
+img.loading="lazy";img.style.width="100%";img.style.maxHeight="180px";
+img.style.objectFit="cover";card.appendChild(img);
 });
 const approveButton=makeElement("button","Approve Property");
 approveButton.className="green";approveButton.disabled=property.status==="approved";
@@ -1037,7 +1035,7 @@ $("ownerStaffPanel").classList.add("hidden");
 showMessage("loginMessage","Logged out successfully.");
 });
 
-/* PASSWORD RESET */
+/* PASSWORD RECOVERY */
 async function showPasswordRecovery(){
 $("customerAuthBox").classList.add("hidden");
 $("resetPasswordBox").classList.remove("hidden");
@@ -1056,7 +1054,7 @@ setButton(button,"Updating Password...",true);
 try{
 const {data:{user},error:userError}=await db.auth.getUser();
 if(userError)throw userError;
-if(!user)throw new Error("Your reset session is missing. Please open the latest reset link from your email.");
+if(!user)throw new Error("Your reset session is missing. Open the latest reset link from your email.");
 const {error}=await db.auth.updateUser({password});
 if(error)throw error;
 showMessage("resetMessage","SUCCESS! Your password has been updated. You can now login using your new password.");
