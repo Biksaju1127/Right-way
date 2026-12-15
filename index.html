@@ -1420,8 +1420,8 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     updateCustomerMapPin(e.latlng.lat, e.latlng.lng);
   });
 
-  setTimeout(() => customerLocationMap.invalidateSize(), 500);
-}
+setTimeout(() => customerLocationMap.invalidateSize(true), 1000);
+window.addEventListener("resize", () => customerLocationMap.invalidateSize(true));
 
 function getCustomerAddressDetails() {
   return {
