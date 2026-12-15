@@ -7,102 +7,58 @@
 <meta name="theme-color" content="#102b46">
 <meta name="description" content="RIGHT WAY - Trusted Home Services and Rental Platform Across Nepal">
 <title>RIGHT WAY | Home Services & Rental Nepal</title>
-
 <style>
 *{box-sizing:border-box}
-:root{
---navy:#102b46;--blue:#1769aa;--orange:#f28b18;
---green:#287a45;--light:#f3f7fc;--text:#172b40;
---muted:#68798c;--border:#e1e8f0;--white:#fff
-}
+:root{--navy:#102b46;--blue:#1769aa;--orange:#f28b18;--green:#287a45;--light:#f3f7fc;--text:#172b40;--muted:#68798c;--border:#e1e8f0}
 html{scroll-behavior:smooth;scroll-padding-top:15px}
 body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:var(--text);line-height:1.6}
-h2{color:var(--navy);font-size:23px;margin:0 0 12px;line-height:1.3}
+h2{color:var(--navy);font-size:23px;margin:0 0 12px}
 h3{color:#173b5b;font-size:17px;margin:15px 0 9px}
 p{margin:8px 0}
 .small{font-size:13px;color:var(--muted)}
 .hidden{display:none!important}
 hr{border:0;border-top:1px solid var(--border);margin:21px 0}
-
-.rw-header{
-background:white;color:var(--navy);padding:12px 4%;
-display:flex;align-items:center;justify-content:space-between;
-gap:12px;box-shadow:0 3px 15px #102b4615
-}
-.rw-brand{font-size:25px;font-weight:900;line-height:1.2;white-space:nowrap}
+.rw-header{background:white;color:var(--navy);padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 3px 15px #102b4615}
+.rw-brand{font-size:25px;font-weight:900;white-space:nowrap}
 .rw-brand span{color:var(--orange)}
 .rw-brand small{display:block;font-size:11px;font-weight:500;color:#526579}
 .rw-header nav{display:flex;gap:7px;justify-content:center;flex-wrap:wrap}
-.rw-header nav a{
-color:var(--navy);text-decoration:none;padding:9px 11px;
-border-radius:9px;font-size:13px;font-weight:bold
-}
+.rw-header nav a{color:var(--navy);text-decoration:none;padding:9px 11px;border-radius:9px;font-size:13px;font-weight:bold}
 .rw-header nav a:hover{background:#eaf3fc}
-
-.rw-hero{
-background:linear-gradient(110deg,#071c35,#124d7c 65%,#2685c4);
-color:white;padding:55px 5%;display:flex;
-justify-content:space-between;align-items:center;gap:25px
-}
+.rw-hero{background:linear-gradient(110deg,#071c35,#124d7c 65%,#2685c4);color:white;padding:55px 5%;display:flex;justify-content:space-between;align-items:center;gap:25px}
 .rw-hero h2{color:white;font-size:clamp(30px,5vw,48px);max-width:650px}
 .rw-hero h2 span{color:#ff991e}
 .rw-hero p{color:#e6f2ff;max-width:580px}
 .rw-hero-art{font-size:110px;min-width:180px;text-align:center}
 .rw-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.rw-hero-actions a{
-text-decoration:none;padding:13px 21px;border-radius:12px;
-font-weight:bold;background:#0875cf;color:white
-}
+.rw-hero-actions a{text-decoration:none;padding:13px 21px;border-radius:12px;font-weight:bold;background:#0875cf;color:white}
 .rw-hero-actions a.alt{background:white;color:#102b46}
 .rw-trust{display:flex;gap:15px;flex-wrap:wrap;margin-top:17px;font-size:13px}
-
 main{width:100%;max-width:1150px;margin:auto;padding:12px}
-.card{
-background:white;padding:23px;border:1px solid #e6edf5;
-border-radius:21px;margin:16px 0;box-shadow:0 7px 24px #102b460b
-}
+.card{background:white;padding:23px;border:1px solid #e6edf5;border-radius:21px;margin:16px 0;box-shadow:0 7px 24px #102b460b}
 .rw-section{max-width:1150px;margin:22px auto;padding:22px}
 .rw-section h2{text-align:center}
 .services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.service{
-background:white;border:1px solid #e2eaf3;border-radius:17px;
-padding:17px 10px;text-align:center;font-weight:bold;
-box-shadow:0 4px 15px #102b4610;color:#102b46;transition:.2s
-}
-.service:hover{transform:translateY(-3px);border-color:var(--blue)}
+.service{background:white;border:1px solid #e2eaf3;border-radius:17px;padding:17px 10px;text-align:center;font-weight:bold;box-shadow:0 4px 15px #102b4610;color:#102b46}
 .service b{display:block;font-size:30px;margin-bottom:7px}
 .service-name{min-height:42px;display:flex;align-items:center;justify-content:center}
-.book-service-btn{
-width:100%;margin-top:10px;padding:11px 5px;font-size:12px;
-background:linear-gradient(135deg,#f28b18,#e36d0b);border-radius:9px
-}
+.book-service-btn{width:100%;margin-top:10px;padding:11px 5px;font-size:12px;background:linear-gradient(135deg,#f28b18,#e36d0b);border-radius:9px}
 .rw-steps,.rw-benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
 .rw-step{background:#edf5ff;border-radius:16px;padding:18px;font-weight:bold}
 .rw-step b{display:block;font-size:28px;color:#0875cf}
 .rw-benefits{grid-template-columns:repeat(4,1fr)}
 .rw-rental-intro{background:linear-gradient(120deg,#e8f3ff,#fff);padding:20px;border-radius:17px;margin-bottom:15px}
-
-input,select,textarea{
-width:100%;padding:14px;margin:7px 0;border:1px solid #d8e1ec;
-border-radius:12px;font-size:16px;background:white;color:var(--text);outline:none
-}
+input,select,textarea{width:100%;padding:14px;margin:7px 0;border:1px solid #d8e1ec;border-radius:12px;font-size:16px;background:white;color:var(--text);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1769aa16}
 textarea{min-height:90px;resize:vertical}
-button{
-background:linear-gradient(135deg,#102b46,#1769aa);color:white;border:0;
-border-radius:12px;padding:14px 18px;font-size:14px;font-weight:bold;
-cursor:pointer;transition:.2s
-}
-button:hover{filter:brightness(1.1);transform:translateY(-1px)}
-button:disabled{opacity:.5;cursor:not-allowed;transform:none}
+button{background:linear-gradient(135deg,#102b46,#1769aa);color:white;border:0;border-radius:12px;padding:14px 18px;font-size:14px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.5;cursor:not-allowed}
 button.full{width:100%;margin-top:9px}
 .green{background:linear-gradient(135deg,#20643a,#329456)}
 .red{background:#c62828}
 .gray{background:#60758a}
-.admin-card,.request-card,.property-card{
-background:#f8fafc;border:1px solid var(--border);
-padding:16px;margin:12px 0;border-radius:15px;overflow-wrap:anywhere
-}
+.admin-card,.request-card,.property-card{background:#f8fafc;border:1px solid var(--border);padding:16px;margin:12px 0;border-radius:15px;overflow-wrap:anywhere}
 .admin-card button,.request-card button{margin:5px 5px 0 0}
 .message{padding:12px;border-radius:11px;line-height:1.5;overflow-wrap:anywhere;background:#f1f5f9;font-size:14px}
 .account-info{background:#edf4fb;padding:14px;border-radius:12px;overflow-wrap:anywhere}
@@ -119,17 +75,18 @@ details.expand-panel>summary::-webkit-details-marker{display:none}
 details.expand-panel>summary:after{content:"＋";float:right;color:var(--blue);font-size:18px}
 details.expand-panel[open]>summary:after{content:"−"}
 .details-content{padding:16px}
-#rentalPropertyList,#myBookings,#adminBookings,#technicianList,#adminRentalList,#staffMembersList{margin-top:13px}
 .booking-highlight{border:2px solid #f28b18;background:#fffaf2}
-.rw-footer{
-background:#071e38;color:white;padding:30px 5%;
-display:grid;grid-template-columns:repeat(4,1fr);gap:20px
-}
+.status-pill{display:inline-block;padding:5px 10px;border-radius:20px;background:#e8eef5;font-size:12px;font-weight:bold}
+.status-pending{background:#fff0cf;color:#865600}
+.status-confirmed{background:#dcecff;color:#07518a}
+.status-rejected{background:#ffe1e1;color:#a00000}
+.status-completed{background:#dff5e5;color:#176331}
+.progress-line{border-left:3px solid #1769aa;padding:4px 0 4px 14px;margin:8px 0}
+.rw-footer{background:#071e38;color:white;padding:30px 5%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .rw-footer a{color:#dcecff;text-decoration:none;display:block;margin:6px 0}
 .rw-footer strong{color:white}
 .rw-footer-bottom{grid-column:1/-1;border-top:1px solid #ffffff30;padding-top:12px;font-size:13px}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
-
 @media(max-width:650px){
 .rw-header{display:block;text-align:center;padding:12px}
 .rw-header nav{margin-top:10px;gap:5px}
@@ -149,20 +106,12 @@ h2{font-size:21px}
 }
 </style>
 </head>
-
 <body>
 
 <header class="rw-header">
-<div class="rw-brand">⌂ RIGHT <span>WAY</span>
-<small>Home Services & Rental Nepal</small>
-</div>
+<div class="rw-brand">⌂ RIGHT <span>WAY</span><small>Home Services & Rental Nepal</small></div>
 <nav>
-<a href="#">Home</a>
-<a href="#services">Services</a>
-<a href="#rentHome">Rentals</a>
-<a href="#howItWorks">How It Works</a>
-<a href="#customerSupport">Support</a>
-<a href="#customerDashboard">Login / Sign Up</a>
+<a href="#">Home</a><a href="#services">Services</a><a href="#rentHome">Rentals</a><a href="#howItWorks">How It Works</a><a href="#customerSupport">Support</a><a href="#customerDashboard">Login / Sign Up</a>
 </nav>
 </header>
 
@@ -171,69 +120,40 @@ h2{font-size:21px}
 <p>WELCOME TO RIGHT WAY — ALL NEPAL</p>
 <h2>Your Trusted Home Services & Rental Platform in <span>Nepal</span></h2>
 <p>Book trusted technicians and home care professionals or find your next rental property — all in one place, across Nepal.</p>
-<div class="rw-hero-actions">
-<a href="#services">🛠 Book a Service</a>
-<a href="#rentHome" class="alt">⌂ Find Rental</a>
-</div>
-<div class="rw-trust">
-<span>✓ Trusted Service</span>
-<span>✓ Secure Booking</span>
-<span>✓ All Nepal</span>
-</div>
+<div class="rw-hero-actions"><a href="#services">🛠 Book a Service</a><a href="#rentHome" class="alt">⌂ Find Rental</a></div>
+<div class="rw-trust"><span>✓ Trusted Service</span><span>✓ Secure Booking</span><span>✓ All Nepal</span></div>
 </div>
 <div class="rw-hero-art">🧑‍🔧🏔️</div>
 </section>
 
 <main>
-
-<!-- DYNAMIC SERVICES -->
 <section class="rw-section" id="services">
 <h2>Our Home Services</h2>
 <p class="small" style="text-align:center">Reliable help for every home need. Select your service and book directly.</p>
-<div class="services" id="homeServicesGrid">
-<p>Loading services...</p>
-</div>
+<div class="services" id="homeServicesGrid"><p>Loading services...</p></div>
 </section>
 
-<!-- RENTALS -->
 <section class="card" id="rentHome">
 <div class="rw-rental-intro">
 <h2>🏠 Find or Post Rental Property</h2>
 <p class="small">Rooms, flats, houses and shops across Nepal.</p>
 <div class="services">
-<div class="service">🛏️ Room</div>
-<div class="service">🏢 Flat</div>
-<div class="service">🏡 House</div>
-<div class="service">🏬 Shop</div>
+<div class="service">🛏️ Room</div><div class="service">🏢 Flat</div><div class="service">🏡 House</div><div class="service">🏬 Shop</div>
 </div>
 </div>
-
 <h3>Search Properties</h3>
-<select id="rentalSearchType">
-<option value="">All Property Types</option>
-<option value="room">Room</option>
-<option value="flat">Flat</option>
-<option value="house">House</option>
-<option value="shop">Shop</option>
-</select>
+<select id="rentalSearchType"><option value="">All Property Types</option><option value="room">Room</option><option value="flat">Flat</option><option value="house">House</option><option value="shop">Shop</option></select>
 <input id="rentalSearchCity" placeholder="Search City / District">
 <input id="rentalMaxRent" type="number" min="0" placeholder="Maximum Monthly Rent (Rs.)">
 <button class="full" id="searchRentalButton" type="button">Search Properties</button>
 <button class="full gray" id="showAllRentalsButton" type="button">Show All Approved Properties</button>
-<div id="rentalPropertyList" aria-live="polite">Loading properties...</div>
-
+<div id="rentalPropertyList">Loading properties...</div>
 <details class="expand-panel">
 <summary>Post Your Property</summary>
 <div class="details-content">
 <p class="small">Login before posting. Your property will be visible after Admin approval.</p>
 <form id="rentalPostForm">
-<select id="rentalType" required>
-<option value="">Choose Property Type</option>
-<option value="room">Room</option>
-<option value="flat">Flat</option>
-<option value="house">House</option>
-<option value="shop">Shop</option>
-</select>
+<select id="rentalType" required><option value="">Choose Property Type</option><option value="room">Room</option><option value="flat">Flat</option><option value="house">House</option><option value="shop">Shop</option></select>
 <input id="rentalTitle" placeholder="Property Title" required>
 <textarea id="rentalDescription" placeholder="Describe your property"></textarea>
 <input id="rentalRent" type="number" min="1" placeholder="Monthly Rent (Rs.)" required>
@@ -272,18 +192,13 @@ h2{font-size:21px}
 <section class="rw-section">
 <h2>Why RIGHT WAY?</h2>
 <div class="rw-benefits">
-<div class="rw-step">🛡️<br>Verified Professionals</div>
-<div class="rw-step">🔒<br>Secure Booking</div>
-<div class="rw-step">📍<br>All Nepal Coverage</div>
-<div class="rw-step">🎧<br>Customer Support</div>
+<div class="rw-step">🛡️<br>Verified Professionals</div><div class="rw-step">🔒<br>Secure Booking</div><div class="rw-step">📍<br>All Nepal Coverage</div><div class="rw-step">🎧<br>Customer Support</div>
 </div>
 </section>
 
-<!-- CUSTOMER ACCOUNT -->
 <section class="card" id="customerDashboard">
 <h2>👤 Customer Account</h2>
 <p class="small">Login or create an account to manage your bookings.</p>
-
 <div id="customerAuthBox">
 <details class="expand-panel">
 <summary>Create Customer Account</summary>
@@ -296,7 +211,6 @@ h2{font-size:21px}
 </form>
 </div>
 </details>
-
 <details class="expand-panel" open>
 <summary>Customer Login</summary>
 <div class="details-content">
@@ -311,27 +225,22 @@ h2{font-size:21px}
 </details>
 <p id="customerAuthMessage" class="message" role="status"></p>
 </div>
-
 <div id="customerBookingsBox" class="hidden">
-<h3>My Account</h3>
-<div id="customerAccountInfo" class="account-info"></div>
-<h3>My Bookings</h3>
+<h3>My Account</h3><div id="customerAccountInfo" class="account-info"></div>
+<h3>My Bookings & Progress</h3>
 <button class="full" id="refreshMyBookings">Refresh My Bookings</button>
 <div id="myBookings">Your bookings will appear here.</div>
 <button class="full gray" id="customerLogout">Logout</button>
 </div>
 </section>
 
-<!-- ONE CLICK BOOKING -->
 <section class="card" id="booking">
 <h2>📅 Book a Home Service</h2>
 <p class="small">Select a service, enter your details and submit your booking.</p>
 <form id="bookingForm">
 <input id="customerName" placeholder="Full Name" required>
 <input id="customerPhone" type="tel" placeholder="Contact Phone Number" required>
-<select id="serviceSelect" required disabled>
-<option value="">Loading services...</option>
-</select>
+<select id="serviceSelect" required disabled><option value="">Loading services...</option></select>
 <input id="customerLocation" placeholder="Your City / Location" required>
 <textarea id="customerDetails" placeholder="Describe your problem or requirements"></textarea>
 <button class="full" id="bookingButton" type="submit" disabled>Loading...</button>
@@ -339,11 +248,9 @@ h2{font-size:21px}
 <p id="bookingMessage" class="message" role="status"></p>
 </section>
 
-<!-- TECHNICIAN REGISTRATION -->
 <section class="card" id="technicianRegister">
 <h2>🧰 Join RIGHT WAY</h2>
 <p class="small">Are you a service professional? Register and grow your service business.</p>
-
 <details class="expand-panel">
 <summary>Technician / Provider Registration</summary>
 <div class="details-content">
@@ -351,17 +258,14 @@ h2{font-size:21px}
 <input id="techName" placeholder="Full Name" required>
 <input id="techPhone" type="tel" placeholder="Phone Number" required>
 <input id="techCity" placeholder="City / District" required>
-<select id="techService" required>
-<option value="">Loading Services...</option>
-</select>
+<select id="techService" required><option value="">Loading Services...</option></select>
 <input id="techEmail" type="email" placeholder="Email Address" required>
 <input id="techPassword" type="password" minlength="8" placeholder="Password (minimum 8 characters)" required>
 <button class="full green" id="techRegisterButton" type="submit">Create Provider Account</button>
 </form>
-<p id="techMessage" class="message" role="status"></p>
+<p id="techMessage" class="message"></p>
 </div>
 </details>
-
 <details class="expand-panel">
 <summary>Technician / Provider Login</summary>
 <div class="details-content">
@@ -375,6 +279,10 @@ h2{font-size:21px}
 <div id="technicianDashboard" class="hidden">
 <h3>Provider Dashboard</h3>
 <div id="technicianProfile"></div>
+<hr>
+<h3>My Assigned Bookings</h3>
+<button class="full" id="refreshTechBookings" type="button">Refresh Assigned Bookings</button>
+<div id="technicianJobs"></div>
 <button class="full gray" id="techLogoutButton">Logout</button>
 </div>
 </div>
@@ -389,7 +297,6 @@ h2{font-size:21px}
 </section>
 </main>
 
-<!-- ADMIN LOGIN -->
 <section class="card" id="adminLogin" style="max-width:900px;margin:15px auto">
 <details class="expand-panel">
 <summary>RIGHT WAY Admin Login</summary>
@@ -405,23 +312,19 @@ h2{font-size:21px}
 </details>
 </section>
 
-<!-- ADMIN PANEL -->
 <section class="card hidden" id="adminPanel" style="max-width:900px;margin:15px auto">
 <h2>RIGHT WAY ADMIN DASHBOARD</h2>
 <p>Welcome, Admin</p>
 <button class="full" onclick="loadAdminBookings()">Refresh Bookings</button>
 <div id="adminBookings">Bookings will appear here.</div>
-
 <hr>
 <h2>Technician / Provider Requests</h2>
 <button class="full green" onclick="loadAdminTechnicians()">Load Provider Requests</button>
 <div id="technicianList"></div>
-
 <hr>
 <h2>Rental Property Requests</h2>
 <button class="full green" onclick="loadAdminRentals()">Load Rental Requests</button>
 <div id="adminRentalList"></div>
-
 <hr>
 <div id="ownerStaffPanel" class="hidden">
 <h2>👥 Staff Management</h2>
@@ -429,11 +332,9 @@ h2{font-size:21px}
 <div id="staffMembersList"></div>
 <p class="small">Staff listing only. Staff creation and permission editing are not enabled yet.</p>
 </div>
-
 <button class="full gray" id="adminLogoutButton">Logout Admin</button>
 </section>
 
-<!-- PASSWORD RESET -->
 <section class="card hidden" id="resetPasswordBox" style="max-width:900px;margin:15px auto">
 <h2>Set New Password</h2>
 <p>Enter your new password below.</p>
@@ -453,1567 +354,628 @@ h2{font-size:21px}
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 "use strict";
 
 const SUPABASE_URL="https://przradnpenpvstkcvyyx.supabase.co";
 const SUPABASE_KEY="sb_publishable_RNlBKJxcO81_cVUhkytyRg_1pjoErdB";
 const db=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 const $=id=>document.getElementById(id);
 
-function showMessage(id,text){
-$(id).textContent=text;
-}
-
-function setButton(button,text,disabled=false){
-button.textContent=text;
-button.disabled=disabled;
-}
-
+function showMessage(id,text){$(id).textContent=text;}
+function setButton(button,text,disabled=false){button.textContent=text;button.disabled=disabled;}
 function makeElement(tag,text,className){
-const el=document.createElement(tag);
-if(text!==undefined&&text!==null)el.textContent=text;
-if(className)el.className=className;
-return el;
+ const el=document.createElement(tag);
+ if(text!==undefined&&text!==null)el.textContent=text;
+ if(className)el.className=className;
+ return el;
 }
-
-function formatRent(value){
-return "Rs. "+Number(value).toLocaleString("en-IN")+" / month";
-}
-
-const propertyTypeNames={
-room:"Room",flat:"Flat",house:"House",shop:"Shop"
+function formatRent(value){return "Rs. "+Number(value).toLocaleString("en-IN")+" / month";}
+const propertyTypeNames={room:"Room",flat:"Flat",house:"House",shop:"Shop"};
+const statusNames={
+ pending:"Pending Admin Confirmation",
+ confirmed:"Confirmed",
+ rejected:"Rejected",
+ on_the_way:"Technician On the Way",
+ arrived:"Technician Arrived",
+ work_started:"Work Started",
+ completed:"Completed"
 };
 
-/* =========================================
-   SERVICES: SUPABASE + HOME PAGE
-========================================= */
-
+/* SERVICES */
 let servicesLoaded=false;
 let activeServices=[];
-
 const serviceIcons={
-"cleaning":"🧹",
-"house construction":"🏗️",
-"carpentry":"🪚",
-"ac repair":"❄️",
-"plumbing":"🚰",
-"painting":"🎨",
-"electrical":"⚡",
-"electrician":"⚡",
-"appliance repair":"🧺",
-"nanny":"👶",
-"caregiver":"🩺",
-"caretaker":"🏡",
-"gardener":"🌿"
+ cleaning:"🧹","house construction":"🏗️",carpentry:"🪚","ac repair":"❄️",
+ plumbing:"🚰",painting:"🎨",electrical:"⚡",electrician:"⚡",
+ "appliance repair":"🧺",nanny:"👶",caregiver:"🩺",caretaker:"🏡",gardener:"🌿"
 };
 
 function renderHomeServices(data){
-const grid=$("homeServicesGrid");
-grid.replaceChildren();
-
-data.forEach(service=>{
-const card=makeElement("div",null,"service");
-
-const icon=makeElement(
-"b",
-serviceIcons[service.name.toLowerCase()]||"🛠️"
-);
-
-const name=makeElement(
-"div",
-service.name,
-"service-name"
-);
-
-const description=makeElement(
-"p",
-service.description||"Professional home service",
-"small"
-);
-
-const bookButton=makeElement(
-"button",
-"BOOK NOW",
-"book-service-btn"
-);
-
-bookButton.type="button";
-bookButton.addEventListener("click",()=>{
-openServiceBooking(service.id);
-});
-
-card.append(icon,name,description,bookButton);
-grid.appendChild(card);
-});
+ const grid=$("homeServicesGrid");grid.replaceChildren();
+ data.forEach(service=>{
+  const card=makeElement("div",null,"service");
+  card.append(
+   makeElement("b",serviceIcons[service.name.toLowerCase()]||"🛠️"),
+   makeElement("div",service.name,"service-name"),
+   makeElement("p",service.description||"Professional home service","small")
+  );
+  const btn=makeElement("button","BOOK NOW","book-service-btn");
+  btn.type="button";btn.addEventListener("click",()=>openServiceBooking(service.id));
+  card.appendChild(btn);grid.appendChild(card);
+ });
 }
-
-/* ONE CLICK BOOKING */
-
 function openServiceBooking(serviceId){
-if(!servicesLoaded){
-alert("Please wait. Services are loading.");
-return;
+ if(!servicesLoaded){alert("Please wait. Services are loading.");return;}
+ const service=activeServices.find(x=>x.id===serviceId);
+ if(!service){alert("Selected service is unavailable.");return;}
+ $("serviceSelect").value=service.id;
+ $("booking").classList.add("booking-highlight");
+ $("booking").scrollIntoView({behavior:"smooth",block:"start"});
+ showMessage("bookingMessage","Selected Service: "+service.name+". Complete your details below.");
+ setTimeout(()=>$("booking").classList.remove("booking-highlight"),3000);
+ setTimeout(()=>$("customerName").focus(),600);
 }
-
-const service=activeServices.find(
-item=>item.id===serviceId
-);
-
-if(!service){
-alert("Selected service is unavailable.");
-return;
-}
-
-$("serviceSelect").value=service.id;
-
-$("booking").classList.add("booking-highlight");
-
-$("booking").scrollIntoView({
-behavior:"smooth",
-block:"start"
-});
-
-showMessage(
-"bookingMessage",
-"Selected Service: "+service.name+
-". Complete your details below."
-);
-
-setTimeout(()=>{
-$("booking").classList.remove("booking-highlight");
-},3000);
-
-setTimeout(()=>{
-$("customerName").focus();
-},600);
-
-async function checkBookingLogin(){
-const {data:{user}}=await db.auth.getUser();
-
-if(user&&user.user_metadata?.account_type==="customer"){
-if(!$("customerName").value.trim()){
-$("customerName").value=
-user.user_metadata?.full_name||"";
-}
-}
-}
-
-checkBookingLogin();
-}
-
-/* LOAD SERVICES */
-
 async function loadServices(){
-const select=$("serviceSelect");
-const button=$("bookingButton");
-
-try{
-const {data,error}=await db
-.from("services")
-.select("id,name,description")
-.eq("active",true)
-.order("name");
-
-if(error)throw error;
-if(!data||!data.length)throw new Error("No active services found.");
-
-activeServices=data;
-
-select.innerHTML=
-'<option value="">Choose a Service</option>';
-
-data.forEach(item=>{
-const option=document.createElement("option");
-option.value=item.id;
-option.textContent=item.name;
-select.appendChild(option);
-});
-
-renderHomeServices(data);
-
-/* PROVIDER SERVICE DROPDOWN */
-
-const techSelect=$("techService");
-
-techSelect.innerHTML=
-'<option value="">Choose Service Type</option>';
-
-data.forEach(item=>{
-const option=document.createElement("option");
-option.value=item.name;
-option.textContent=item.name;
-techSelect.appendChild(option);
-});
-
-servicesLoaded=true;
-select.disabled=false;
-
-setButton(button,"Submit Booking",false);
-
-showMessage(
-"bookingMessage",
-data.length+" services loaded successfully."
-);
-
-}catch(error){
-servicesLoaded=false;
-$("homeServicesGrid").textContent=
-"Unable to load services. Please refresh the page.";
-
-showMessage(
-"bookingMessage",
-"Service loading error: "+error.message
-);
-
-setButton(button,"Connection Error",true);
-}
+ const select=$("serviceSelect"),button=$("bookingButton");
+ try{
+  const {data,error}=await db.from("services").select("id,name,description").eq("active",true).order("name");
+  if(error)throw error;
+  if(!data?.length)throw new Error("No active services found.");
+  activeServices=data;
+  select.innerHTML='<option value="">Choose a Service</option>';
+  $("techService").innerHTML='<option value="">Choose Service Type</option>';
+  data.forEach(item=>{
+   const a=document.createElement("option");a.value=item.id;a.textContent=item.name;select.appendChild(a);
+   const b=document.createElement("option");b.value=item.name;b.textContent=item.name;$("techService").appendChild(b);
+  });
+  renderHomeServices(data);servicesLoaded=true;select.disabled=false;
+  setButton(button,"Submit Booking",false);
+  showMessage("bookingMessage",data.length+" services loaded successfully.");
+ }catch(error){
+  $("homeServicesGrid").textContent="Unable to load services. Please refresh the page.";
+  showMessage("bookingMessage","Service loading error: "+error.message);
+  setButton(button,"Connection Error",true);
+ }
 }
 
-/* =========================================
-   CUSTOMER REGISTRATION
-========================================= */
-
+/* CUSTOMER REGISTRATION AND LOGIN */
 $("customerRegisterForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const name=$("customerRegName").value.trim();
-const email=$("customerRegEmail").value.trim();
-const password=$("customerRegPassword").value;
-const button=e.submitter;
-
-if(password.length<8){
-showMessage("customerAuthMessage","Password must contain at least 8 characters.");
-return;
-}
-
-setButton(button,"Creating Account...",true);
-
-try{
-const {data,error}=await db.auth.signUp({
-email,
-password,
-options:{
-data:{
-full_name:name,
-account_type:"customer"
-}
-}
+ e.preventDefault();const button=e.submitter;
+ const name=$("customerRegName").value.trim(),email=$("customerRegEmail").value.trim(),password=$("customerRegPassword").value;
+ if(password.length<8){showMessage("customerAuthMessage","Password must contain at least 8 characters.");return;}
+ setButton(button,"Creating Account...",true);
+ try{
+  const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name,account_type:"customer"}}});
+  if(error)throw error;
+  if(data.session&&data.user){await showCustomerDashboard(data.user);showMessage("customerAuthMessage","Customer account created successfully!");}
+  else showMessage("customerAuthMessage","Account created. Check your email for verification, then login.");
+  $("customerRegisterForm").reset();
+ }catch(error){showMessage("customerAuthMessage","Registration error: "+error.message);}
+ finally{setButton(button,"Create Account",false);}
 });
-
-if(error)throw error;
-
-if(data.session&&data.user){
-await showCustomerDashboard(data.user);
-showMessage("customerAuthMessage","Customer account created successfully!");
-}else{
-showMessage(
-"customerAuthMessage",
-"Account created. Check your email for verification, then login."
-);
-}
-
-$("customerRegisterForm").reset();
-
-}catch(error){
-showMessage("customerAuthMessage","Registration error: "+error.message);
-}finally{
-setButton(button,"Create Account",false);
-}
-});
-
-/* CUSTOMER LOGIN */
 
 $("customerLoginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const email=$("customerLoginEmail").value.trim();
-const password=$("customerLoginPassword").value;
-const button=e.submitter;
-
-setButton(button,"Logging in...",true);
-
-try{
-const {data,error}=await db.auth.signInWithPassword({
-email,password
+ e.preventDefault();const button=e.submitter;
+ setButton(button,"Logging in...",true);
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$("customerLoginEmail").value.trim(),password:$("customerLoginPassword").value});
+  if(error)throw error;
+  if(data.user.user_metadata?.account_type!=="customer"){await db.auth.signOut();throw new Error("This account is not registered as a customer.");}
+  await showCustomerDashboard(data.user);showMessage("customerAuthMessage","Login successful!");$("customerLoginForm").reset();
+ }catch(error){showMessage("customerAuthMessage","Login error: "+error.message);}
+ finally{setButton(button,"Login to My Account",false);}
 });
-
-if(error)throw error;
-
-if(data.user.user_metadata?.account_type!=="customer"){
-await db.auth.signOut();
-throw new Error("This account is not registered as a customer.");
-}
-
-await showCustomerDashboard(data.user);
-
-showMessage("customerAuthMessage","Login successful!");
-
-$("customerLoginForm").reset();
-
-}catch(error){
-showMessage("customerAuthMessage","Login error: "+error.message);
-}finally{
-setButton(button,"Login to My Account",false);
-}
-});
-
-/* FORGOT PASSWORD */
 
 async function sendPasswordReset(emailId,messageId,buttonId){
-const email=$(emailId).value.trim();
-
-if(!email){
-showMessage(messageId,"Please enter your registered email address first.");
-$(emailId).focus();
-return;
+ const email=$(emailId).value.trim();
+ if(!email){showMessage(messageId,"Please enter your registered email address first.");$(emailId).focus();return;}
+ const button=$(buttonId);setButton(button,"Sending Reset Link...",true);
+ try{
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname});
+  if(error)throw error;
+  showMessage(messageId,"If an account exists for this email, a password reset link has been requested. Check Inbox and Spam.");
+ }catch(error){showMessage(messageId,"Password reset error: "+error.message);}
+ finally{setButton(button,"Forgot Password?",false);}
 }
+$("forgotPasswordButton").addEventListener("click",()=>sendPasswordReset("customerLoginEmail","customerAuthMessage","forgotPasswordButton"));
+$("techForgotPasswordButton").addEventListener("click",()=>sendPasswordReset("techLoginEmail","techLoginMessage","techForgotPasswordButton"));
+$("adminForgotPasswordButton").addEventListener("click",()=>sendPasswordReset("adminEmail","loginMessage","adminForgotPasswordButton"));
 
-const button=$(buttonId);
-setButton(button,"Sending Reset Link...",true);
-
-try{
-const redirectUrl=
-window.location.origin+window.location.pathname;
-
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:redirectUrl
-});
-
-if(error)throw error;
-
-showMessage(
-messageId,
-"If an account exists for this email, a password reset link has been requested. Check Inbox and Spam."
-);
-
-}catch(error){
-showMessage(messageId,"Password reset error: "+error.message);
-}finally{
-setButton(button,"Forgot Password?",false);
-}
-}
-
-$("forgotPasswordButton").addEventListener("click",()=>{
-sendPasswordReset(
-"customerLoginEmail",
-"customerAuthMessage",
-"forgotPasswordButton"
-);
-});
-
-$("techForgotPasswordButton").addEventListener("click",()=>{
-sendPasswordReset(
-"techLoginEmail",
-"techLoginMessage",
-"techForgotPasswordButton"
-);
-});
-
-$("adminForgotPasswordButton").addEventListener("click",()=>{
-sendPasswordReset(
-"adminEmail",
-"loginMessage",
-"adminForgotPasswordButton"
-);
-});
-
-/* =========================================
-   CUSTOMER DASHBOARD
-========================================= */
-
+/* CUSTOMER DASHBOARD */
 async function showCustomerDashboard(user){
-$("customerAuthBox").classList.add("hidden");
-$("customerBookingsBox").classList.remove("hidden");
-
-$("customerAccountInfo").textContent=
-"Logged in as: "+(user.email||"Customer");
-
-await loadMyBookings();
+ $("customerAuthBox").classList.add("hidden");
+ $("customerBookingsBox").classList.remove("hidden");
+ $("customerAccountInfo").textContent="Logged in as: "+(user.email||"Customer");
+ await loadMyBookings();
 }
-
 async function loadMyBookings(){
-const panel=$("myBookings");
-panel.textContent="Loading your bookings...";
-
-try{
-const {data:{user},error:authError}=await db.auth.getUser();
-
-if(authError)throw authError;
-if(!user)throw new Error("Please login first.");
-
-const {data,error}=await db
-.from("bookings")
-.select("id,customer_name,phone,service_id,address,description,status,created_at,rejection_reason")
-.eq("customer_user_id",user.id)
-.order("created_at",{ascending:false});
-
-if(error)throw error;
-
-if(!data||!data.length){
-panel.textContent="No bookings found in your account yet.";
-return;
-}
-
-const serviceIds=[
-...new Set(data.map(b=>b.service_id).filter(Boolean))
-];
-
-const serviceNames={};
-
-if(serviceIds.length){
-const {data:services,error:serviceError}=await db
-.from("services")
-.select("id,name")
-.in("id",serviceIds);
-
-if(serviceError)throw serviceError;
-
-(services||[]).forEach(s=>{
-serviceNames[s.id]=s.name;
-});
-}
-
-panel.replaceChildren();
-
-data.forEach(booking=>{
-const card=makeElement("div",null,"admin-card");
-
-card.appendChild(makeElement(
-"h3",
-serviceNames[booking.service_id]||"Service"
-));
-
-[
-"Booking ID: "+booking.id,
-"Customer: "+(booking.customer_name||""),
-"Phone: "+(booking.phone||""),
-"Location: "+(booking.address||""),
-"Description: "+(booking.description||""),
-"Status: "+(booking.status||"pending"),
-"Rejection Reason: "+(booking.rejection_reason||"Not applicable"),
-"Date: "+(booking.created_at?new Date(booking.created_at).toLocaleString():"")
-].forEach(value=>{
-card.appendChild(makeElement("p",value));
-});
-
-panel.appendChild(card);
-});
-
-}catch(error){
-panel.textContent="Error: "+error.message;
-}
-}
-
-$("refreshMyBookings").addEventListener("click",loadMyBookings);
-
-async function restoreCustomerSession(){
-try{
-const {data:{user},error}=await db.auth.getUser();
-
-if(error||!user)return;
-
-if(user.user_metadata?.account_type==="customer"){
-await showCustomerDashboard(user);
-}
-}catch(error){
-console.log("Customer session restore:",error.message);
-}
-}
-
-$("customerLogout").addEventListener("click",async()=>{
-const {error}=await db.auth.signOut();
-
-if(error){
-showMessage("customerAuthMessage",error.message);
-return;
-}
-
-$("customerBookingsBox").classList.add("hidden");
-$("customerAuthBox").classList.remove("hidden");
-
-showMessage("customerAuthMessage","You have logged out successfully.");
-});
-
-/* =========================================
-   BOOKING SUBMISSION
-========================================= */
-
-$("bookingForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-if(!servicesLoaded){
-showMessage("bookingMessage","Please wait for services to load.");
-return;
-}
-
-const {data:{user},error:authError}=await db.auth.getUser();
-
-if(authError){
-showMessage("bookingMessage",authError.message);
-return;
-}
-
-if(!user){
-showMessage(
-"bookingMessage",
-"Please login to your customer account before booking."
-);
-
-$("customerDashboard").scrollIntoView({behavior:"smooth"});
-return;
-}
-
-if(user.user_metadata?.account_type!=="customer"){
-showMessage(
-"bookingMessage",
-"Please login using your customer account."
-);
-return;
-}
-
-const booking={
-customer_name:$("customerName").value.trim(),
-phone:$("customerPhone").value.trim(),
-service_id:$("serviceSelect").value,
-address:$("customerLocation").value.trim(),
-description:$("customerDetails").value.trim()||null,
-status:"pending",
-customer_user_id:user.id
-};
-
-if(!booking.service_id){
-showMessage("bookingMessage","Please select a service.");
-return;
-}
-
-const button=$("bookingButton");
-setButton(button,"Submitting...",true);
-
-try{
-const {data:savedBooking,error}=await db
-.from("bookings")
-.insert([booking])
-.select("id")
-.single();
-
-if(error)throw error;
-
-showMessage(
-"bookingMessage",
-"SUCCESS! Your booking has been received. Booking ID: "+
-savedBooking.id+
-". Status: Pending Admin Confirmation."
-);
-
-$("bookingForm").reset();
-
-await loadMyBookings();
-
-}catch(error){
-showMessage(
-"bookingMessage",
-"Booking failed: "+error.message
-);
-}finally{
-setButton(button,"Submit Booking",false);
-}
-});
-
-/* =========================================
-   PUBLIC RENTAL PROPERTIES
-========================================= */
-
-async function loadRentalProperties(){
-const panel=$("rentalPropertyList");
-panel.textContent="Searching approved properties...";
-
-try{
-let query=db.from("rental_properties")
-.select("id,owner_id,property_type,title,description,monthly_rent,city,area,address,contact_name,contact_phone,photos,amenities,status,created_at")
-.eq("status","approved")
-.order("created_at",{ascending:false});
-
-const type=$("rentalSearchType").value;
-const city=$("rentalSearchCity").value.trim();
-const maxRent=$("rentalMaxRent").value;
-
-if(type)query=query.eq("property_type",type);
-if(city)query=query.ilike("city","%"+city+"%");
-
-if(maxRent){
-const amount=Number(maxRent);
-
-if(!Number.isFinite(amount)||amount<0){
-throw new Error("Enter a valid maximum rent.");
-}
-
-query=query.lte("monthly_rent",amount);
-}
-
-const {data,error}=await query;
-if(error)throw error;
-
-panel.replaceChildren();
-
-if(!data||!data.length){
-panel.textContent="No approved properties found. Try another location or rent range.";
-return;
-}
-
-data.forEach(property=>{
-const card=makeElement("div",null,"property-card");
-
-card.appendChild(makeElement("h3",property.title||"Rental Property"));
-
-card.appendChild(makeElement(
-"div",
-formatRent(property.monthly_rent),
-"property-price"
-));
-
-card.appendChild(makeElement(
-"p",
-(propertyTypeNames[property.property_type]||property.property_type)+
-" • "+(property.city||"")+" • "+(property.area||""),
-"property-meta"
-));
-
-(property.photos||[]).forEach(url=>{
-const img=document.createElement("img");
-img.src=url;
-img.alt=property.title||"Rental property";
-img.loading="lazy";
-card.appendChild(img);
-});
-
-if(property.description){
-card.appendChild(makeElement("p",property.description));
-}
-
-if(property.address){
-card.appendChild(makeElement("p","Address: "+property.address,"property-meta"));
-}
-
-if(property.amenities&&property.amenities.length){
-const amenityBox=makeElement("div");
-
-property.amenities.forEach(item=>{
-amenityBox.appendChild(makeElement("span",item,"amenity-label"));
-});
-
-card.appendChild(amenityBox);
-}
-
-card.appendChild(makeElement(
-"p",
-"Owner: "+(property.contact_name||"Property Owner")
-));
-
-card.appendChild(makeElement(
-"p",
-"Contact: "+(property.contact_phone||"Not provided")
-));
-
-const callLink=document.createElement("a");
-callLink.href="tel:"+String(property.contact_phone||"").replace(/[^\d+]/g,"");
-callLink.textContent="Call Owner";
-callLink.style.cssText=
-"display:inline-block;padding:11px 16px;background:#287a45;color:white;border-radius:8px;text-decoration:none;margin-top:8px;";
-
-if(!property.contact_phone)callLink.hidden=true;
-
-card.appendChild(callLink);
-panel.appendChild(card);
-});
-
-}catch(error){
-panel.textContent="Rental search error: "+error.message;
-}
-}
-
-$("searchRentalButton").addEventListener("click",loadRentalProperties);
-
-$("showAllRentalsButton").addEventListener("click",()=>{
-$("rentalSearchType").value="";
-$("rentalSearchCity").value="";
-$("rentalMaxRent").value="";
-loadRentalProperties();
-});
-
-/* =========================================
-   POST RENTAL PROPERTY
-========================================= */
-
-$("rentalPostForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const button=$("rentalSubmitButton");
-setButton(button,"Submitting Property...",true);
-
-showMessage("rentalMessage","Checking your account...");
-
-const uploadedPaths=[];
-
-try{
-const {data:{user},error:authError}=await db.auth.getUser();
-
-if(authError)throw authError;
-
-if(!user){
-throw new Error("Please login before posting a property.");
-}
-
-const files=Array.from($("rentalPhotos").files||[]);
-
-if(files.length>5){
-throw new Error("You can upload a maximum of 5 photos.");
-}
-
-for(const file of files){
-if(!file.type.startsWith("image/")){
-throw new Error("Only image files are allowed.");
-}
-
-if(file.size>5*1024*1024){
-throw new Error("Each image must be 5 MB or smaller.");
-}
-}
-
-const photoUrls=[];
-
-for(const file of files){
-const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-
-const path=user.id+"/"+crypto.randomUUID()+"-"+safeName;
-
-const {error:uploadError}=await db.storage
-.from("rental-photos")
-.upload(path,file,{
-upsert:false,
-contentType:file.type
-});
-
-if(uploadError)throw uploadError;
-
-uploadedPaths.push(path);
-
-const {data:urlData}=db.storage
-.from("rental-photos")
-.getPublicUrl(path);
-
-photoUrls.push(urlData.publicUrl);
-}
-
-const amenities=Array.from(
-document.querySelectorAll(".rentalAmenity:checked")
-).map(input=>input.value);
-
-const property={
-owner_id:user.id,
-property_type:$("rentalType").value,
-title:$("rentalTitle").value.trim(),
-description:$("rentalDescription").value.trim()||null,
-monthly_rent:Number($("rentalRent").value),
-city:$("rentalCity").value.trim(),
-area:$("rentalArea").value.trim()||null,
-address:$("rentalAddress").value.trim()||null,
-contact_name:$("rentalOwnerName").value.trim(),
-contact_phone:$("rentalPhone").value.trim(),
-photos:photoUrls,
-amenities,
-status:"pending"
-};
-
-if(!property.title||!property.city||!property.contact_name||!property.contact_phone){
-throw new Error("Please complete all required fields.");
-}
-
-if(!Number.isFinite(property.monthly_rent)||property.monthly_rent<=0){
-throw new Error("Please enter a valid monthly rent.");
-}
-
-const {error:insertError}=await db
-.from("rental_properties")
-.insert([property]);
-
-if(insertError)throw insertError;
-
-showMessage(
-"rentalMessage",
-"SUCCESS! Your property has been submitted. It will appear publicly after Admin approval."
-);
-
-$("rentalPostForm").reset();
-
-await loadRentalProperties();
-
-}catch(error){
-if(uploadedPaths.length){
-await db.storage.from("rental-photos").remove(uploadedPaths);
-}
-
-showMessage(
-"rentalMessage",
-"Property submission failed: "+error.message
-);
-
-}finally{
-setButton(button,"Submit Property for Approval",false);
-}
-});
-
-/* =========================================
-   TECHNICIAN / PROVIDER REGISTRATION
-========================================= */
-
-function getTechDetails(){
-return{
-full_name:$("techName").value.trim(),
-phone:$("techPhone").value.trim(),
-city:$("techCity").value.trim(),
-service_type:$("techService").value,
-email:$("techEmail").value.trim(),
-password:$("techPassword").value
-};
-}
-
-$("technicianForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const d=getTechDetails();
-const button=$("techRegisterButton");
-
-if(d.password.length<8){
-showMessage("techMessage","Password must be at least 8 characters.");
-return;
-}
-
-setButton(button,"Creating Account...",true);
-
-try{
-const {data,error}=await db.auth.signUp({
-email:d.email,
-password:d.password,
-options:{
-data:{
-full_name:d.full_name,
-phone:d.phone,
-city:d.city,
-service_type:d.service_type,
-account_type:"technician"
-}
-}
-});
-
-if(error)throw error;
-
-if(data.session&&data.user){
-await saveTechnician(d,data.user.id);
-}else{
-showMessage(
-"techMessage",
-"Account created! Verify your email, then login to complete your profile."
-);
-}
-
-}catch(error){
-showMessage("techMessage","Registration error: "+error.message);
-}finally{
-setButton(button,"Create Provider Account",false);
-}
-});
-
-async function saveTechnician(d,userId){
-const {error}=await db.from("technicians").insert([{
-user_id:userId,
-full_name:d.full_name,
-phone:d.phone,
-city:d.city,
-service_type:d.service_type,
-active:false
-}]);
-
-if(error){
-showMessage(
-"techMessage",
-error.code==="23505"?
-"Technician profile already exists.":
-"Profile error: "+error.message
-);
-return;
-}
-
-showMessage(
-"techMessage",
-"Registration successful! Waiting for Admin approval."
-);
-
-$("technicianForm").reset();
-}
-
-/* TECHNICIAN LOGIN */
-
-$("techLoginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-showMessage("techLoginMessage","Logging in...");
-
-try{
-const {data,error}=await db.auth.signInWithPassword({
-email:$("techLoginEmail").value.trim(),
-password:$("techLoginPassword").value
-});
-
-if(error)throw error;
-
-if(data.user.user_metadata?.account_type!=="technician"){
-await db.auth.signOut();
-throw new Error("This account is not registered as a technician.");
-}
-
-await showTechnicianDashboard(data.user);
-
-}catch(error){
-showMessage("techLoginMessage","Login error: "+error.message);
-}
-});
-
-async function showTechnicianDashboard(user){
-const {data,error}=await db.from("technicians")
-.select("*")
-.eq("user_id",user.id)
-.maybeSingle();
-
-if(error){
-showMessage("techLoginMessage",error.message);
-return;
-}
-
-if(!data){
-const m=user.user_metadata||{};
-
-const {data:created,error:createError}=await db
-.from("technicians")
-.insert([{
-user_id:user.id,
-full_name:m.full_name||"",
-phone:m.phone||"",
-city:m.city||"",
-service_type:m.service_type||"",
-active:false
-}])
-.select()
-.single();
-
-if(createError){
-showMessage("techLoginMessage","Technician profile error: "+createError.message);
-return;
-}
-
-$("technicianDashboard").classList.remove("hidden");
-
-$("technicianProfile").textContent=
-"Welcome "+(created.full_name||"Technician")+
-". Your application is waiting for Admin approval.";
-
-return;
-}
-
-$("technicianDashboard").classList.remove("hidden");
-
-const profile=$("technicianProfile");
-profile.replaceChildren();
-
-[
-["Name",data.full_name],
-["Phone",data.phone],
-["City",data.city],
-["Service",data.service_type],
-["Approval",data.active?"Approved":"Pending Admin Approval"]
-].forEach(([label,value])=>{
-const p=document.createElement("p");
-p.textContent=label+": "+(value??"");
-profile.appendChild(p);
-});
-
-showMessage("techLoginMessage","Login successful.");
-}
-
-$("techLogoutButton").addEventListener("click",async()=>{
-await db.auth.signOut();
-$("technicianDashboard").classList.add("hidden");
-showMessage("techLoginMessage","Logged out.");
-});
-
-/* =========================================
-   ADMIN CHECK
-========================================= */
-
-async function checkAdmin(){
+ const panel=$("myBookings");panel.textContent="Loading your bookings...";
+ try{
   const {data:{user},error:authError}=await db.auth.getUser();
-
-  if(authError || !user){
-    throw new Error("Login session missing. Please login again.");
+  if(authError)throw authError;if(!user)throw new Error("Please login first.");
+  const {data,error}=await db.from("bookings")
+   .select("id,customer_name,phone,service_id,address,description,status,created_at,rejection_reason,assigned_technician_id,assigned_at")
+   .eq("customer_user_id",user.id).order("created_at",{ascending:false});
+  if(error)throw error;
+  if(!data?.length){panel.textContent="No bookings found in your account yet.";return;}
+  const ids=[...new Set(data.map(b=>b.service_id).filter(Boolean))],names={};
+  if(ids.length){
+   const {data:services,error:se}=await db.from("services").select("id,name").in("id",ids);
+   if(se)throw se;(services||[]).forEach(s=>names[s.id]=s.name);
   }
+  panel.replaceChildren();
+  data.forEach(b=>{
+   const card=makeElement("div",null,"admin-card");
+   card.appendChild(makeElement("h3",names[b.service_id]||"Service"));
+   card.appendChild(makeElement("span",statusNames[b.status]||b.status||"Pending","status-pill"));
+   [
+    "Booking ID: "+b.id,"Customer: "+(b.customer_name||""),"Phone: "+(b.phone||""),
+    "Location: "+(b.address||""),"Description: "+(b.description||""),
+    "Technician Assignment: "+(b.assigned_technician_id?"Technician assigned":"Waiting for technician assignment"),
+    "Assigned Date: "+(b.assigned_at?new Date(b.assigned_at).toLocaleString():"Not assigned"),
+    "Rejection Reason: "+(b.rejection_reason||"Not applicable"),
+    "Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")
+   ].forEach(v=>card.appendChild(makeElement("p",v)));
+   const progress=makeElement("div",null,"progress-line");
+   progress.appendChild(makeElement("strong","Booking Progress"));
+   ["pending","confirmed","on_the_way","arrived","work_started","completed"].forEach(s=>{
+    if(b.status===s)progress.appendChild(makeElement("p","● "+(statusNames[s]||s)));
+   });
+   if(b.status==="rejected")progress.appendChild(makeElement("p","● Booking Rejected"));
+   card.appendChild(progress);panel.appendChild(card);
+  });
+ }catch(error){panel.textContent="Error: "+error.message;}
+}
+$("refreshMyBookings").addEventListener("click",loadMyBookings);
+async function restoreCustomerSession(){
+ try{
+  const {data:{user},error}=await db.auth.getUser();
+  if(!error&&user?.user_metadata?.account_type==="customer")await showCustomerDashboard(user);
+ }catch(error){console.log("Customer session restore:",error.message);}
+}
+$("customerLogout").addEventListener("click",async()=>{
+ const {error}=await db.auth.signOut();
+ if(error){showMessage("customerAuthMessage",error.message);return;}
+ $("customerBookingsBox").classList.add("hidden");$("customerAuthBox").classList.remove("hidden");
+ showMessage("customerAuthMessage","You have logged out successfully.");
+});
 
-  const {data:admin,error}=await db
-    .from("admin_users")
-    .select("user_id,is_active,owner")
-    .eq("user_id",user.id)
-    .maybeSingle();
+/* CUSTOMER BOOKING */
+$("bookingForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!servicesLoaded){showMessage("bookingMessage","Please wait for services to load.");return;}
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError){showMessage("bookingMessage",authError.message);return;}
+ if(!user||user.user_metadata?.account_type!=="customer"){
+  showMessage("bookingMessage","Please login to your customer account before booking.");
+  $("customerDashboard").scrollIntoView({behavior:"smooth"});return;
+ }
+ const booking={
+  customer_name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),
+  service_id:$("serviceSelect").value,address:$("customerLocation").value.trim(),
+  description:$("customerDetails").value.trim()||null,status:"pending",customer_user_id:user.id
+ };
+ if(!booking.service_id){showMessage("bookingMessage","Please select a service.");return;}
+ const button=$("bookingButton");setButton(button,"Submitting...",true);
+ try{
+  const {data:saved,error}=await db.from("bookings").insert([booking]).select("id").single();
+  if(error)throw error;
+  showMessage("bookingMessage","SUCCESS! Your booking has been received. Booking ID: "+saved.id+". Status: Pending Admin Confirmation.");
+  $("bookingForm").reset();await loadMyBookings();
+ }catch(error){showMessage("bookingMessage","Booking failed: "+error.message);}
+ finally{setButton(button,"Submit Booking",false);}
+});
 
-  if(error){
-    throw new Error("Admin database error: "+error.message);
+/* RENTAL SEARCH */
+async function loadRentalProperties(){
+ const panel=$("rentalPropertyList");panel.textContent="Searching approved properties...";
+ try{
+  let query=db.from("rental_properties").select("id,owner_id,property_type,title,description,monthly_rent,city,area,address,contact_name,contact_phone,photos,amenities,status,created_at").eq("status","approved").order("created_at",{ascending:false});
+  const type=$("rentalSearchType").value,city=$("rentalSearchCity").value.trim(),maxRent=$("rentalMaxRent").value;
+  if(type)query=query.eq("property_type",type);
+  if(city)query=query.ilike("city","%"+city+"%");
+  if(maxRent){const amount=Number(maxRent);if(!Number.isFinite(amount)||amount<0)throw new Error("Enter a valid maximum rent.");query=query.lte("monthly_rent",amount);}
+  const {data,error}=await query;if(error)throw error;
+  panel.replaceChildren();
+  if(!data?.length){panel.textContent="No approved properties found. Try another location or rent range.";return;}
+  data.forEach(p=>{
+   const card=makeElement("div",null,"property-card");
+   card.append(makeElement("h3",p.title||"Rental Property"),makeElement("div",formatRent(p.monthly_rent),"property-price"),makeElement("p",(propertyTypeNames[p.property_type]||p.property_type)+" • "+(p.city||"")+" • "+(p.area||""),"property-meta"));
+   (p.photos||[]).forEach(url=>{const img=document.createElement("img");img.src=url;img.alt=p.title||"Rental property";img.loading="lazy";card.appendChild(img);});
+   if(p.description)card.appendChild(makeElement("p",p.description));
+   if(p.address)card.appendChild(makeElement("p","Address: "+p.address,"property-meta"));
+   (p.amenities||[]).forEach(x=>card.appendChild(makeElement("span",x,"amenity-label")));
+   card.append(makeElement("p","Owner: "+(p.contact_name||"Property Owner")),makeElement("p","Contact: "+(p.contact_phone||"Not provided")));
+   const link=document.createElement("a");link.href="tel:"+String(p.contact_phone||"").replace(/[^\d+]/g,"");link.textContent="Call Owner";
+   link.style.cssText="display:inline-block;padding:11px 16px;background:#287a45;color:white;border-radius:8px;text-decoration:none;margin-top:8px;";
+   if(!p.contact_phone)link.hidden=true;card.appendChild(link);panel.appendChild(card);
+  });
+ }catch(error){panel.textContent="Rental search error: "+error.message;}
+}
+$("searchRentalButton").addEventListener("click",loadRentalProperties);
+$("showAllRentalsButton").addEventListener("click",()=>{$("rentalSearchType").value="";$("rentalSearchCity").value="";$("rentalMaxRent").value="";loadRentalProperties();});
+
+/* RENTAL SUBMISSION */
+$("rentalPostForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("rentalSubmitButton");setButton(button,"Submitting Property...",true);
+ const uploaded=[];
+ try{
+  const {data:{user},error:ae}=await db.auth.getUser();if(ae)throw ae;if(!user)throw new Error("Please login before posting a property.");
+  const files=Array.from($("rentalPhotos").files||[]);
+  if(files.length>5)throw new Error("You can upload a maximum of 5 photos.");
+  for(const f of files){if(!f.type.startsWith("image/"))throw new Error("Only image files are allowed.");if(f.size>5*1024*1024)throw new Error("Each image must be 5 MB or smaller.");}
+  const photoUrls=[];
+  for(const f of files){
+   const path=user.id+"/"+crypto.randomUUID()+"-"+f.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+   const {error}=await db.storage.from("rental-photos").upload(path,f,{upsert:false,contentType:f.type});
+   if(error)throw error;uploaded.push(path);
+   const {data:urlData}=db.storage.from("rental-photos").getPublicUrl(path);photoUrls.push(urlData.publicUrl);
   }
+  const property={
+   owner_id:user.id,property_type:$("rentalType").value,title:$("rentalTitle").value.trim(),
+   description:$("rentalDescription").value.trim()||null,monthly_rent:Number($("rentalRent").value),
+   city:$("rentalCity").value.trim(),area:$("rentalArea").value.trim()||null,
+   address:$("rentalAddress").value.trim()||null,contact_name:$("rentalOwnerName").value.trim(),
+   contact_phone:$("rentalPhone").value.trim(),photos:photoUrls,
+   amenities:Array.from(document.querySelectorAll(".rentalAmenity:checked")).map(x=>x.value),status:"pending"
+  };
+  if(!property.title||!property.city||!property.contact_name||!property.contact_phone)throw new Error("Please complete all required fields.");
+  if(!Number.isFinite(property.monthly_rent)||property.monthly_rent<=0)throw new Error("Please enter a valid monthly rent.");
+  const {error}=await db.from("rental_properties").insert([property]);if(error)throw error;
+  showMessage("rentalMessage","SUCCESS! Your property has been submitted. It will appear publicly after Admin approval.");
+  $("rentalPostForm").reset();await loadRentalProperties();
+ }catch(error){
+  if(uploaded.length)await db.storage.from("rental-photos").remove(uploaded);
+  showMessage("rentalMessage","Property submission failed: "+error.message);
+ }finally{setButton(button,"Submit Property for Approval",false);}
+});
 
-  if(!admin){
-    throw new Error(
-      "Admin record not found. Email: "+user.email+
-      " | User ID: "+user.id
-    );
-  }
-
-  if(admin.is_active===false){
-    throw new Error("Admin account is inactive.");
-  }
-
-  return user;
+/* TECHNICIAN REGISTRATION */
+function getTechDetails(){return{
+ full_name:$("techName").value.trim(),phone:$("techPhone").value.trim(),
+ city:$("techCity").value.trim(),service_type:$("techService").value,
+ email:$("techEmail").value.trim(),password:$("techPassword").value
+};}
+$("technicianForm").addEventListener("submit",async e=>{
+ e.preventDefault();const d=getTechDetails(),button=$("techRegisterButton");
+ if(d.password.length<8){showMessage("techMessage","Password must be at least 8 characters.");return;}
+ setButton(button,"Creating Account...",true);
+ try{
+  const {data,error}=await db.auth.signUp({email:d.email,password:d.password,options:{data:{full_name:d.full_name,phone:d.phone,city:d.city,service_type:d.service_type,account_type:"technician"}}});
+  if(error)throw error;
+  if(data.session&&data.user)await saveTechnician(d,data.user.id);
+  else showMessage("techMessage","Account created! Verify your email, then login to complete your profile.");
+ }catch(error){showMessage("techMessage","Registration error: "+error.message);}
+ finally{setButton(button,"Create Provider Account",false);}
+});
+async function saveTechnician(d,userId){
+ const {error}=await db.from("technicians").insert([{user_id:userId,full_name:d.full_name,phone:d.phone,city:d.city,service_type:d.service_type,active:false}]);
+ if(error){showMessage("techMessage","Profile error: "+error.message);return;}
+ showMessage("techMessage","Registration successful! Waiting for Admin approval.");$("technicianForm").reset();
 }
 
-/* ADMIN LOGIN */
+/* TECHNICIAN LOGIN AND DASHBOARD */
+let currentTechnician=null;
+$("techLoginForm").addEventListener("submit",async e=>{
+ e.preventDefault();showMessage("techLoginMessage","Logging in...");
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$("techLoginEmail").value.trim(),password:$("techLoginPassword").value});
+  if(error)throw error;
+  if(data.user.user_metadata?.account_type!=="technician"){await db.auth.signOut();throw new Error("This account is not registered as a technician.");}
+  await showTechnicianDashboard(data.user);
+ }catch(error){showMessage("techLoginMessage","Login error: "+error.message);}
+});
+async function showTechnicianDashboard(user){
+ const {data,error}=await db.from("technicians").select("*").eq("user_id",user.id).maybeSingle();
+ if(error){showMessage("techLoginMessage","Technician profile error: "+error.message);return;}
+ if(!data){showMessage("techLoginMessage","Technician profile not found. Please contact Admin.");return;}
+ currentTechnician=data;
+ $("technicianDashboard").classList.remove("hidden");
+ const profile=$("technicianProfile");profile.replaceChildren();
+ [["Name",data.full_name],["Phone",data.phone],["City",data.city],["Service",data.service_type],["Approval",data.active?"Approved":"Pending Admin Approval"]].forEach(([k,v])=>profile.appendChild(makeElement("p",k+": "+(v??""))));
+ if(data.active)await loadTechnicianJobs();
+ else $("technicianJobs").textContent="Your provider application is waiting for Admin approval.";
+ showMessage("techLoginMessage","Login successful.");
+}
+async function loadTechnicianJobs(){
+ const panel=$("technicianJobs");panel.textContent="Loading assigned bookings...";
+ try{
+  if(!currentTechnician?.active)throw new Error("Your provider account is not approved yet.");
+  const {data,error}=await db.from("bookings").select("*")
+   .eq("assigned_technician_id",currentTechnician.id)
+   .order("created_at",{ascending:false});
+  if(error)throw error;
+  panel.replaceChildren();
+  if(!data?.length){panel.textContent="No bookings assigned to you yet.";return;}
+  const serviceIds=[...new Set(data.map(x=>x.service_id).filter(Boolean))],names={};
+  if(serviceIds.length){
+   const {data:services,error:se}=await db.from("services").select("id,name").in("id",serviceIds);
+   if(se)throw se;(services||[]).forEach(s=>names[s.id]=s.name);
+  }
+  data.forEach(b=>{
+   const card=makeElement("div",null,"admin-card");
+   card.append(makeElement("h3",names[b.service_id]||"Assigned Service"),makeElement("span",statusNames[b.status]||b.status,"status-pill"));
+   [
+    "Booking ID: "+b.id,"Customer: "+(b.customer_name||""),"Phone: "+(b.phone||""),
+    "Location: "+(b.address||""),"Description: "+(b.description||""),
+    "Booking Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")
+   ].forEach(v=>card.appendChild(makeElement("p",v)));
+   const allowed={
+    confirmed:[["on_the_way","On the Way"]],
+    on_the_way:[["arrived","Arrived"]],
+    arrived:[["work_started","Work Started"]],
+    work_started:[["completed","Completed"]]
+   };
+   const next=allowed[b.status]||[];
+   if(next.length){
+    const btn=makeElement("button",next[0][1],"green");
+    btn.addEventListener("click",()=>updateTechnicianBookingStatus(b.id,next[0][0]));
+    card.appendChild(btn);
+   }else if(b.status==="completed")card.appendChild(makeElement("p","This job is completed."));
+   else card.appendChild(makeElement("p","Waiting for Admin confirmation or assignment."));
+   panel.appendChild(card);
+  });
+ }catch(error){panel.textContent="Assigned booking error: "+error.message;}
+}
+async function updateTechnicianBookingStatus(bookingId,newStatus){
+ if(!currentTechnician?.id)return;
+ const label=statusNames[newStatus]||newStatus;
+ if(!confirm("Update this booking to "+label+"?"))return;
+ try{
+  const {data,error}=await db.from("bookings")
+   .update({status:newStatus})
+   .eq("id",bookingId)
+   .eq("assigned_technician_id",currentTechnician.id)
+   .select("id");
+  if(error)throw error;
+  if(!data?.length)throw new Error("No booking updated. Check assignment and database permissions.");
+  alert("Booking status updated: "+label);
+  await loadTechnicianJobs();
+ }catch(error){alert("Status update failed: "+error.message);}
+}
+$("refreshTechBookings").addEventListener("click",loadTechnicianJobs);
+$("techLogoutButton").addEventListener("click",async()=>{
+ await db.auth.signOut();currentTechnician=null;
+ $("technicianDashboard").classList.add("hidden");showMessage("techLoginMessage","Logged out.");
+});
 
+/* ADMIN AUTHENTICATION */
+async function checkAdmin(){
+ const {data:{user},error:authError}=await db.auth.getUser();
+ if(authError||!user)throw new Error("Login session missing. Please login again.");
+ const {data:admin,error}=await db.from("admin_users").select("user_id,is_active,owner").eq("user_id",user.id).maybeSingle();
+ if(error)throw new Error("Admin database error: "+error.message);
+ if(!admin)throw new Error("Admin record not found. Email: "+user.email+" | User ID: "+user.id);
+ if(admin.is_active===false)throw new Error("Admin account is inactive.");
+ return user;
+}
 $("adminLoginForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-showMessage("loginMessage","Logging in...");
-
-try{
-const {data,error}=await db.auth.signInWithPassword({
-email:$("adminEmail").value.trim(),
-password:$("adminPassword").value
+ e.preventDefault();showMessage("loginMessage","Logging in...");
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+  if(error)throw error;
+  const {data:admin,error:ae}=await db.from("admin_users").select("user_id,owner,is_active").eq("user_id",data.user.id).maybeSingle();
+  if(ae)throw ae;
+  if(!admin){await db.auth.signOut();throw new Error("Admin access denied.");}
+  if(admin.is_active===false){await db.auth.signOut();throw new Error("Admin account is inactive.");}
+  $("adminPanel").classList.remove("hidden");$("adminLogin").classList.add("hidden");
+  $("ownerStaffPanel").classList.toggle("hidden",admin.owner!==true);
+  showMessage("loginMessage","Admin login successful.");
+  await loadAdminBookings();await loadAdminTechnicians();await loadAdminRentals();
+ }catch(error){showMessage("loginMessage",error.message);}
 });
 
-if(error)throw error;
-
-const {data:admin,error:adminError}=await db.from("admin_users")
-.select("user_id,owner,is_active")
-.eq("user_id",data.user.id)
-.maybeSingle();
-
-if(adminError)throw adminError;
-
-if(!admin){
-await db.auth.signOut();
-throw new Error("Admin access denied.");
-}
-
-if(admin.is_active===false){
-await db.auth.signOut();
-throw new Error("Admin account is inactive.");
-}
-
-$("adminPanel").classList.remove("hidden");
-$("adminLogin").classList.add("hidden");
-
-$("ownerStaffPanel").classList.toggle(
-"hidden",
-admin.owner!==true
-);
-
-showMessage("loginMessage","Admin login successful.");
-
-await loadAdminBookings();
-await loadAdminTechnicians();
-await loadAdminRentals();
-
-}catch(error){
-showMessage("loginMessage",error.message);
-}
-});
-
-/* =========================================
-   ADMIN BOOKINGS
-========================================= */
-
+/* ADMIN BOOKINGS AND TECHNICIAN ASSIGNMENT */
 window.loadAdminBookings=async function(){
-const panel=$("adminBookings");
-panel.textContent="Loading bookings...";
+ const panel=$("adminBookings");panel.textContent="Loading bookings...";
+ try{
+  await checkAdmin();
+  const {data,error}=await db.from("bookings").select("*").neq("status","rejected").order("created_at",{ascending:false});
+  if(error)throw error;
+  if(!data?.length){panel.textContent="No active bookings yet.";return;}
+  const serviceIds=[...new Set(data.map(b=>b.service_id).filter(Boolean))],names={};
+  if(serviceIds.length){
+   const {data:services,error:se}=await db.from("services").select("id,name").in("id",serviceIds);
+   if(se)throw se;(services||[]).forEach(s=>names[s.id]=s.name);
+  }
+  const {data:techs,error:te}=await db.from("technicians").select("id,full_name,service_type,active").eq("active",true);
+  if(te)throw te;
+  panel.replaceChildren();
+  data.forEach(b=>{
+   const serviceName=names[b.service_id]||"";
+   const card=makeElement("div",null,"admin-card");
+   card.append(makeElement("h3",b.customer_name||"Customer"),makeElement("span",statusNames[b.status]||b.status,"status-pill"));
+   [
+    "Booking ID: "+b.id,"Phone: "+(b.phone||""),"Address: "+(b.address||""),
+    "Service: "+serviceName,"Description: "+(b.description||""),
+    "Date: "+(b.created_at?new Date(b.created_at).toLocaleString():""),
+    "Assigned Technician ID: "+(b.assigned_technician_id||"Not assigned"),
+    "Assigned At: "+(b.assigned_at?new Date(b.assigned_at).toLocaleString():"Not assigned")
+   ].forEach(v=>card.appendChild(makeElement("p",v)));
+   if(b.status==="pending"){
+    const confirmBtn=makeElement("button","Confirm Booking","green");
+    confirmBtn.addEventListener("click",()=>updateBookingStatus(b.id,"confirmed"));
+    card.appendChild(confirmBtn);
+   }
+   if(b.status==="confirmed"){
+    const matching=(techs||[]).filter(t=>(t.service_type||"").trim().toLowerCase()===serviceName.trim().toLowerCase());
+    if(matching.length){
+     const select=document.createElement("select");
+     select.appendChild(new Option("Choose Approved "+serviceName+" Technician",""));
+     matching.forEach(t=>select.appendChild(new Option(t.full_name+" — "+t.service_type,t.id)));
+     if(b.assigned_technician_id)select.value=b.assigned_technician_id;
+     const assignBtn=makeElement("button",b.assigned_technician_id?"Reassign Technician":"Assign Technician","green");
+     assignBtn.addEventListener("click",()=>assignTechnicianToBooking(b.id,select.value));
+     card.append(select,assignBtn);
+    }else card.appendChild(makeElement("p","No approved technician found for "+serviceName+"."));
+    const rejectBtn=makeElement("button","Reject Booking","red");
+    rejectBtn.addEventListener("click",()=>updateBookingStatus(b.id,"rejected"));
+    card.appendChild(rejectBtn);
+   }
+   if(["on_the_way","arrived","work_started","completed"].includes(b.status)){
+    card.appendChild(makeElement("p","Technician has started the assigned job. Current status: "+(statusNames[b.status]||b.status)));
+   }
+   panel.appendChild(card);
+  });
+ }catch(error){panel.textContent="Booking loading error: "+error.message;}
+};
 
-try{
-await checkAdmin();
-
-const {data,error}=await db.from("bookings")
-.select("*")
-.neq("status","rejected")
-.order("created_at",{ascending:false});
-
-if(error)throw error;
-
-if(!data||!data.length){
-panel.textContent="No bookings yet.";
-return;
-}
-
-const ids=[...new Set(data.map(b=>b.service_id).filter(Boolean))];
-const names={};
-
-if(ids.length){
-const {data:services,error:serviceError}=await db
-.from("services")
-.select("id,name")
-.in("id",ids);
-
-if(serviceError)throw serviceError;
-
-(services||[]).forEach(s=>names[s.id]=s.name);
-}
-
-panel.replaceChildren();
-
-data.forEach(b=>{
-const card=makeElement("div",null,"admin-card");
-
-card.appendChild(makeElement("h3",b.customer_name||"Customer"));
-
-[
-"Booking ID: "+b.id,
-"Phone: "+(b.phone||""),
-"Address: "+(b.address||""),
-"Service: "+(names[b.service_id]||b.service_id||""),
-"Description: "+(b.description||""),
-"Status: "+(b.status||"pending"),
-"Date: "+(b.created_at?new Date(b.created_at).toLocaleString():"")
-].forEach(v=>{
-card.appendChild(makeElement("p",v));
-});
-
-const confirmButton=makeElement("button","Confirm");
-confirmButton.className="green";
-confirmButton.disabled=b.status==="confirmed";
-
-confirmButton.addEventListener("click",()=>{
-updateBookingStatus(b.id,"confirmed");
-});
-
-const rejectButton=makeElement("button","Reject");
-rejectButton.className="red";
-
-rejectButton.addEventListener("click",()=>{
-updateBookingStatus(b.id,"rejected");
-});
-
-card.append(confirmButton,rejectButton);
-panel.appendChild(card);
-});
-
-}catch(error){
-panel.textContent=error.message;
-}
+window.assignTechnicianToBooking=async function(bookingId,technicianId){
+ if(!technicianId){alert("Please choose an approved technician.");return;}
+ if(!confirm("Assign this technician to the booking?"))return;
+ try{
+  await checkAdmin();
+  const {data:tech,error:te}=await db.from("technicians").select("id,full_name,service_type,active").eq("id",technicianId).maybeSingle();
+  if(te)throw te;if(!tech||tech.active!==true)throw new Error("Technician is not approved or active.");
+  const {data:booking,error:be}=await db.from("bookings").select("id,status,service_id").eq("id",bookingId).single();
+  if(be)throw be;if(booking.status!=="confirmed")throw new Error("Only confirmed bookings can be assigned.");
+  const {data:service,error:se}=await db.from("services").select("name").eq("id",booking.service_id).single();
+  if(se)throw se;
+  if((tech.service_type||"").trim().toLowerCase()!==service.name.trim().toLowerCase())throw new Error("Technician service does not match this booking.");
+  const {data:{user}}=await db.auth.getUser();
+  const {data,error}=await db.from("bookings").update({
+   assigned_technician_id:tech.id,assigned_at:new Date().toISOString(),assigned_by:user.id
+  }).eq("id",bookingId).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("Assignment was not saved. Check Admin update permissions.");
+  alert("Technician assigned successfully: "+tech.full_name);
+  await loadAdminBookings();
+ }catch(error){alert("Assignment failed: "+error.message);}
 };
 
 window.updateBookingStatus=async function(id,status){
-let updates={status};
-
-if(status==="rejected"){
-const reason=prompt("Enter the reason for rejecting this booking:");
-
-if(reason===null)return;
-
-if(!reason.trim()){
-alert("Rejection reason is required.");
-return;
-}
-
-updates.rejection_reason=reason.trim();
-updates.rejected_at=new Date().toISOString();
-}
-
-if(!confirm("Change booking status to "+status+"?"))return;
-
-try{
-await checkAdmin();
-
-const {data,error}=await db.from("bookings")
-.update(updates)
-.eq("id",id)
-.select("id");
-
-if(error)throw error;
-
-if(!data||!data.length){
-throw new Error("No booking updated. Check database permissions.");
-}
-
-alert("Booking "+status+" successfully!");
-
-await loadAdminBookings();
-
-}catch(error){
-alert("Update failed: "+error.message);
-await loadAdminBookings();
-}
+ const updates={status};
+ if(status==="rejected"){
+  const reason=prompt("Enter the reason for rejecting this booking:");
+  if(reason===null)return;
+  if(!reason.trim()){alert("Rejection reason is required.");return;}
+  updates.rejection_reason=reason.trim();updates.rejected_at=new Date().toISOString();
+ }
+ if(!confirm("Change booking status to "+status+"?"))return;
+ try{
+  await checkAdmin();
+  const {data,error}=await db.from("bookings").update(updates).eq("id",id).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("No booking updated. Check database permissions.");
+  alert("Booking "+status+" successfully!");await loadAdminBookings();
+ }catch(error){alert("Update failed: "+error.message);await loadAdminBookings();}
 };
 
-/* =========================================
-   ADMIN TECHNICIANS
-========================================= */
-
+/* ADMIN TECHNICIANS */
 window.loadAdminTechnicians=async function(){
-const panel=$("technicianList");
-panel.textContent="Loading technicians...";
-
-try{
-await checkAdmin();
-
-const {data,error}=await db.from("technicians")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error)throw error;
-
-if(!data||!data.length){
-panel.textContent="No technician requests yet.";
-return;
-}
-
-panel.replaceChildren();
-
-data.forEach(tech=>{
-const card=makeElement("div",null,"request-card");
-
-card.appendChild(makeElement("h3",tech.full_name||"Technician"));
-
-[
-"Phone: "+(tech.phone||""),
-"City: "+(tech.city||""),
-"Service: "+(tech.service_type||""),
-"Status: "+(tech.active?"Approved":"Pending")
-].forEach(v=>{
-card.appendChild(makeElement("p",v));
-});
-
-const button=makeElement(
-"button",
-tech.active?"Already Approved":"Approve Provider"
-);
-
-button.className="green";
-button.disabled=!!tech.active;
-
-button.addEventListener("click",()=>{
-approveTechnician(tech.id);
-});
-
-card.appendChild(button);
-panel.appendChild(card);
-});
-
-}catch(error){
-panel.textContent=error.message;
-}
+ const panel=$("technicianList");panel.textContent="Loading technicians...";
+ try{
+  await checkAdmin();
+  const {data,error}=await db.from("technicians").select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  if(!data?.length){panel.textContent="No technician requests yet.";return;}
+  panel.replaceChildren();
+  data.forEach(tech=>{
+   const card=makeElement("div",null,"request-card");
+   card.appendChild(makeElement("h3",tech.full_name||"Technician"));
+   ["Phone: "+(tech.phone||""),"City: "+(tech.city||""),"Service: "+(tech.service_type||""),"Status: "+(tech.active?"Approved":"Pending")].forEach(v=>card.appendChild(makeElement("p",v)));
+   const button=makeElement("button",tech.active?"Already Approved":"Approve Provider","green");
+   button.disabled=!!tech.active;button.addEventListener("click",()=>approveTechnician(tech.id));
+   card.appendChild(button);panel.appendChild(card);
+  });
+ }catch(error){panel.textContent=error.message;}
 };
-
 window.approveTechnician=async function(id){
-if(!confirm("Approve this technician?"))return;
-
-try{
-await checkAdmin();
-
-const {data,error}=await db.from("technicians")
-.update({active:true})
-.eq("id",id)
-.select("id");
-
-if(error)throw error;
-
-if(!data||!data.length){
-throw new Error("Technician was not updated. Check RLS.");
-}
-
-alert("Technician approved successfully!");
-
-await loadAdminTechnicians();
-
-}catch(error){
-alert("Approval failed: "+error.message);
-}
+ if(!confirm("Approve this technician?"))return;
+ try{
+  await checkAdmin();
+  const {data,error}=await db.from("technicians").update({active:true}).eq("id",id).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("Technician was not updated. Check RLS.");
+  alert("Technician approved successfully!");await loadAdminTechnicians();
+ }catch(error){alert("Approval failed: "+error.message);}
 };
 
-/* =========================================
-   ADMIN RENTALS
-========================================= */
-
+/* ADMIN RENTALS */
 window.loadAdminRentals=async function(){
-const panel=$("adminRentalList");
-panel.textContent="Loading rental properties...";
-
-try{
-await checkAdmin();
-
-const {data,error}=await db.from("rental_properties")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error)throw error;
-
-if(!data||!data.length){
-panel.textContent="No rental property requests yet.";
-return;
-}
-
-panel.replaceChildren();
-
-data.forEach(property=>{
-const card=makeElement("div",null,"request-card");
-
-card.appendChild(makeElement("h3",property.title||"Rental Property"));
-
-[
-"Type: "+(propertyTypeNames[property.property_type]||property.property_type),
-"Rent: "+formatRent(property.monthly_rent),
-"City: "+(property.city||""),
-"Area: "+(property.area||""),
-"Address: "+(property.address||""),
-"Owner: "+(property.contact_name||""),
-"Phone: "+(property.contact_phone||""),
-"Description: "+(property.description||""),
-"Status: "+(property.status||"pending")
-].forEach(v=>{
-card.appendChild(makeElement("p",v));
-});
-
-(property.photos||[]).forEach(url=>{
-const img=document.createElement("img");
-img.src=url;
-img.alt="Rental property";
-img.loading="lazy";
-img.style.width="100%";
-img.style.maxHeight="180px";
-img.style.objectFit="cover";
-card.appendChild(img);
-});
-
-const approveButton=makeElement("button","Approve Property");
-approveButton.className="green";
-approveButton.disabled=property.status==="approved";
-
-approveButton.addEventListener("click",()=>{
-updateRentalStatus(property.id,"approved");
-});
-
-const rejectButton=makeElement("button","Reject Property");
-rejectButton.className="red";
-rejectButton.disabled=property.status==="rejected";
-
-rejectButton.addEventListener("click",()=>{
-updateRentalStatus(property.id,"rejected");
-});
-
-card.append(approveButton,rejectButton);
-panel.appendChild(card);
-});
-
-}catch(error){
-panel.textContent="Rental admin error: "+error.message;
-}
+ const panel=$("adminRentalList");panel.textContent="Loading rental properties...";
+ try{
+  await checkAdmin();
+  const {data,error}=await db.from("rental_properties").select("*").order("created_at",{ascending:false});
+  if(error)throw error;if(!data?.length){panel.textContent="No rental property requests yet.";return;}
+  panel.replaceChildren();
+  data.forEach(p=>{
+   const card=makeElement("div",null,"request-card");
+   card.appendChild(makeElement("h3",p.title||"Rental Property"));
+   ["Type: "+(propertyTypeNames[p.property_type]||p.property_type),"Rent: "+formatRent(p.monthly_rent),"City: "+(p.city||""),"Area: "+(p.area||""),"Address: "+(p.address||""),"Owner: "+(p.contact_name||""),"Phone: "+(p.contact_phone||""),"Description: "+(p.description||""),"Status: "+(p.status||"pending")].forEach(v=>card.appendChild(makeElement("p",v)));
+   (p.photos||[]).forEach(url=>{const img=document.createElement("img");img.src=url;img.alt="Rental property";img.loading="lazy";img.style.width="100%";img.style.maxHeight="180px";img.style.objectFit="cover";card.appendChild(img);});
+   const a=makeElement("button","Approve Property","green");a.disabled=p.status==="approved";a.addEventListener("click",()=>updateRentalStatus(p.id,"approved"));
+   const r=makeElement("button","Reject Property","red");r.disabled=p.status==="rejected";r.addEventListener("click",()=>updateRentalStatus(p.id,"rejected"));
+   card.append(a,r);panel.appendChild(card);
+  });
+ }catch(error){panel.textContent="Rental admin error: "+error.message;}
 };
-
 window.updateRentalStatus=async function(id,status){
-if(!confirm("Change property status to "+status+"?"))return;
-
-try{
-await checkAdmin();
-
-const {data,error}=await db.from("rental_properties")
-.update({status})
-.eq("id",id)
-.select("id");
-
-if(error)throw error;
-
-if(!data||!data.length){
-throw new Error("Property was not updated. Check permissions.");
-}
-
-alert("Property "+status+" successfully!");
-
-await loadAdminRentals();
-await loadRentalProperties();
-
-}catch(error){
-alert("Rental update failed: "+error.message);
-}
+ if(!confirm("Change property status to "+status+"?"))return;
+ try{
+  await checkAdmin();
+  const {data,error}=await db.from("rental_properties").update({status}).eq("id",id).select("id");
+  if(error)throw error;if(!data?.length)throw new Error("Property was not updated. Check permissions.");
+  alert("Property "+status+" successfully!");await loadAdminRentals();await loadRentalProperties();
+ }catch(error){alert("Rental update failed: "+error.message);}
 };
 
-/* =========================================
-   OWNER STAFF LIST
-========================================= */
-
+/* OWNER STAFF LIST */
 async function loadStaffMembers(){
-const panel=$("staffMembersList");
-const button=$("loadStaffMembersButton");
-
-panel.textContent="Loading staff members...";
-setButton(button,"Loading Staff...",true);
-
-try{
-const {data:{user},error:authError}=await db.auth.getUser();
-
-if(authError)throw authError;
-if(!user)throw new Error("Please login first.");
-
-const {data:owner,error:ownerError}=await db.from("admin_users")
-.select("owner")
-.eq("user_id",user.id)
-.maybeSingle();
-
-if(ownerError)throw ownerError;
-if(!owner||owner.owner!==true){
-throw new Error("Owner permission required.");
+ const panel=$("staffMembersList"),button=$("loadStaffMembersButton");
+ panel.textContent="Loading staff members...";setButton(button,"Loading Staff...",true);
+ try{
+  const {data:{user},error:ae}=await db.auth.getUser();if(ae)throw ae;if(!user)throw new Error("Please login first.");
+  const {data:owner,error:oe}=await db.from("admin_users").select("owner").eq("user_id",user.id).maybeSingle();
+  if(oe)throw oe;if(!owner||owner.owner!==true)throw new Error("Owner permission required.");
+  const {data,error}=await db.functions.invoke("manage-staff",{body:{action:"list"}});
+  if(error)throw error;if(data?.error)throw new Error(data.error);
+  let result=data;if(typeof data==="string")result=JSON.parse(data);
+  if(!result||!Array.isArray(result.staff))throw new Error("Unexpected staff response.");
+  if(!result.staff.length){panel.textContent="No staff members added yet.";return;}
+  panel.replaceChildren();
+  result.staff.forEach(s=>{
+   const card=makeElement("div",null,"admin-card");
+   card.appendChild(makeElement("h3",s.full_name||"Staff Member"));
+   ["Email: "+(s.email||"Not provided"),"Role: "+(s.role||"Custom Staff"),"Status: "+(s.active?"Active":"Suspended"),"Created: "+(s.created_at?new Date(s.created_at).toLocaleString():"Not available")].forEach(v=>card.appendChild(makeElement("p",v)));
+   panel.appendChild(card);
+  });
+ }catch(error){panel.textContent="Staff loading error: "+error.message;}
+ finally{setButton(button,"Load Staff Members",false);}
 }
-
-const {data,error}=await db.functions.invoke(
-"manage-staff",
-{body:{action:"list"}}
-);
-
-if(error)throw error;
-if(data?.error)throw new Error(data.error);
-
-let result=data;
-
-if(typeof data==="string"){
-result=JSON.parse(data);
-}
-
-if(!result||!Array.isArray(result.staff)){
-throw new Error("Unexpected staff response.");
-}
-
-if(!result.staff.length){
-panel.textContent="No staff members added yet.";
-return;
-}
-
-panel.replaceChildren();
-
-result.staff.forEach(staff=>{
-const card=makeElement("div",null,"admin-card");
-
-card.appendChild(makeElement("h3",staff.full_name||"Staff Member"));
-
-[
-"Email: "+(staff.email||"Not provided"),
-"Role: "+(staff.role||"Custom Staff"),
-"Status: "+(staff.active?"Active":"Suspended"),
-"Created: "+(staff.created_at?new Date(staff.created_at).toLocaleString():"Not available")
-].forEach(value=>{
-card.appendChild(makeElement("p",value));
-});
-
-panel.appendChild(card);
-});
-
-}catch(error){
-panel.textContent="Staff loading error: "+error.message;
-}finally{
-setButton(button,"Load Staff Members",false);
-}
-}
-
 $("loadStaffMembersButton").addEventListener("click",loadStaffMembers);
 
 /* ADMIN LOGOUT */
-
 $("adminLogoutButton").addEventListener("click",async()=>{
-const {error}=await db.auth.signOut();
-
-if(error){
-alert(error.message);
-return;
-}
-
-$("adminPanel").classList.add("hidden");
-$("adminLogin").classList.remove("hidden");
-$("ownerStaffPanel").classList.add("hidden");
-
-showMessage("loginMessage","Logged out successfully.");
+ const {error}=await db.auth.signOut();if(error){alert(error.message);return;}
+ $("adminPanel").classList.add("hidden");$("adminLogin").classList.remove("hidden");$("ownerStaffPanel").classList.add("hidden");
+ showMessage("loginMessage","Logged out successfully.");
 });
 
-/* =========================================
-   PASSWORD RECOVERY
-========================================= */
-
+/* PASSWORD RECOVERY */
 async function showPasswordRecovery(){
-$("customerAuthBox").classList.add("hidden");
-$("resetPasswordBox").classList.remove("hidden");
-
-$("resetPasswordBox").scrollIntoView({
-behavior:"smooth"
-});
+ $("customerAuthBox").classList.add("hidden");$("resetPasswordBox").classList.remove("hidden");
+ $("resetPasswordBox").scrollIntoView({behavior:"smooth"});
 }
-
-db.auth.onAuthStateChange((event)=>{
-if(event==="PASSWORD_RECOVERY"){
-showPasswordRecovery();
-}
-});
-
-if(window.location.hash.includes("type=recovery")){
-showPasswordRecovery();
-}
+db.auth.onAuthStateChange(event=>{if(event==="PASSWORD_RECOVERY")showPasswordRecovery();});
+if(window.location.hash.includes("type=recovery"))showPasswordRecovery();
 
 $("resetPasswordForm").addEventListener("submit",async e=>{
-e.preventDefault();
-
-const password=$("newPassword").value;
-const button=$("updatePasswordButton");
-
-if(password.length<8){
-showMessage("resetMessage","Password must be at least 8 characters.");
-return;
-}
-
-setButton(button,"Updating Password...",true);
-
-try{
-const {data:{user},error:userError}=await db.auth.getUser();
-
-if(userError)throw userError;
-
-if(!user){
-throw new Error("Your reset session is missing. Open the latest reset link from your email.");
-}
-
-const {error}=await db.auth.updateUser({password});
-
-if(error)throw error;
-
-showMessage(
-"resetMessage",
-"SUCCESS! Your password has been updated. You can now login using your new password."
-);
-
-$("resetPasswordForm").reset();
-
-}catch(error){
-showMessage("resetMessage","Password update error: "+error.message);
-}finally{
-setButton(button,"Update Password",false);
-}
+ e.preventDefault();const password=$("newPassword").value,button=$("updatePasswordButton");
+ if(password.length<8){showMessage("resetMessage","Password must be at least 8 characters.");return;}
+ setButton(button,"Updating Password...",true);
+ try{
+  const {data:{user},error:ue}=await db.auth.getUser();if(ue)throw ue;
+  if(!user)throw new Error("Your reset session is missing. Open the latest reset link from your email.");
+  const {error}=await db.auth.updateUser({password});if(error)throw error;
+  showMessage("resetMessage","SUCCESS! Your password has been updated. You can now login using your new password.");
+  $("resetPasswordForm").reset();
+ }catch(error){showMessage("resetMessage","Password update error: "+error.message);}
+ finally{setButton(button,"Update Password",false);}
 });
 
-/* =========================================
-   INITIALIZE WEBSITE
-========================================= */
-
+/* INITIALIZE */
 loadServices();
 loadRentalProperties();
 restoreCustomerSession();
-
 </script>
 </body>
 </html>
