@@ -825,8 +825,22 @@ if(!owner||owner.owner!==true)throw new Error("Owner permission required.");
 const {data,error}=await db.functions.invoke("manage-staff",{body:{action:"list"}});
 if(error)throw error;
 if(data?.error)throw new Error(data.error);
-if(!data||!Array.isArray(data.staff))throw new Error("Unexpected response from staff service.");
-if(!data.staff.length){panel.textContent="No staff members added yet.";return;}
+if(!if(typeof data === "string"){
+  try{
+    data = JSON.parse(data);
+  }catch(e){
+    throw new Error("Invalid response: "+data);
+  }
+}
+
+if(!data || !Array.isArray(data.staff)){
+  throw new Error("Unexpected response: "+JSON.stringify(data));
+}
+
+if(!data.staff.length){
+  panel.textContent="No staff members added yet.";
+  return;
+}
 panel.replaceChildren();
 data.staff.forEach(staff=>{
 const card=makeElement("div",null,"admin-card");
