@@ -457,32 +457,55 @@ button.green {
 <section class="card" id="customerDashboard">
 <h2>👤 Customer Account</h2>
 <p class="small">Login or create an account to manage your bookings.</p>
+
 <div id="customerAuthBox">
-<details class="expand-panel">
-<summary>Create Customer Account</summary>
-<div class="details-content">
-<form id="customerRegisterForm">
-<input id="customerRegName" placeholder="Full Name" required>
-<input id="customerRegEmail" type="email" placeholder="Email Address" required>
-<input id="customerRegPassword" type="password" minlength="8" placeholder="Create Password (minimum 8 characters)" required>
-<button class="full green" type="submit">Create Account</button>
-</form>
+
+  <div class="rw-auth-tabs">
+    <button type="button" class="rw-auth-tab active" onclick="rwCustomerTab('login')">
+      Login
+    </button>
+    <button type="button" class="rw-auth-tab" onclick="rwCustomerTab('register')">
+      Create Account
+    </button>
+  </div>
+
+  <div id="rwCustomerLoginPanel">
+    <div class="rw-auth-heading">
+      <span>👋</span>
+      <h3>Welcome Back!</h3>
+      <p>Login to manage your RIGHT WAY bookings.</p>
+    </div>
+
+    <form id="customerLoginForm">
+      <input id="customerLoginEmail" type="email" placeholder="Email Address" required>
+      <input id="customerLoginPassword" type="password" placeholder="Password" required>
+      <button class="full" type="submit">Login to My Account →</button>
+    </form>
+
+    <button class="full gray" type="button" id="forgotPasswordButton">
+      Forgot Password?
+    </button>
+    <p class="small">Enter your registered email above, then tap Forgot Password.</p>
+  </div>
+
+  <div id="rwCustomerRegisterPanel" class="hidden">
+    <div class="rw-auth-heading">
+      <span>✨</span>
+      <h3>Create Your Account</h3>
+      <p>Join RIGHT WAY and book trusted home services.</p>
+    </div>
+
+    <form id="customerRegisterForm">
+      <input id="customerRegName" placeholder="Full Name" required>
+      <input id="customerRegEmail" type="email" placeholder="Email Address" required>
+      <input id="customerRegPassword" type="password" minlength="8" placeholder="Create Password (minimum 8 characters)" required>
+      <button class="full green" type="submit">Create Account →</button>
+    </form>
+  </div>
+
+  <p id="customerAuthMessage" class="message" role="status"></p>
 </div>
-</details>
-<details class="expand-panel" open>
-<summary>Customer Login</summary>
-<div class="details-content">
-<form id="customerLoginForm">
-<input id="customerLoginEmail" type="email" placeholder="Email Address" required>
-<input id="customerLoginPassword" type="password" placeholder="Password" required>
-<button class="full" type="submit">Login to My Account</button>
-</form>
-<button class="full gray" type="button" id="forgotPasswordButton">Forgot Password?</button>
-<p class="small">Enter your registered email above, then tap Forgot Password.</p>
-</div>
-</details>
-<p id="customerAuthMessage" class="message" role="status"></p>
-</div>
+
 <div id="customerBookingsBox" class="hidden">
 <h3>My Account</h3><div id="customerAccountInfo" class="account-info"></div>
 <h3>My Bookings & Progress</h3>
