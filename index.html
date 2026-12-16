@@ -695,6 +695,26 @@ button.green {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+function rwCustomerTab(tab) {
+  const loginPanel = document.getElementById("rwCustomerLoginPanel");
+  const registerPanel = document.getElementById("rwCustomerRegisterPanel");
+  const tabs = document.querySelectorAll(".rw-auth-tab");
+
+  if (!loginPanel || !registerPanel) return;
+
+  loginPanel.classList.toggle("hidden", tab !== "login");
+  registerPanel.classList.toggle("hidden", tab !== "register");
+
+  tabs.forEach((button, index) => {
+    button.classList.toggle(
+      "active",
+      (tab === "login" && index === 0) ||
+      (tab === "register" && index === 1)
+    );
+  });
+}
+
 <script>
 "use strict";
 
