@@ -115,6 +115,164 @@ h2{font-size:21px}
 .rw-benefits{grid-template-columns:repeat(2,1fr)}
 .rw-footer{grid-template-columns:repeat(2,1fr);padding:25px 18px}
 }
+
+/* RIGHT WAY PREMIUM GOLD DESIGN */
+:root {
+  --navy: #102b46;
+  --blue: #1769aa;
+  --orange: #d4a640;
+  --gold: #d4a640;
+  --light: #f7f8fa;
+  --text: #172b40;
+  --muted: #68798c;
+  --border: #e6e0d2;
+}
+
+body {
+  background: #f5f6f8;
+  font-family: Arial, sans-serif;
+}
+
+.rw-header {
+  background: #102b46;
+  color: white;
+  padding: 16px 4%;
+  box-shadow: 0 5px 20px #102b4630;
+}
+
+.rw-brand,
+.rw-brand small {
+  color: white;
+}
+
+.rw-brand span {
+  color: #e2bd62;
+}
+
+.rw-header nav a {
+  color: white;
+  border-radius: 25px;
+  transition: .2s;
+}
+
+.rw-header nav a:hover {
+  background: #d4a640;
+  color: #102b46;
+}
+
+.rw-hero {
+  background: linear-gradient(
+    120deg,
+    #071a2d,
+    #102b46 65%,
+    #254766
+  );
+  padding: 65px 6%;
+}
+
+.rw-hero h2 span {
+  color: #e2bd62;
+}
+
+.rw-hero-actions a {
+  background: #d4a640;
+  color: #102b46;
+}
+
+.rw-hero-actions a.alt {
+  background: white;
+  color: #102b46;
+}
+
+.card,
+.rw-step,
+.service,
+.property-card {
+  border-radius: 20px;
+  border: 1px solid #e8e0ce;
+  box-shadow: 0 8px 25px #102b4610;
+}
+
+.service {
+  background: white;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.service:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #102b4620;
+}
+
+.service b {
+  color: #b78a2d;
+}
+
+button {
+  background: linear-gradient(135deg, #102b46, #254766);
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+button.green {
+  background: linear-gradient(135deg, #b78a2d, #e2bd62);
+  color: #102b46;
+}
+
+.property-price {
+  color: #a77b20;
+}
+
+.rw-step {
+  background: white;
+}
+
+.rw-footer {
+  background: #071a2d;
+}
+
+.rw-footer strong {
+  color: #e2bd62;
+}
+
+/* Mobile Bottom Navigation */
+@media(max-width:650px) {
+  body {
+    padding-bottom: 75px;
+  }
+
+  .rw-header nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    background: #102b46;
+    padding: 10px 3px;
+    margin: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-around;
+    gap: 0;
+    box-shadow: 0 -4px 18px #0002;
+  }
+
+  .rw-header nav a {
+    color: white;
+    font-size: 10px;
+    padding: 9px 4px;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .rw-hero {
+    padding: 35px 20px;
+  }
+
+  .rw-hero h2 {
+    font-size: 30px;
+  }
+}
+
 </style>
 </head>
 <body>
